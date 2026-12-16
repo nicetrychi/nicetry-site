@@ -1,0 +1,3 @@
+  /* Product pages: "Only 1 left" low-stock note */
+  .nt-low-stock { margin: 0 0 14px; font-size: .9em; font-weight: 700; color: #FF5D3D; }
+  .nt-low-stock[hidden] { display: none !important; }

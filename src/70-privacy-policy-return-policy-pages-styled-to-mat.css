@@ -1,0 +1,46 @@
+/*
+Nice Try: Privacy Policy + Return Policy pages, styled to match Shipping & FAQ.
+     Peach header (eyebrow, H1, effective date, short version, "On this page" links), numbered sections on cream,
+     orange bullets, linked emails, and a pink "Say hi." band. Text still comes from the page editor.
+*/
+  html.nt-legal article .page-section .section-background { background: #F9F4F0 !important; }
+  html.nt-legal article .page-section .fluid-engine { grid-template-rows: none !important; grid-auto-rows: auto !important; }
+  html.nt-legal .ntL-hide { display: none !important; }
+  html.nt-legal article .page-section { padding-top: 0 !important; }
+  html.nt-legal article .page-section .fe-block:not(.ntL-hide) { grid-row-start: 1 !important; }
+  html.nt-legal article .page-section .content-wrapper { padding-top: 64px !important; padding-bottom: 72px !important; }
+  .ntL-hero { background: #F7E6D3; color: #5A111D; padding: 72px var(--sqs-site-gutter, 4vw) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .ntL-hero h1 { color: #5A111D !important; margin: 0 0 12px !important; }
+  .ntL-date { font: 700 14px/1.3 'Space Grotesk', sans-serif; margin: 0 0 20px; opacity: .75; }
+  .ntL-short { font: 400 16px/1.4 'Space Grotesk', sans-serif; margin: 0; max-width: 32em; }
+  .ntL-short a { color: #5A111D !important; text-decoration: underline !important; text-decoration-color: #FF5D3D !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+  .ntL-toc { border-top: 1.5px solid #5A111D; padding-top: 16px; }
+  .ntL-toc p { margin: 0 0 12px !important; }
+  .ntL-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+  .ntL-toc li { margin: 0 0 10px; padding: 0; break-inside: avoid; font: 700 15px/1.3 'Space Grotesk', sans-serif; }
+  .ntL-toc li::before { content: none !important; }
+  .ntL-toc a { color: #5A111D !important; text-decoration: none !important; display: inline-flex; gap: 8px; transition: color .15s; }
+  .ntL-toc a span { color: #FF5D3D; min-width: 1.6em; }
+  .ntL-toc a:hover { color: #FF5D3D !important; }
+  /* body */
+  html.nt-legal article .sqs-html-content { color: #5A111D !important; }
+  html.nt-legal article .sqs-html-content h3 { color: #5A111D !important; font-size: 24px !important; line-height: 1.15 !important; margin: 44px 0 12px !important; scroll-margin-top: 140px; }
+  html.nt-legal article .sqs-html-content .ntF-eyebrow { margin: 44px 0 10px !important; }
+  html.nt-legal article .sqs-html-content .ntF-eyebrow + h3 { margin-top: 0 !important; }
+  html.nt-legal article .sqs-html-content p:not(.ntF-eyebrow) { color: #5A111D !important; font-size: 16px !important; line-height: 1.6 !important; }
+  html.nt-legal article .sqs-html-content { max-width: 40em; }
+  html.nt-legal article .sqs-html-content ul li p::before { content: none !important; display: none !important; }
+  html.nt-legal article .sqs-html-content ul { padding-left: 0 !important; }
+  html.nt-legal article .sqs-html-content ul li { list-style: none !important; position: relative; padding-left: 22px !important; }
+  html.nt-legal article .sqs-html-content ul li::before { content: '' !important; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: #FF5D3D; }
+  html.nt-legal article .sqs-html-content ul li::marker { content: '' !important; }
+  html.nt-legal article .sqs-html-content p.ntL-bullet { position: relative; padding-left: 22px !important; margin: 0 0 10px !important; }
+  html.nt-legal article .sqs-html-content p.ntL-bullet::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: #FF5D3D; }
+  html.nt-legal article .sqs-html-content a { color: #5A111D !important; text-decoration: underline !important; text-decoration-color: #FF5D3D !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+  html.nt-legal article .sqs-html-content a:hover { color: #FF5D3D !important; }
+  @media (max-width: 767px) {
+    .ntL-hero { grid-template-columns: 1fr; gap: 28px; padding: 48px 6vw 40px; }
+    .ntL-toc ol { columns: 1; }
+    html.nt-legal article .sqs-html-content h3 { font-size: 21px !important; }
+    html.nt-legal article .page-section .content-wrapper { padding-top: 40px !important; padding-bottom: 48px !important; }
+  }

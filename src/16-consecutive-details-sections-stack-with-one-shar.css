@@ -1,0 +1,8 @@
+  /* Consecutive Details sections stack with one shared line between them */
+  .product-details-section:has(+ .product-details-section) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  .product-details-section + .product-details-section {
+    margin-top: 0;
+  }

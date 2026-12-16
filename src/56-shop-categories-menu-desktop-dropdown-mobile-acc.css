@@ -1,0 +1,7 @@
+/*
+Nice Try: "Shop" categories menu (desktop dropdown + mobile accordion), styled like the Gifts menu. Clicks are sent to GA4 as shop_menu_click.
+*/
+  .nt-shop-nav .nt-gifts-inner { grid-template-columns: auto; gap: 0; min-width: 210px; }
+  .nt-mm-shop .nt-mm-sub { display: none; padding: 0 0 22px; }
+  .nt-mm-shop.is-open .nt-mm-sub { display: block; }
+  .nt-mm-shop.is-open .nt-mm-plus { transform: rotate(45deg); }

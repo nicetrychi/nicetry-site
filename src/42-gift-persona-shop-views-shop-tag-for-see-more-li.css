@@ -1,0 +1,14 @@
+/*
+Nice Try: gift persona shop views (/shop?tag=for-...) + "See more" links on the guide
+*/
+  .nt-gg-more { margin: 18px 0 0 !important; }
+  body.nt-tag-view .nt-gift-line { display: none !important; }
+  .nt-gg-more a { display: inline-block; font-family: "Space Grotesk", sans-serif; font-size: 14px !important; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-decoration: none !important; color: inherit !important; border: 2px solid currentColor; padding: 10px 14px; line-height: 1.2; transition: background-color .15s, color .15s; }
+  .nt-gg-more a:hover { background: var(--nt-more-fg); color: var(--nt-more-bg) !important; border-color: var(--nt-more-fg); }
+  section[data-section-id="6af23df1df53b95f64f8efbd"] .sqs-html-content a,
+  section[data-section-id="6af246ba664bf912dfbf365e"] .sqs-html-content a { color: #FF5D3D !important; }
+  section[data-section-id] .sqs-html-content .nt-gg-more a:hover { color: var(--nt-more-bg) !important; }
+  .nt-pb-mob { display: none !important; }
+  .nt-persona-blurb { font-family: "Space Grotesk", sans-serif !important; font-size: 16px !important; line-height: 1.45 !important; max-width: 320px; margin: 14px 0 0 !important; text-transform: none !important; letter-spacing: 0 !important; }
+  @media (max-width: 767px) { .nt-persona-blurb { max-width: none; } }
+  .nt-tag-back { display: inline-block; margin-top: 10px; font-weight: 700; color: #5A111D; text-decoration: underline; text-underline-offset: 3px; }

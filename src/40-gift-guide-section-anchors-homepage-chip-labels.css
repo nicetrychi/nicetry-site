@@ -1,0 +1,7 @@
+/*
+Nice Try: gift guide section anchors + homepage chip labels
+*/
+  html body:not(.sqs-edit-mode-active) .fe-block-12d37fd3322cabb5bd4b .sqs-html-content p a {
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }

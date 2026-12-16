@@ -1,0 +1,6 @@
+/*
+Stuff We Love: when an item sells out, swap in a backup from the hidden section right below it.
+Backups, in order: record stand, Dieter Rams book, Waffle Trivet, Color Block mill, Glass Balloon lamp, Dessert Coupe.
+To change the backups, swap the products in that hidden section and update BACKUPS below.
+*/
+html body:not(.sqs-edit-mode-active) section[data-section-id="6b1f4fc73489bb6c50cdfcbf"] { display: none !important; }

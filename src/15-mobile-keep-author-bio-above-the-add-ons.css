@@ -1,0 +1,25 @@
+@media (max-width: 767px) {
+  /* Let the card wrap so the button can take its own row */
+  .product-add-ons .add-on-card {
+    flex-wrap: wrap;
+  }
+  .product-add-ons .add-on-card .add-on-details {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* Full-width Add button on every add-on card */
+  .product-add-ons .add-on-card .product-add-to-cart-button-wrapper {
+    grid-column: 1 / -1;  /* if the card is a grid */
+    flex: 0 0 100%;       /* if the card is a flex row */
+    width: 100%;
+  }
+  .product-add-ons .add-on-card .product-add-to-cart-button-wrapper .sqs-add-to-cart-button {
+    width: 100%;
+  }
+
+  /* Breathing room above the button on cards that have no options dropdown */
+  .product-add-ons .add-on-card:not(:has(select)) .product-add-to-cart-button-wrapper {
+    margin-top: 12px;
+  }
+}

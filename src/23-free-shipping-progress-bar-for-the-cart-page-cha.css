@@ -1,0 +1,34 @@
+/*
+Free shipping progress bar for the /cart page.Change THRESHOLD below if your free-shipping minimum changes.
+*/
+  #ntc-ship-bar {
+    --ntc-brand: #561a1f;              /* Nice Try maroon */
+    --ntc-track: rgba(86, 26, 31, 0.12);
+    width: 100%;
+    margin: 0;
+    padding: 20px 0 0;                 /* space below the divider line */
+    color: var(--ntc-brand);
+    font: inherit;
+  }
+  #ntc-ship-bar .ntc-msg {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+  #ntc-ship-bar .ntc-msg strong {
+    font-weight: 700;
+  }
+  #ntc-ship-bar .ntc-track {
+    height: 3px;
+    margin-top: 10px;
+    background: var(--ntc-track);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #ntc-ship-bar .ntc-fill {
+    height: 100%;
+    width: 0;
+    background: var(--ntc-brand);
+    border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }

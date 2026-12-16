@@ -1,0 +1,6 @@
+  /* Rocket holder: candles option */
+  .nt-rocket-candles { margin: 0 0 16px; }
+  .nt-rocket-candles .variant-option-title { margin-bottom: .5em; }
+  .nt-rocket-nudge { margin: .5em 0 0; font-size: .85em; color: #FF5D3D; font-weight: 700; }
+  .nt-gone-taper { display: none !important; }
+  .nt-rocket-candles .nt-variant-btn[disabled] { opacity: .4; text-decoration: line-through; cursor: not-allowed; }

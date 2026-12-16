@@ -1,0 +1,72 @@
+/*
+Nice Try: About page upgrades (runs only on /about).
+     1. Product collage (square tiles) over the hero photo, from "bestseller"-tagged products first.
+     2. Pull quote in marker.  3. "How stuff gets in here" (edit TEST below).
+     4. Kristin's picks: products tagged  kristins-pick  (up to 4) + handwritten signature.
+     5. "Who we stock" maker chips (edit MAKERS below) + live numbers.  6. Contact section: "Say hi." + lighter fields.
+*/
+  body.nt-about .ntA-collage { position: absolute; left: 0; right: 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: #F7E6D3; }
+  body.nt-about .ntA-collage a { display: block; aspect-ratio: 1 / 1; overflow: hidden; }
+  body.nt-about .ntA-collage img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; transition: transform .35s ease; }
+  body.nt-about .ntA-collage a:hover img { transform: scale(1.04); }
+  .ntA { font-family: 'Space Grotesk', sans-serif; color: #5A111D; box-sizing: border-box; }
+  .ntA * { box-sizing: border-box; }
+  .ntA-eyebrow { font: 700 13px/1.3 'Space Grotesk', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase !important; margin: 0 0 14px !important; color: #F7E6D3 !important; }
+  .ntA-eyebrow.on-light { color: #FF5D3D !important; }
+  .ntA-eyebrow.on-cream { color: #5A111D !important; }
+  .ntA-eyebrow.on-ink { color: #000 !important; }
+  /* marker note + arrow pointing at Kristin's photo */
+  .ntA-note { position: absolute; z-index: 20; pointer-events: none; width: 220px; }
+  .ntA-note span { display: block; font-family: 'Permanent Marker', cursive; color: #FF5D3D; font-size: 26px; line-height: 1.1; transform: rotate(-6deg); text-align: center; }
+  .ntA-note svg { display: block; width: 150px; height: 110px; margin: 2px 0 0 -70px; overflow: visible; }
+  .ntA-note.is-small { width: 150px; }
+  .ntA-note.is-small span { font-size: 19px; }
+  .ntA-note.is-small svg { width: 112px; height: 82px; margin-left: -52px; }
+  /* desktop: more room between "Our coolish people" and Kristin's name */
+  @media (min-width: 768px) { body.nt-about .fe-block-39c65ce46582069fb347 .sqs-html-content { transform: translateY(-28px); } }
+  /* eyebrow-to-heading spacing: site standard is 14px on desktop, 12px on phones */
+  .ntA-eyebrow + h1, .ntA-eyebrow + h2, .ntA-eyebrow + h3 { margin-top: 0 !important; }
+  @media (max-width: 767px) { .ntA-eyebrow { font-size: 12px !important; margin-bottom: 12px !important; } }
+  html body:not(.sqs-edit-mode-active) .fe-block-a4ce06a729f9eac9d6a0 .sqs-html-content { transform: translateY(-2px); } /* homepage "Featured: Editions Sulo" eyebrow */
+  .ntA-quote { background: #5A111D; padding: 90px 6vw; text-align: center; }
+  .ntA-quote p { font-family: 'Permanent Marker', cursive !important; color: #FF5D3D !important; font-size: clamp(30px, 4.4vw, 64px) !important; line-height: 1.15 !important; margin: 0 auto !important; max-width: 1100px; transform: rotate(-1.5deg); }
+  .ntA-quote small { display: block; margin-top: 22px; font: 700 13px 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #F7E6D3; }
+  .ntA-test { background: #F9F4F0; padding: 90px var(--sqs-site-gutter, 2vw); }
+  .ntA-h { font: 900 clamp(28px, 3.4vw, 52px)/1.05 'Unbounded', sans-serif !important; text-transform: uppercase; margin: 0 0 12px !important; color: #5A111D !important; letter-spacing: 0 !important; }
+  .ntA-sub { font-size: 18px !important; line-height: 1.5 !important; max-width: 640px; margin: 0 0 44px !important; }
+  .ntA-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ntA-card { border: 2px solid #5A111D; padding: 26px 24px 28px; background: #F9F4F0; }
+  .ntA-card b { display: block; font: 900 44px/1 'Unbounded', sans-serif; color: #FF5D3D; margin-bottom: 18px; }
+  .ntA-card h4 { font: 900 17px/1.25 'Unbounded', sans-serif !important; text-transform: uppercase; margin: 0 0 10px !important; color: #5A111D !important; letter-spacing: 0 !important; }
+  .ntA-card p { font-size: 16px !important; line-height: 1.5 !important; margin: 0 !important; }
+  body.nt-about section[data-section-id="6a5a3f053feaf73d039431bb"] .section-background { background: #F7E6D3 !important; }
+  .ntA-picks { margin-top: 26px; }
+  .ntA-picks .lab { font: 900 12px/1.3 'Unbounded', sans-serif !important; letter-spacing: .08em; text-transform: uppercase; color: #FF5D3D !important; margin: 0 0 12px !important; }
+  .ntA-picks .row { display: flex; flex-wrap: wrap; gap: 14px; }
+  html body .ntA-picks a { display: block; width: 120px; text-decoration: none !important; color: #5A111D !important; font-size: 13px; line-height: 1.3; }
+  html body .ntA-picks a:hover { color: #FF5D3D !important; }
+  .ntA-picks img { width: 120px; height: 120px; object-fit: cover; display: block; margin-bottom: 6px; border-radius: 0; }
+  .ntA-sig { font-family: 'Reenie Beanie', cursive; font-size: 48px; line-height: 1; color: #111; transform: rotate(-3deg); display: inline-block; margin-top: 18px; }
+  .ntA-makers { background: #FF5D3D; color: #F9F4F0; padding: 90px var(--sqs-site-gutter, 2vw); }
+  .ntA-makers .ntA-h, .ntA-makers .ntA-sub { color: #F9F4F0 !important; }
+  .ntA-makers .ntA-eyebrow { color: #F9F4F0 !important; }
+  .ntA-wall { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+  html body .ntA-wall a { font: 700 15px/1.2 'Space Grotesk', sans-serif; color: #5A111D !important; background: #F9F4F0; padding: 10px 14px; text-decoration: none !important; display: inline-block; transition: background .15s, color .15s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+  html body .ntA-wall a:hover { background: #5A111D; color: #F9F4F0 !important; transform: translateY(-3px) rotate(-3deg); }
+  @media (prefers-reduced-motion: reduce) { html body .ntA-wall a:hover { transform: none; } }
+  .ntA-nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #F9F4F0; margin-top: 60px; padding-top: 30px; gap: 20px; }
+  .ntA-nums div { font-size: 15px; line-height: 1.4; }
+  .ntA-nums b { display: block; font: 900 clamp(34px, 3.6vw, 56px)/1 'Unbounded', sans-serif; margin-bottom: 8px; }
+  /* contact: pink with maroon text, like the homepage signup section */
+  body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] .section-background { background: #F8C9CD !important; }
+  body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] :is(h1, h1 *, h2, h2 *, p, label, legend, .caption-text, .description, .title, span:not(.form-input-effects-border)):not(button *) { color: #5A111D !important; }
+  body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] input[type=checkbox] { accent-color: #5A111D; border-color: #5A111D !important; }
+  body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] .form-input-effects-border { background: transparent !important; border: 1.5px solid #5A111D !important; border-radius: 0 !important; }
+  body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] form input, body.nt-about section[data-section-id="67b10a5e000b0715d9193b89"] form textarea { color: #5A111D !important; }
+  @media (max-width: 900px) { .ntA-grid4 { grid-template-columns: 1fr 1fr; } .ntA-nums { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { body.nt-about section[data-section-id="67b10a5d000b0715d9193b84"] .content-wrapper { padding-bottom: 48px !important; } }
+  @media (max-width: 640px) {
+    .ntA-quote, .ntA-test, .ntA-makers { padding: 64px 6vw; }
+    .ntA-grid4 { grid-template-columns: 1fr; gap: 14px; }
+    .ntA-picks a, .ntA-picks img { width: 96px; } .ntA-picks img { height: 96px; }
+  }

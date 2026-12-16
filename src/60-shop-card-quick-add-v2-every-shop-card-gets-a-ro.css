@@ -1,0 +1,83 @@
+/*
+Nice Try: shop-card quick add (v2). Every shop card gets a round + on its photo (no more full-width Add to cart bars).
+     - No options: + adds straight to the cart (Squarespace's own add, so the usual mini-cart pop-up appears), then shows a check.
+     - One option (color, material, size...): + opens a tray with the swatches/buttons and an "Add to cart · $42" button.
+     - Two or more options (e.g. salt + pepper mill: size + color): a row per option, sold-out combinations are crossed out,
+       and Add puts the exact variant in the cart with the same request Squarespace uses, then shows a confirmation.
+     The price on the Add button follows the chosen option. On computers the tray slides up over the photo;
+     on phones it opens as a sheet from the bottom of the screen. A line under the price ("5 styles") signals a choice.
+*/
+  html body:not(.sqs-edit-mode-active) .product-list-item.nt-qa .sqs-add-to-cart-button-wrapper:not(#nt-x),
+  html body:not(.sqs-edit-mode-active) .product-list-item.nt-qa .sqs-view-options-button-wrapper:not(#nt-x),
+  html body:not(.sqs-edit-mode-active) .product-list-item.nt-qa .sqs-view-options-button:not(#nt-x) {
+    position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+  }
+  html body:not(.sqs-edit-mode-active) .product-list-item.nt-qa .nt-opts-preview { display: none !important; }
+  html body:not(.sqs-edit-mode-active) .product-list-item.nt-qa .product-list-item-add-to-cart:not(#nt-x) { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  .product-list-item.nt-qa .product-list-image-wrapper { position: relative; overflow: hidden; }
+  .nt-plus { position: absolute; right: 12px; bottom: 12px; z-index: 9; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%;
+    background: #5A111D; color: #F9F4F0; font: 400 26px/46px 'Space Grotesk', sans-serif; text-align: center; cursor: pointer; transition: background .15s, opacity .15s; }
+  .nt-plus:hover, .nt-plus:focus-visible { background: #FF5D3D; }
+  .nt-plus.is-done { background: #FF5D3D; font-size: 20px; }
+  .nt-tray-open .nt-plus { opacity: 0; pointer-events: none; }
+  .nt-tray { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: 100%; overflow-y: auto; box-sizing: border-box;
+    background: #F9F4F0; border-top: 2px solid #5A111D; padding: 12px 14px 14px; text-align: left; cursor: default;
+    transform: translateY(102%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+  .nt-tray-open .nt-tray { transform: translateY(0); visibility: visible; }
+  .nt-tray-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 10px; }
+  .nt-tray-h { font: 900 11px/1.25 'Unbounded', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5A111D; margin: 0 !important; }
+  .nt-tray-x { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #5A111D; font: 400 22px/28px 'Space Grotesk', sans-serif; cursor: pointer; }
+  .nt-tray-x:hover { color: #FF5D3D; }
+  .nt-tray-prod { display: none; }
+  .nt-tray .nt-opts { margin: 0 !important; }
+  .nt-tray .nt-opt-label { margin: 6px 0 0 !important; }
+  .nt-tray .nt-opt-row + .nt-opt-row, .nt-tray .nt-opt-label + .nt-opt-row { margin-top: 10px !important; }
+  .nt-tray-sub { font: 700 11px/1.2 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: rgba(90,17,29,.7); margin: 10px 0 6px !important; }
+  .nt-tray-top + .nt-tray-prod + .nt-tray-sub { margin-top: 0 !important; }
+  .nt-tray-add { display: block; width: 100%; height: 40px; margin: 12px 0 0; padding: 0; border: 0; border-radius: 0; background: #5A111D; color: #F9F4F0;
+    font: 700 12px/40px 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .nt-tray-add:hover { background: #FF5D3D; }
+  .nt-tray-add[disabled] { opacity: .6; cursor: wait; }
+  .nt-tray-nudge { font: 700 13px/1.3 'Space Grotesk', sans-serif; color: #FF5D3D; margin: 8px 0 0 !important; }
+  .nt-tray-nudge:empty { display: none; }
+  .nt-optcount { display: block; margin-top: 4px; font: 400 13px/1.3 'Space Grotesk', sans-serif; color: rgba(90,17,29,.75); }
+  .nt-tray .nt-chip.is-off, .nt-tray .nt-swatch.is-off { opacity: .35; text-decoration: line-through; }
+  .nt-qa-var-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; border-radius: 0; }
+  .nt-sheet-backdrop { position: fixed; inset: 0; z-index: 100000; background: rgba(90,17,29,.35); }
+  .nt-tray.nt-sheet { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 100001; max-height: 82vh; transform: none; visibility: visible;
+    padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 30px rgba(90,17,29,.25); animation: nt-sheet-up .25s ease; }
+  @keyframes nt-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+  .nt-tray.nt-sheet .nt-tray-prod { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; font: 700 15px/1.3 'Space Grotesk', sans-serif; color: #5A111D; }
+  .nt-tray.nt-sheet .nt-tray-prod img { width: 56px; height: 56px; object-fit: cover; border-radius: 0; flex: 0 0 auto; }
+  .nt-tray.nt-sheet .nt-tray-add { height: 48px; line-height: 48px; font-size: 13px; }
+  .nt-tray.nt-sheet .nt-chip { min-height: 38px; }
+  /* the sheet lives outside the card, so it carries its own copy of the swatch/button styles */
+  .nt-tray.nt-sheet .nt-opt-row { display: flex !important; flex-wrap: wrap; gap: 8px !important; }
+  .nt-tray.nt-sheet .nt-swatch { width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 !important; border: 1px solid rgba(90,17,29,.3) !important; background: #F7E6D3 !important; border-radius: 0 !important; overflow: hidden; cursor: pointer; }
+  .nt-tray.nt-sheet .nt-swatch img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; border-radius: 0 !important; }
+  .nt-tray.nt-sheet .nt-swatch.is-selected { border-color: #5A111D !important; box-shadow: 0 0 0 2px #F9F4F0, 0 0 0 4px #5A111D !important; }
+  .nt-tray.nt-sheet .nt-swatch-text { font: 700 12px/44px 'Space Grotesk', sans-serif; color: #5A111D; text-align: center; }
+  .nt-tray.nt-sheet .nt-swatch.nt-more-hidden { display: inline-block !important; }
+  .nt-tray.nt-sheet .nt-swatch-more { display: none !important; }
+  .nt-tray.nt-sheet .nt-chip { height: 40px !important; padding: 0 16px !important; margin: 0 !important; border: 1.5px solid #5A111D !important; background: transparent !important; color: #5A111D !important; font: 700 14px/1 'Space Grotesk', sans-serif !important; border-radius: 0 !important; cursor: pointer; }
+  .nt-tray.nt-sheet .nt-chip.is-selected { background: #5A111D !important; color: #F7E6D3 !important; }
+  .nt-tray.nt-sheet .is-out, .nt-tray.nt-sheet .is-off { opacity: .35; text-decoration: line-through; }
+  .nt-tray.nt-sheet .nt-opt-label { font: 400 14px/1.4 'Space Grotesk', sans-serif !important; color: #5A111D !important; margin: 10px 0 0 !important; }
+  .nt-tray.nt-sheet .nt-opts-nudge { font: 700 14px/1.3 'Space Grotesk', sans-serif; color: #FF5D3D; margin: 8px 0 0; }
+  body.nt-sheet-on { overflow: hidden; }
+  .nt-qa-toast { position: fixed; top: 96px; right: 20px; z-index: 100002; width: 320px; max-width: calc(100vw - 32px); box-sizing: border-box;
+    background: #FF5D3D; color: #F9F4F0; padding: 18px 20px 20px; font-family: 'Space Grotesk', sans-serif; box-shadow: 0 14px 30px rgba(90,17,29,.25); }
+  .nt-qa-toast-h { display: flex; justify-content: space-between; align-items: center; font: 900 16px/1.2 'Unbounded', sans-serif; margin: 0 0 14px; }
+  .nt-qa-toast-h button { border: 0; background: none; color: inherit; font: 400 22px/1 'Space Grotesk', sans-serif; cursor: pointer; padding: 0; }
+  .nt-qa-toast-item { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.35; }
+  .nt-qa-toast-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 0; flex: 0 0 auto; }
+  .nt-qa-toast-item small { display: block; opacity: .85; font-size: 12px; }
+  .nt-qa-toast-item b { margin-left: auto; }
+  .nt-qa-toast-btns { display: flex; gap: 10px; margin-top: 16px; }
+  html body .nt-qa-toast-btns a { flex: 1; text-align: center; padding: 11px 0; font: 700 12px/1 'Space Grotesk', sans-serif !important; letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none !important; border: 1.5px solid #F9F4F0; color: #F9F4F0 !important; }
+  html body .nt-qa-toast-btns a.is-solid { background: #F8C9CD; border-color: #F8C9CD; color: #5A111D !important; }
+  @media (max-width: 767px) {
+    .nt-plus { width: 40px; height: 40px; line-height: 40px; font-size: 22px; right: 8px; bottom: 8px; }
+    .nt-qa-toast { top: auto; bottom: 16px; right: 16px; }
+  }

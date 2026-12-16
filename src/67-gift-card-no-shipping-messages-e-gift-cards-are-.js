@@ -1,0 +1,1 @@
+(function(){if(/\/shop\/p\/[^/]*gift-card/.test(location.pathname)){document.documentElement.classList.add('nt-giftcard');function k(){var b=document.querySelector('.nt-ship-box');if(b)b.remove();}k();document.addEventListener('DOMContentLoaded',k);setTimeout(k,1500);}})();

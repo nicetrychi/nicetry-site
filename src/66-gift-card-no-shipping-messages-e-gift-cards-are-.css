@@ -1,0 +1,4 @@
+/*
+Gift card: no shipping messages (e-gift cards are emailed)
+*/
+.nt-giftcard .nt-ship-box{display:none !important}

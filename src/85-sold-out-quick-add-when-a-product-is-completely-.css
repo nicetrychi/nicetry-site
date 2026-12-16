@@ -1,0 +1,23 @@
+/*
+Sold-out quick add (Dec 2026): when a product is completely sold out, the round + quick-add
+     turns into a flat "Sold out" tag that can't be clicked. Tapping the card still opens the product
+     page (where the restock signup lives). Covers the shop grid and product blocks (homepage round-ups).
+*/
+  html body .nt-out-btn:not(#nt-a):not(#nt-b),
+  html body .sqs-add-to-cart-button.nt-out-btn:not(#nt-a):not(#nt-b) {
+    width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
+    padding: 9px 11px !important; border-radius: 0 !important; border: 0 !important;
+    background: #F7E6D3 !important; color: #5A111D !important; box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
+    font: 700 11px/1 'Space Grotesk', sans-serif !important; letter-spacing: .08em !important; text-transform: uppercase !important; white-space: nowrap !important;
+    pointer-events: none !important; cursor: default !important; opacity: 1 !important;
+  }
+  html body .sqs-add-to-cart-button.nt-out-btn:not(#nt-a):not(#nt-b)::after {
+    content: attr(data-nt-label) !important; position: static !important; transform: none !important;
+    font: inherit !important; letter-spacing: inherit !important; color: inherit !important;
+    width: auto !important; height: auto !important; display: inline !important;
+  }
+  html body .sqs-add-to-cart-button.nt-out-btn:not(#nt-a):not(#nt-b)::before { display: none !important; }
+  html body .sqs-add-to-cart-button.nt-out-btn .sqs-add-to-cart-button-inner { display: none !important; }
+  html body .product-list-item.sold-out.nt-qa .grid-meta-status .product-mark.sold-out { display: none !important; }
+  html body .product-block.nt-block-out .product-quantity-input,
+  html body .product-block.nt-block-out .nt-optcount { display: none !important; }

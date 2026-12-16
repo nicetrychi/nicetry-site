@@ -1,0 +1,11 @@
+/*
+Nice Try: free-shipping gauge in the "Added to cart!" pop-up + confetti when free shipping unlocks (pop-up and cart page)
+*/
+  .nt-mc-ship { padding: 4px 22px 14px; }
+  .nt-mc-ship .nt-mc-msg { font-family: "Space Grotesk", sans-serif; font-size: 14px; line-height: 1.35; margin: 0 0 8px; color: inherit; }
+  .nt-mc-ship .nt-mc-msg strong { font-weight: 700; }
+  .nt-mc-ship .nt-mc-track { height: 6px; background: rgba(249,244,240,.45); overflow: hidden; }
+  .nt-mc-ship .nt-mc-fill { height: 100%; width: 0; background: #5A111D; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .nt-mc-ship.is-free .nt-mc-msg { font-weight: 700; }
+  .nt-ship-now { display: block; font-size: 13px; font-weight: 400; line-height: 1.35; margin-top: 3px; }
+  .nt-confetti { position: fixed; top: 0; left: 0; width: 9px; height: 9px; pointer-events: none; z-index: 2147483000; will-change: transform, opacity; }

@@ -1,0 +1,11 @@
+/*
+Restock tags. Every product is assumed to be coming back: when it sells out, "Sold out" reads
+     "More on their way" and the product page shows the waitlist signup (Notify me).
+     Tag a product  not-restocking  if it is NOT coming back: once it is completely sold out it
+     disappears from the shop, homepage blocks and the gift guide, and its product page (for anyone
+     with the link) says "Sold out" with no signup. Untag it or add stock and it comes back.
+*/
+  html body:not(.sqs-edit-mode-active) .nt-gone { display: none !important; }
+  html body.nt-not-restocking .product-restock-notification { display: none !important; }
+  /* no flash: Squarespace already marks these cards, so hide them before the script runs */
+  html body:not(.sqs-edit-mode-active) .product-list-item.tag-not-restocking.sold-out { display: none !important; }

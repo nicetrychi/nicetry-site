@@ -1,0 +1,48 @@
+(function () {
+  var CUTOFF = Date.UTC(2026, 11, 17, 6, 0, 0);   // Dec 17, 12:00am Central = end of Dec 16
+  var XMAS_END = Date.UTC(2026, 11, 25, 6, 0, 0); // Dec 25, 12:00am Central
+  var now = Date.now();
+  if (now >= XMAS_END) return;
+  var before = now < CUTOFF;
+
+  // Count down the days left to order (Central time)
+  function ntCountdown() {
+    var now2 = new Date();
+    var m = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'numeric' }).format(now2);
+    var d = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', day: 'numeric' }).format(now2);
+    var left = m === 12 ? 16 - d : 99;
+    if (left <= 0) return '<strong>Last day</strong> to order for delivery by Christmas! · ';
+    if (left === 1) return 'Order by <strong>tomorrow</strong> (Wed, Dec 16) for delivery by Christmas · ';
+    if (left <= 7) return '<strong>' + left + ' days left</strong> to order for delivery by Christmas (order by Wed, Dec 16) · ';
+    return 'Order by Wed, Dec 16 for delivery by Christmas · ';
+  }
+  var BAR_HTML = before
+    ? ntCountdown()
+    : 'Too late to ship? <a href="/shop/gift-cards">Gift cards</a> are emailed instantly · ';
+  var PDP_HTML = before
+    ? ' Arrives by Christmas if you order by Wed, Dec 16.'
+    : ' May not arrive by Christmas. <a href="/shop/gift-cards">Gift cards</a> are emailed instantly.';
+
+  function bar() {
+    var p = document.querySelector('.sqs-announcement-bar-text-inner p');
+    if (!p || p.querySelector('.nt-xmas-bar')) return;
+    var host = p.querySelector('em') || p;
+    var s = document.createElement('span');
+    s.className = 'nt-xmas-bar';
+    s.innerHTML = BAR_HTML;
+    host.insertBefore(s, host.firstChild);
+  }
+  function pdp() {
+    var est = document.getElementById('nt-ship-estimate');
+    if (!est || est.querySelector('.nt-xmas-pdp') || !est.textContent.trim()) return;
+    if (getComputedStyle(est).display === 'none') return;
+    var s = document.createElement('span');
+    s.className = 'nt-xmas-pdp';
+    s.innerHTML = PDP_HTML;
+    est.appendChild(s);
+  }
+  function run() { bar(); pdp(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  var n = 0;
+  new MutationObserver(function () { if (n++ < 400) run(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();

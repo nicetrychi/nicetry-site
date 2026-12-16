@@ -1,0 +1,6 @@
+/*
+Nice Try: holiday order-by messaging. Before midnight CT Dec 16: "Order by Wed, Dec 16 for delivery by Christmas". Dec 17-24: gift cards are emailed instantly. From Dec 25: nothing.
+*/
+  .nt-xmas-bar a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+  .nt-xmas-pdp { display: inline; color: #FF5D3D; font-weight: 700; }
+  .nt-xmas-pdp a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

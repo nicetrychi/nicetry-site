@@ -1,0 +1,7 @@
+{
+  "name": "nicetry-site",
+  "private": true,
+  "description": "Custom code for nicetrychi.com (Squarespace)",
+  "scripts": { "build": "node build.js" },
+  "devDependencies": { "csso": "^5.0.5", "terser": "^5.36.0" }
+}

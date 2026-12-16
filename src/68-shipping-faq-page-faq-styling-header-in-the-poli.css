@@ -1,0 +1,47 @@
+/*
+Nice Try: Shipping & FAQ page (/faq) styling. Header in the policy-page layout (uses the .ntL-hero styles from legal-pages), numbered sections on cream,
+     brand-styled accordions, tight section heights, linked emails, and a pink "Say hi." band at the end.
+*/
+  html.nt-faq article .page-section .section-background { background: #F9F4F0 !important; }
+  html.nt-faq article .page-section:first-child .section-background { background: #F7E6D3 !important; }
+  html.nt-faq article .page-section:first-child .content-wrapper { padding-bottom: 56px !important; }
+  html.nt-faq article .page-section + .page-section { border-top: 2px solid rgba(90,17,29,.12); }
+  html.nt-faq article .page-section.ntF-hidden { display: none !important; }
+  html.nt-faq article .page-section.ntF-hidden + .page-section { border-top: 0; }
+  html.nt-faq .ntL-toc ol { columns: 1; }
+  html.nt-faq .ntL-hero .ntF-facts { margin-top: 22px; }
+  html.nt-faq article .page-section:not(:first-child) .content-wrapper { padding-top: 64px !important; padding-bottom: 64px !important; }
+  /* let each FAQ section be as tall as its content (no leftover empty rows) */
+  html.nt-faq article .page-section .fluid-engine { grid-template-rows: none !important; grid-auto-rows: auto !important; }
+  html.nt-faq article h1, html.nt-faq article h3 { color: #5A111D !important; }
+  html.nt-faq article .page-section:first-child p:not(.ntF-eyebrow) { color: #5A111D !important; max-width: 34em; }
+  .ntF-eyebrow { font: 700 13px/1.3 'Space Grotesk', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase !important; color: #FF5D3D !important; margin: 0 0 14px !important; }
+  .ntF-eyebrow + h1, .ntF-eyebrow + h3 { margin-top: 0 !important; }
+  .ntF-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .ntF-facts li { font: 700 14px/1.2 'Space Grotesk', sans-serif; color: #5A111D; background: #F9F4F0; border: 2px solid #5A111D; padding: 9px 14px; margin: 0; }
+  .ntF-facts li::before { content: none !important; }
+  .ntF-facts li.is-hot { background: #FF5D3D; border-color: #FF5D3D; color: #F9F4F0; }
+  /* accordions */
+  html.nt-faq .accordion-divider { background: #5A111D !important; opacity: .9; height: 1.5px !important; }
+  html.nt-faq .accordion-item__click-target { padding-top: 18px !important; padding-bottom: 18px !important; }
+  html.nt-faq .accordion-item__title { font: 700 17px/1.35 'Space Grotesk', sans-serif !important; color: #5A111D !important; transition: color .15s; }
+  html.nt-faq .accordion-item__click-target:hover .accordion-item__title { color: #FF5D3D !important; }
+  html.nt-faq .plus__horizontal-line, html.nt-faq .plus__vertical-line { background: #FF5D3D !important; }
+  html.nt-faq .accordion-item__description { color: #5A111D !important; font-size: 16px !important; line-height: 1.6 !important; max-width: 38em; padding-bottom: 20px !important; }
+  html.nt-faq .accordion-item__description a, html.nt-faq article .page-section:first-child a { color: #5A111D !important; text-decoration: underline !important; text-decoration-color: #FF5D3D !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+  html.nt-faq .accordion-item__description a:hover { color: #FF5D3D !important; }
+  /* closing band */
+  .ntF-cta { background: #F8C9CD; color: #5A111D; padding: 80px var(--sqs-site-gutter, 4vw); }
+  .ntF-cta .ntF-eyebrow { color: #5A111D !important; }
+  .ntF-cta h2 { color: #5A111D !important; margin: 0 0 16px !important; font-size: clamp(32px, 3.27vw, 47.104px) !important; line-height: 1.02 !important; } /* same size as "Say hi." on the About page */
+  .ntF-cta p:not(.ntF-eyebrow) { margin: 0 0 26px; max-width: 32em; color: #5A111D; }
+  .ntF-cta a.ntF-btn { display: inline-block; font: 700 14px/1 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; background: #5A111D; color: #F9F4F0 !important; padding: 16px 22px; text-decoration: none !important; transition: background .15s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .ntF-cta a.ntF-btn:hover { background: #FF5D3D; transform: translateY(-3px) rotate(-2deg); }
+  @media (max-width: 767px) {
+    html.nt-faq article .page-section:not(:first-child) .content-wrapper { padding-top: 44px !important; padding-bottom: 44px !important; }
+    html.nt-faq .accordion-item__title { font-size: 16px !important; }
+    .ntF-facts li { font-size: 13px; padding: 8px 12px; }
+    .ntF-cta { padding: 56px 6vw; }
+    .ntF-eyebrow { font-size: 12px !important; margin-bottom: 12px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ntF-cta a.ntF-btn:hover { transform: none; } }

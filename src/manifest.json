@@ -1,0 +1,546 @@
+[
+ {
+  "i": 0,
+  "file": "00-free-shipping-minimum-100-through-dec-31-2026-th.js",
+  "kind": "script",
+  "chars": 736
+ },
+ {
+  "i": 1,
+  "file": "01-stuff-we-love-when-an-item-sells-out-swap-in-a-b.css",
+  "kind": "style",
+  "chars": 120
+ },
+ {
+  "i": 2,
+  "file": "02-stuff-we-love-when-an-item-sells-out-swap-in-a-b.js",
+  "kind": "script",
+  "chars": 2005
+ },
+ {
+  "i": 3,
+  "file": "03-author-bios-data.js",
+  "kind": "script",
+  "chars": 29475
+ },
+ {
+  "i": 4,
+  "file": "04-make-it-a-set.js",
+  "kind": "script",
+  "chars": 589
+ },
+ {
+  "i": 5,
+  "file": "05-author-line-shop-grid.js",
+  "kind": "script",
+  "chars": 1472
+ },
+ {
+  "i": 6,
+  "file": "06-author-bio-product-page-placement-adapts-to-mobi.js",
+  "kind": "script",
+  "chars": 4367
+ },
+ {
+  "i": 7,
+  "file": "07-author-line-search-link-product-page.js",
+  "kind": "script",
+  "chars": 2077
+ },
+ {
+  "i": 8,
+  "file": "08-author-bio-on-search-results-page.js",
+  "kind": "script",
+  "chars": 3112
+ },
+ {
+  "i": 9,
+  "file": "09-product-descriptions-in-search-results.js",
+  "kind": "script",
+  "chars": 2316
+ },
+ {
+  "i": 10,
+  "file": "10-product-stickers-tag-label.js",
+  "kind": "script",
+  "chars": 2497
+ },
+ {
+  "i": 11,
+  "file": "11-product-details-sections-details-details.js",
+  "kind": "script",
+  "chars": 3591
+ },
+ {
+  "i": 12,
+  "file": "12-stack-details-and-about-sections-neatly.js",
+  "kind": "script",
+  "chars": 2458
+ },
+ {
+  "i": 13,
+  "file": "13-author-name-above-add-on-titles-the-add-on-s-own.js",
+  "kind": "script",
+  "chars": 3930
+ },
+ {
+  "i": 14,
+  "file": "14-mobile-keep-author-bio-above-the-add-ons.js",
+  "kind": "script",
+  "chars": 1101
+ },
+ {
+  "i": 15,
+  "file": "15-mobile-keep-author-bio-above-the-add-ons.css",
+  "kind": "style",
+  "chars": 804
+ },
+ {
+  "i": 16,
+  "file": "16-consecutive-details-sections-stack-with-one-shar.css",
+  "kind": "style",
+  "chars": 266
+ },
+ {
+  "i": 17,
+  "file": "17-fallback-to-track-add-to-cart-conversions-on-met.js",
+  "kind": "script",
+  "chars": 623
+ },
+ {
+  "i": 18,
+  "file": "18-free-shipping-callout-product-page.js",
+  "kind": "script",
+  "chars": 2169
+ },
+ {
+  "i": 19,
+  "file": "19-gift-guide-make-product-blocks-match-the-shop.css",
+  "kind": "style",
+  "chars": 2859
+ },
+ {
+  "i": 20,
+  "file": "20-gift-guide-make-product-blocks-match-the-shop.js",
+  "kind": "script",
+  "chars": 4146
+ },
+ {
+  "i": 21,
+  "file": null,
+  "dropped": "older copy of block 19 (19 has every rule in it)"
+ },
+ {
+  "i": 22,
+  "file": null,
+  "dropped": "exact duplicate of block 20"
+ },
+ {
+  "i": 23,
+  "file": "23-free-shipping-progress-bar-for-the-cart-page-cha.css",
+  "kind": "style",
+  "chars": 774
+ },
+ {
+  "i": 24,
+  "file": "24-free-shipping-progress-bar-for-the-cart-page-cha.js",
+  "kind": "script",
+  "chars": 3079
+ },
+ {
+  "i": 25,
+  "file": "25-delivery-estimate-below-add-to-cart.js",
+  "kind": "script",
+  "chars": 2833
+ },
+ {
+  "i": 26,
+  "file": "26-delivery-estimate-below-add-to-cart.css",
+  "kind": "style",
+  "chars": 95
+ },
+ {
+  "i": 27,
+  "file": "27-product-pages-option-buttons-instead-of-dropdown.js",
+  "kind": "script",
+  "chars": 5246
+ },
+ {
+  "i": 28,
+  "file": "28-shop-page-heading-shows-shop-all-or-the-current-.js",
+  "kind": "script",
+  "chars": 6566
+ },
+ {
+  "i": 29,
+  "file": "29-shop-page-filters-sorting-bestsellers-price-make.js",
+  "kind": "script",
+  "chars": 21066
+ },
+ {
+  "i": 30,
+  "file": "30-shop-page-one-line-intro-under-the-heading-for-e.js",
+  "kind": "script",
+  "chars": 2750
+ },
+ {
+  "i": 31,
+  "file": "31-product-pages-drop-a-hint-share-link-phones-shar.js",
+  "kind": "script",
+  "chars": 5603
+ },
+ {
+  "i": 32,
+  "file": "32-product-pages-pinned-photo-gallery-on-desktop-st.js",
+  "kind": "script",
+  "chars": 947
+ },
+ {
+  "i": 33,
+  "file": "33-product-blocks-hover-photo-swap-on-desktop-like-.js",
+  "kind": "script",
+  "chars": 2034
+ },
+ {
+  "i": 34,
+  "file": "34-search-results-page-products-shown-as-shop-style.js",
+  "kind": "script",
+  "chars": 3326
+ },
+ {
+  "i": 35,
+  "file": "35-announcement-bar-join-our-list-scrolls-to-the-si.js",
+  "kind": "script",
+  "chars": 2162
+ },
+ {
+  "i": 36,
+  "file": "36-shop-cards-color-squares-size-buttons-instead-of.js",
+  "kind": "script",
+  "chars": 7321
+ },
+ {
+  "i": 37,
+  "file": "37-product-pages-sold-out-state-hide-in-stock-line-.js",
+  "kind": "script",
+  "chars": 1801
+ },
+ {
+  "i": 38,
+  "file": "38-gift-guide-top-header.css",
+  "kind": "style",
+  "chars": 2162
+ },
+ {
+  "i": 39,
+  "file": "39-gift-guide-top-header.js",
+  "kind": "script",
+  "chars": 2355
+ },
+ {
+  "i": 40,
+  "file": "40-gift-guide-section-anchors-homepage-chip-labels.css",
+  "kind": "style",
+  "chars": 157
+ },
+ {
+  "i": 41,
+  "file": "41-gift-guide-section-anchors-homepage-chip-labels.js",
+  "kind": "script",
+  "chars": 3013
+ },
+ {
+  "i": 42,
+  "file": "42-gift-persona-shop-views-shop-tag-for-see-more-li.css",
+  "kind": "style",
+  "chars": 1392
+ },
+ {
+  "i": 43,
+  "file": "43-gift-persona-shop-views-shop-tag-for-see-more-li.js",
+  "kind": "script",
+  "chars": 8881
+ },
+ {
+  "i": 44,
+  "file": "44-gifts-menu-desktop-dropdown-mobile-menu-mobile-m.css",
+  "kind": "style",
+  "chars": 7948
+ },
+ {
+  "i": 45,
+  "file": "45-gifts-menu-desktop-dropdown-mobile-menu-mobile-m.js",
+  "kind": "script",
+  "chars": 6297
+ },
+ {
+  "i": 46,
+  "file": "46-free-shipping-gauge-in-the-added-to-cart-pop-up-.css",
+  "kind": "style",
+  "chars": 772
+ },
+ {
+  "i": 47,
+  "file": "47-free-shipping-gauge-in-the-added-to-cart-pop-up-.js",
+  "kind": "script",
+  "chars": 6785
+ },
+ {
+  "i": 48,
+  "file": "48-ga4-event-for-gift-guide-clicks-on-the-homepage-.js",
+  "kind": "script",
+  "chars": 1192
+ },
+ {
+  "i": 49,
+  "file": "49-holiday-order-by-messaging-before-midnight-ct-de.css",
+  "kind": "style",
+  "chars": 275
+ },
+ {
+  "i": 50,
+  "file": "50-holiday-order-by-messaging-before-midnight-ct-de.js",
+  "kind": "script",
+  "chars": 2354
+ },
+ {
+  "i": 51,
+  "file": "51-shop-cards-that-show-view-options-products-with-.css",
+  "kind": "style",
+  "chars": 1414
+ },
+ {
+  "i": 52,
+  "file": "52-shop-cards-that-show-view-options-products-with-.js",
+  "kind": "script",
+  "chars": 4164
+ },
+ {
+  "i": 53,
+  "file": "53-send-ga4-a-cart-add-event-with-the-product-name-.js",
+  "kind": "script",
+  "chars": 2823
+ },
+ {
+  "i": 54,
+  "file": "54-ships-later-products-tag-a-product-ships-jan-5-a.css",
+  "kind": "style",
+  "chars": 883
+ },
+ {
+  "i": 55,
+  "file": "55-ships-later-products-tag-a-product-ships-jan-5-a.js",
+  "kind": "script",
+  "chars": 2409
+ },
+ {
+  "i": 56,
+  "file": "56-shop-categories-menu-desktop-dropdown-mobile-acc.css",
+  "kind": "style",
+  "chars": 271
+ },
+ {
+  "i": 57,
+  "file": "57-shop-categories-menu-desktop-dropdown-mobile-acc.js",
+  "kind": "script",
+  "chars": 4102
+ },
+ {
+  "i": 58,
+  "file": "58-footer-compact-with-signup-option-b-rebuilds-the.css",
+  "kind": "style",
+  "chars": 4668
+ },
+ {
+  "i": 59,
+  "file": "59-footer-compact-with-signup-option-b-rebuilds-the.js",
+  "kind": "script",
+  "chars": 2847
+ },
+ {
+  "i": 60,
+  "file": "60-shop-card-quick-add-v2-every-shop-card-gets-a-ro.css",
+  "kind": "style",
+  "chars": 8128
+ },
+ {
+  "i": 61,
+  "file": "61-shop-card-quick-add-v2-every-shop-card-gets-a-ro.js",
+  "kind": "script",
+  "chars": 16297
+ },
+ {
+  "i": 62,
+  "file": "62-about-page-upgrades-runs-only-on-about.css",
+  "kind": "style",
+  "chars": 7197
+ },
+ {
+  "i": 63,
+  "file": "63-about-page-upgrades-runs-only-on-about.js",
+  "kind": "script",
+  "chars": 16717
+ },
+ {
+  "i": 64,
+  "file": "64-seo-fixes.css",
+  "kind": "style",
+  "chars": 260
+ },
+ {
+  "i": 65,
+  "file": "65-seo-fixes.js",
+  "kind": "script",
+  "chars": 3166
+ },
+ {
+  "i": 66,
+  "file": "66-gift-card-no-shipping-messages-e-gift-cards-are-.css",
+  "kind": "style",
+  "chars": 50
+ },
+ {
+  "i": 67,
+  "file": "67-gift-card-no-shipping-messages-e-gift-cards-are-.js",
+  "kind": "script",
+  "chars": 274
+ },
+ {
+  "i": 68,
+  "file": "68-shipping-faq-page-faq-styling-header-in-the-poli.css",
+  "kind": "style",
+  "chars": 4405
+ },
+ {
+  "i": 69,
+  "file": "69-shipping-faq-page-faq-styling-header-in-the-poli.js",
+  "kind": "script",
+  "chars": 3996
+ },
+ {
+  "i": 70,
+  "file": "70-privacy-policy-return-policy-pages-styled-to-mat.css",
+  "kind": "style",
+  "chars": 4059
+ },
+ {
+  "i": 71,
+  "file": "71-privacy-policy-return-policy-pages-styled-to-mat.js",
+  "kind": "script",
+  "chars": 4693
+ },
+ {
+  "i": 72,
+  "file": "72-site-wide-text-colors-by-background-one-rule-per.css",
+  "kind": "style",
+  "chars": 50
+ },
+ {
+  "i": 73,
+  "file": "73-site-wide-text-colors-by-background-one-rule-per.js",
+  "kind": "script",
+  "chars": 5120
+ },
+ {
+  "i": 74,
+  "file": "74-homepage-small-about-us-teaser-placed-just-above.css",
+  "kind": "style",
+  "chars": 2009
+ },
+ {
+  "i": 75,
+  "file": "75-homepage-small-about-us-teaser-placed-just-above.js",
+  "kind": "script",
+  "chars": 1789
+ },
+ {
+  "i": 76,
+  "file": "76-color-block-mill-sets-pull-stock-from-the-indivi.js",
+  "kind": "script",
+  "chars": 5040
+ },
+ {
+  "i": 77,
+  "file": "77-homepage-round-ups-nye-hosting-puzzles-show-prod.css",
+  "kind": "style",
+  "chars": 4852
+ },
+ {
+  "i": 78,
+  "file": "78-homepage-round-ups-nye-hosting-puzzles-show-prod.js",
+  "kind": "script",
+  "chars": 7604
+ },
+ {
+  "i": 79,
+  "file": "79-restock-tags-every-product-is-assumed-to-be-comi.css",
+  "kind": "style",
+  "chars": 378
+ },
+ {
+  "i": 80,
+  "file": "80-restock-tags-every-product-is-assumed-to-be-comi.js",
+  "kind": "script",
+  "chars": 3440
+ },
+ {
+  "i": 81,
+  "file": "81-nt-alt-fallback-product-photos-with-no-alt-text-.js",
+  "kind": "script",
+  "chars": 1137
+ },
+ {
+  "i": 82,
+  "file": "82-nice-try-track-clicks-on-the-homepage-round-ups-.js",
+  "kind": "script",
+  "chars": 3991
+ },
+ {
+  "i": 83,
+  "file": "83-rocket-holder-candles-option.css",
+  "kind": "style",
+  "chars": 406
+ },
+ {
+  "i": 84,
+  "file": "84-nice-try-rocket-taper-candle-holder-optional-4-p.js",
+  "kind": "script",
+  "chars": 10692
+ },
+ {
+  "i": 85,
+  "file": "85-sold-out-quick-add-when-a-product-is-completely-.css",
+  "kind": "style",
+  "chars": 1515
+ },
+ {
+  "i": 86,
+  "file": "86-sold-out-quick-add-when-a-product-is-completely-.js",
+  "kind": "script",
+  "chars": 2623
+ },
+ {
+  "i": 87,
+  "file": "87-carafe-extra-mini-tumblers-option.css",
+  "kind": "style",
+  "chars": 367
+ },
+ {
+  "i": 88,
+  "file": "88-carafe-mini-tumbler-extra-mini-tumblers-add-on-e.js",
+  "kind": "script",
+  "chars": 6148
+ },
+ {
+  "i": 89,
+  "file": "89-product-pages-only-1-left-low-stock-note.css",
+  "kind": "style",
+  "chars": 196
+ },
+ {
+  "i": 90,
+  "file": "90-low-stock-note-on-product-pages-shows-only-1-lef.js",
+  "kind": "script",
+  "chars": 3097
+ }
+]

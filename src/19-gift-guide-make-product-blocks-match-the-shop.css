@@ -1,0 +1,105 @@
+/*
+Gift guide: make product blocks match the shop
+*/
+.match-shop {
+  --card-ink: #5c0e1a;      /* title color */
+  --card-button: #4e151c;   /* button color */
+}
+
+/* White card, like the shop */
+.match-shop .product-block-content {
+  background: #fff;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.match-shop .productDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding-top: 16px;
+}
+
+/* Brand line above the title */
+.match-shop .block-author {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #1a1a1a;
+}
+
+/* Heavy uppercase maroon title */
+.match-shop .product-block a.product-title {
+  font-family: var(--heading-font-font-family, inherit);
+  font-weight: var(--heading-font-font-weight, 700);
+  font-size: 18px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--card-ink) !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.match-shop .product-block .product-price {
+  color: #1a1a1a !important;
+  margin-bottom: 14px;
+}
+
+/* No quantity box (the shop doesn't have one); full-width button pinned to the bottom */
+.match-shop .product-block .product-quantity-input-wrapper {
+  display: none !important;
+}
+.match-shop .product-block .product-purchase-controls-wrapper {
+  display: block;
+  margin-top: auto;
+}
+.match-shop .product-block .sqs-add-to-cart-button-wrapper {
+  width: 100%;
+}
+.match-shop .product-block .sqs-add-to-cart-button,
+.match-shop .product-block .sqs-add-to-cart-button-inner,
+.match-shop .product-block .sqs-add-to-cart-button-inner * {
+  color: #fff !important;
+}
+.match-shop .product-block .sqs-add-to-cart-button {
+  width: 100%;
+  background-color: var(--card-button) !important;
+}
+
+/* "Choose options" button for products with variants */
+.match-shop .choose-options-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+  background: var(--card-button);
+  color: #fff;
+}
+
+/* On desktop, cards fill their grid cell so buttons line up across a row */
+@media (min-width: 768px) {
+  .match-shop .fe-block > .sqs-block-website-component,
+  .match-shop .fe-block > .sqs-block-website-component > .sqs-block-content,
+  .match-shop .fe-block .product-block,
+  .match-shop .fe-block .product-block-content {
+    height: 100%;
+  }
+  /* Cards whose dropdown was replaced by "Choose options": hug the content instead of filling the tall cell */
+.match-shop .fe-block .product-block[data-options-done],
+.match-shop .fe-block .product-block[data-options-done] .product-block-content {
+  height: auto;
+}
+.match-shop .choose-options-button {
+  margin-top: 14px;
+}
+
+/* Reserve two lines for every title so prices and buttons line up across a row */
+.match-shop .product-block a.product-title {
+  min-height: 2.3em;
+}
+}
