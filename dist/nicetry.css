@@ -894,3 +894,10 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   .nt-low-stock { margin: 0 0 14px; font-size: .9em; font-weight: 700; color: #FF5D3D; }
   .nt-low-stock[hidden] { display: none !important; }
 
+
+/* ==== 91-reviews-tighter-space-above-related-products.css ==== */
+/* Product pages: less empty space between the reviews and "More stuff you might love" (Squarespace default is 144px) */
+.product-reviews-section .reviewsSection {
+  padding-bottom: 24px !important;
+}
+

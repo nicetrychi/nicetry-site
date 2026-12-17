@@ -1,0 +1,4 @@
+/* Product pages: less empty space between the reviews and "More stuff you might love" (Squarespace default is 144px) */
+.product-reviews-section .reviewsSection {
+  padding-bottom: 24px !important;
+}
