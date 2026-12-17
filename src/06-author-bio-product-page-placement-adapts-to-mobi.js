@@ -31,16 +31,13 @@ AUTHOR BIO, product page (placement adapts to mobile / desktop)
   function place(details, title, force) {
     var mobileDesc = document.querySelector('.product-description.hidden-up-md');
     var deskDesc = document.querySelector('.product-description:not(.hidden-up-md)');
-    var related = document.querySelector('.product-related-products-title');
-
     if (isVisible(mobileDesc)) {
-      // Mobile: directly above the related products title
-      if (related) {
-        related.insertAdjacentElement('beforebegin', details);
-        return true;
+      // Mobile: just below the description, so it stays in the product
+      // section and reviews sit right above "More stuff you might love".
+      // (If there are add-ons, block 14 keeps it right above them.)
+      if (details.previousElementSibling !== mobileDesc) {
+        mobileDesc.insertAdjacentElement('afterend', details);
       }
-      if (!force) return false;
-      mobileDesc.insertAdjacentElement('afterend', details);
       return true;
     }
 
