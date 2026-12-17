@@ -4062,13 +4062,32 @@ try {
       s1.insertAdjacentHTML('afterend',
         '<div class="ntA ntA-quote" id="ntA-quote"><p>Good taste isn’t worth a damn if it doesn’t make you happy.</p><small>The whole idea, more or less</small></div>' +
         '<div class="ntA ntA-test"><p class="ntA-eyebrow on-cream">Our (very scientific) process</p><h2 class="ntA-h">How stuff gets in here</h2><p class="ntA-sub">There’s no buying team and no algorithm. Everything passes the same four questions before it makes the shelf.</p><div class="ntA-grid4">' +
-        TEST.map(function (c, i) { return '<div class="ntA-card"><b>0' + (i + 1) + '</b><h4>' + c[0] + '</h4><p>' + c[1] + '</p></div>'; }).join('') + '</div></div>');
+        TEST.map(function (c, i) { return '<div class="ntA-card"><b>0' + (i + 1) + '</b><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>'; }).join('') + '</div></div>');
     }
     // "Our (coolish) people" -> "Our coolish people"
     var ps = sec(S_PEOPLE);
     if (ps) Array.prototype.forEach.call(ps.querySelectorAll('h1, h2, h3'), function (hd) {
       var w = document.createTreeWalker(hd, NodeFilter.SHOW_TEXT), tn;
       while ((tn = w.nextNode())) tn.nodeValue = tn.nodeValue.replace(/\((coolish)\)/i, '$1');
+    });
+    // "Our coolish people" is a Heading 3 in the editor; make it an H2 (heading order for search engines) that still looks like an H3
+    if (ps) Array.prototype.forEach.call(ps.querySelectorAll('h3'), function (h3) {
+      if (!/our \(?coolish\)? people/i.test(h3.textContent)) return;
+      var h2 = document.createElement('h2');
+      Array.prototype.forEach.call(h3.attributes, function (a) { h2.setAttribute(a.name, a.value); });
+      h2.innerHTML = h3.innerHTML;
+      function look() {
+        var probe = document.createElement('h3');
+        probe.textContent = 'x';
+        probe.style.cssText = 'position:absolute;visibility:hidden;left:-9999px';
+        h2.parentNode.appendChild(probe);
+        var cs = getComputedStyle(probe);
+        ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform'].forEach(function (k) { h2.style[k] = cs[k]; });
+        probe.remove();
+      }
+      h3.parentNode.replaceChild(h2, h3);
+      look();
+      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(look, 200); });
     });
     // eyebrows above the page's own headings
     [[S_INTRO, /coolish people/i, 'About Nice Try', ''], [S_PEOPLE, /our \(?coolish\)? people/i, 'Meet the (whole) team', 'on-ink'], [S_CONTACT, /contact us|say hi/i, 'Contact', 'on-cream']].forEach(function (e) {

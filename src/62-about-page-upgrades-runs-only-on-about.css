@@ -37,7 +37,7 @@ Nice Try: About page upgrades (runs only on /about).
   .ntA-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .ntA-card { border: 2px solid #5A111D; padding: 26px 24px 28px; background: #F9F4F0; }
   .ntA-card b { display: block; font: 900 44px/1 'Unbounded', sans-serif; color: #FF5D3D; margin-bottom: 18px; }
-  .ntA-card h4 { font: 900 17px/1.25 'Unbounded', sans-serif !important; text-transform: uppercase; margin: 0 0 10px !important; color: #5A111D !important; letter-spacing: 0 !important; }
+  .ntA-card h3, .ntA-card h4 { font: 900 17px/1.25 'Unbounded', sans-serif !important; text-transform: uppercase; margin: 0 0 10px !important; color: #5A111D !important; letter-spacing: 0 !important; }
   .ntA-card p { font-size: 16px !important; line-height: 1.5 !important; margin: 0 !important; }
   body.nt-about section[data-section-id="6a5a3f053feaf73d039431bb"] .section-background { background: #F7E6D3 !important; }
   .ntA-picks { margin-top: 26px; }
