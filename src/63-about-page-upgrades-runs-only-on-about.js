@@ -21,7 +21,9 @@
   function collage(items) {
     var blk = document.querySelector(HERO_BLOCK);
     if (!blk || blk.querySelector('.ntA-collage')) return;
-    var list = items.filter(function (i) { return pic(i) && !/gift card|greeting card|blank/i.test(i.title); });
+    // skip products that are sold out for good (sold out + tagged "not-restocking")
+    function gone(i) { return (i.tags || []).indexOf('not-restocking') > -1 && !(i.variants || []).some(function (v) { return v.unlimited || v.qtyInStock > 0; }); }
+    var list = items.filter(function (i) { return pic(i) && !gone(i) && !/gift card|greeting card|blank/i.test(i.title); });
     list = list.filter(function (i) { return (i.tags || []).indexOf('bestseller') > -1; }).concat(list.filter(function (i) { return (i.tags || []).indexOf('bestseller') < 0; }));
     // deal products out round-robin by maker, so puzzles, throws, recipe cards etc. never sit together
     var groups = {}, order = [];
