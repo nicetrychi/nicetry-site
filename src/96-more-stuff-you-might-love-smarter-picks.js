@@ -88,10 +88,11 @@
     return out;
   }
 
-  function img(url, alt, cls, hidden) {
+  function img(url, alt, cls, hover) {
     var set = [300, 500, 750, 1000].map(function (w) { return esc(url) + '?format=' + w + 'w ' + w + 'w'; }).join(', ');
-    return '<img class="grid-item-image ' + cls + '" src="' + esc(url) + '?format=750w" srcset="' + set + '" sizes="(max-width: 767px) 50vw, 20vw" alt="' + esc(alt) +
-      '" loading="lazy" decoding="async" style="display:block;object-position:50% 50%;' + (hidden ? 'display:none;' : '') + '">';
+    // hover photo loads right away (it's invisible until hover, and lazy images that are hidden never load)
+    return '<img class="grid-item-image ' + cls + '" src="' + esc(url) + '?format=750w" srcset="' + set + '" sizes="(max-width: 767px) 50vw, 25vw" alt="' + esc(alt) +
+      '"' + (hover ? ' aria-hidden="true"' : ' loading="lazy"') + ' decoding="async" style="display:block;object-position:50% 50%;">';
   }
   function card(it, i) {
     var price = it.min !== it.max ? 'from ' + money(it.min) : money(it.min);
@@ -123,14 +124,7 @@
       box.innerHTML = picks.map(card).join('');
       box.setAttribute('data-nt-rel', 'done');
       section.style.display = ''; section.hidden = false; section.classList.add('nt-rel-on');
-      // hover photo swap (desktop)
-      box.querySelectorAll('.has-hover-img').forEach(function (w) {
-        var a = w.querySelector('.grid-image-cover'), b = w.querySelector('.grid-image-hover');
-        if (!a || !b) return;
-        var c = w.closest('.product-list-item');
-        c.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) { a.style.display = 'none'; b.style.display = 'block'; } });
-        c.addEventListener('mouseleave', function () { a.style.display = 'block'; b.style.display = 'none'; });
-      });
+      // hover photo: CSS fade to the second photo on desktop, like the shop page (src/101)
       box.addEventListener('click', function (e) {
         var c = e.target.closest('.nt-rel-item'); if (!c || e.target.closest('.nt-plus, .nt-tray')) return;
         var it = picks[+c.getAttribute('data-nt-rel')];

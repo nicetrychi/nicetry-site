@@ -577,7 +577,7 @@
   "i": 96,
   "file": "96-more-stuff-you-might-love-smarter-picks.js",
   "kind": "script",
-  "chars": 9850
+  "chars": 9496
  },
  {
   "i": 97,
@@ -602,5 +602,11 @@
   "file": "100-clear-vinyl-cover-how-it-works-video.css",
   "kind": "style",
   "chars": 2488
+ },
+ {
+  "i": 101,
+  "file": "101-more-stuff-you-might-love-hover.css",
+  "kind": "style",
+  "chars": 561
  }
 ]

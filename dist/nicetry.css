@@ -972,3 +972,12 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   html body .nt-vid-link { width: auto !important; max-width: max-content; outline-offset: 4px; }
   .nt-vid-link:focus:not(:focus-visible) { outline: none; }
 
+
+/* ==== 101-more-stuff-you-might-love-hover.css ==== */
+  /* "More stuff you might love" cards (src/96): fade to the second photo on hover, like the shop page */
+  .related-products-section .nt-rel-item .grid-image-wrapper { position: relative; }
+  .related-products-section .nt-rel-item .grid-image-hover { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 !important; transition: opacity .35s ease; pointer-events: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .related-products-section .nt-rel-item:hover .grid-image-hover { opacity: 1 !important; }
+  }
+
