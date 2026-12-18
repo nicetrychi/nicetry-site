@@ -1,5 +1,44 @@
 /* Nice Try site code. Built from src/ by build.js. Edit src/, not this file. */
 
+/* ==== 000-shared-shop-data-one-download-per-page.js ==== */
+try {
+/* Nice Try (Dec 2026): one download of the full product list per page.
+   Several features (restock tags, cart-add analytics, free-shipping gauge, quick add, "More stuff you might love",
+   search, About, SEO) each fetch '/shop?format=json' (about 2 MB). This must run first: it answers every request
+   for that exact URL from a single shared download, so the page fetches it once instead of 2-4 times.
+   Other URLs, and other methods, pass straight through. */
+(function () {
+  if (!window.fetch || window.__ntShopShare) return;
+  window.__ntShopShare = 1;
+  var orig = window.fetch, pending = {};
+  function key(input) {
+    var u = typeof input === 'string' ? input : (input && input.url) || '';
+    try { u = new URL(u, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || u.pathname !== '/shop') return null;
+    if (u.searchParams.get('format') !== 'json') return null;
+    var o = u.searchParams.get('offset') || '';
+    var rest = Array.from(u.searchParams.keys()).filter(function (k) { return k !== 'format' && k !== 'offset'; });
+    return rest.length ? null : 'shop|' + o;
+  }
+  window.fetch = function (input, init) {
+    var method = (init && init.method) || (input && input.method) || 'GET';
+    var k = String(method).toUpperCase() === 'GET' ? key(input) : null;
+    if (!k) return orig.apply(this, arguments);
+    if (!pending[k]) {
+      pending[k] = orig.call(window, input, init).then(function (r) {
+        if (!r.ok) { delete pending[k]; return { res: r }; }
+        return r.text().then(function (t) { return { text: t, status: r.status, type: r.headers.get('content-type') || 'application/json' }; });
+      }).catch(function (e) { delete pending[k]; throw e; });
+    }
+    return pending[k].then(function (d) {
+      if (d.res) return d.res;
+      return new Response(d.text, { status: d.status, headers: { 'Content-Type': d.type } });
+    });
+  };
+})();
+
+} catch (e) { console.error('[Nice Try] 000-shared-shop-data-one-download-per-page.js', e); }
+
 /* ==== 00-free-shipping-minimum-100-through-dec-31-2026-th.js ==== */
 try {
 /*
@@ -5785,13 +5824,18 @@ try {
     var box = section.querySelector('.product-list-container');
     if (!box || box.getAttribute('data-nt-rel')) return;
     box.setAttribute('data-nt-rel', 'loading');
+    // Take Squarespace's own cards out right away, before their photos and quick-add data load (they'd be replaced
+    // anyway). They're kept in memory and put back if our picks can't be made.
+    var native = Array.prototype.slice.call(box.children);
     var n = Math.max(4, Math.min(8, box.querySelectorAll('.product-list-item').length || 5));
+    native.forEach(function (c) { box.removeChild(c); });
+    function restore() { if (!box.children.length) native.forEach(function (c) { box.appendChild(c); }); box.setAttribute('data-nt-rel', 'native'); }
     load().then(function (data) {
       var path = location.pathname.replace(/\/$/, '');
       var me = data.items.filter(function (it) { return it.u === path; })[0];
-      if (!me) { box.removeAttribute('data-nt-rel'); return; }
+      if (!me) { restore(); return; }
       var picks = pick(data, me, n);
-      if (picks.length < 3) { box.setAttribute('data-nt-rel', 'native'); return; }
+      if (picks.length < 3) { restore(); return; }
       box.innerHTML = picks.map(card).join('');
       box.setAttribute('data-nt-rel', 'done');
       section.style.display = ''; section.hidden = false; section.classList.add('nt-rel-on');
@@ -5801,19 +5845,17 @@ try {
         var it = picks[+c.getAttribute('data-nt-rel')];
         if (window.gtag && it) window.gtag('event', 'related_click', { item_name: it.t, from_item: me.t, transport_type: 'beacon' });
       });
-    }).catch(function () { box.setAttribute('data-nt-rel', 'native'); });
+    }).catch(restore);
   }
 
+  // Run as early as possible (this file loads at the end of the page, before Squarespace's image loader and quick add
+  // start), so the original cards never fetch anything.
   function init() {
     var section = document.querySelector('.related-products-section');
-    if (!section) return;
-    if (!('IntersectionObserver' in window)) { run(section); return; }
-    var io = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); run(section); }
-    }, { rootMargin: '900px 0px' });
-    io.observe(section);
+    if (!section) return false;
+    run(section); return true;
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  if (!init()) document.addEventListener('DOMContentLoaded', init);
 })();
 
 } catch (e) { console.error('[Nice Try] 96-more-stuff-you-might-love-smarter-picks.js', e); }

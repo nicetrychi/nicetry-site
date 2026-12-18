@@ -1,5 +1,11 @@
 [
  {
+  "i": -1,
+  "file": "000-shared-shop-data-one-download-per-page.js",
+  "kind": "script",
+  "chars": 1915
+ },
+ {
   "i": 0,
   "file": "00-free-shipping-minimum-100-through-dec-31-2026-th.js",
   "kind": "script",
@@ -577,7 +583,7 @@
   "i": 96,
   "file": "96-more-stuff-you-might-love-smarter-picks.js",
   "kind": "script",
-  "chars": 9496
+  "chars": 9741
  },
  {
   "i": 97,
