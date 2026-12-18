@@ -1062,3 +1062,37 @@ section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::f
   section[data-section-id="6b256463433c29580e3ea714"] .fe-block-e6fbf97b22e64559960f { grid-area: 11 / 11 / 13 / 17 !important; }
 }
 
+
+/* ==== 103-product-tags-one-square-style.css ==== */
+/* Nice Try (Dec 2026): one style for every little tag on product photos (shop, homepage cards, "More stuff you might love", search).
+   Square corners, the same padding and lettering, and the same 12px inset from the photo's edge.
+   Left side: Bestseller (white) and "Ships Jan …" (orange). Right side: Sale (orange) and "More on their way" (maroon).
+   Overrides older per-tag rules in Custom CSS and the site code, which used a pill for Bestseller, flush-right for Sale
+   and a black, larger label for sold out. */
+html body .product-list-image-wrapper::after,
+html body .product-block .image-container::after,
+html body .product-mark.sale,
+html body .product-mark.sold-out {
+  border-radius: 0 !important;
+  padding: 6px 9px !important;
+  font-family: "Space Grotesk", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  white-space: nowrap;
+  width: auto !important;
+  height: auto !important;
+}
+/* left-side tags */
+html body .product-list-image-wrapper::after,
+html body .product-block .image-container::after { top: 12px !important; left: 12px !important; right: auto !important; bottom: auto !important; }
+/* right-side tags */
+html body .product-mark.sale,
+html body .product-mark.sold-out { position: absolute !important; top: 12px !important; right: 12px !important; left: auto !important; bottom: auto !important; margin: 0 !important; z-index: 3; }
+html body .product-mark.sale { background: #FF5D3D !important; color: #FFFFFF !important; }
+html body .product-mark.sold-out { background: #5A111D !important; color: #F7E6D3 !important; }
+
