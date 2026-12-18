@@ -5884,7 +5884,7 @@ try {
 
 /* ==== 99-clear-vinyl-cover-how-it-works-video.js ==== */
 try {
-/* Nice Try (Dec 2026): Clear Vinyl + Act of Keeping travel notebook covers, Commonplace Notebook Set, Hoptimist Bumble Oak. "Watch how it works" link after the description's last paragraph, before the Product Details sections (both desktop and phone copies).
+/* Nice Try (Dec 2026): Clear Vinyl + Act of Keeping travel notebook covers, Commonplace Notebook Set, Hoptimist Bumble Oak, Hoptimist Lamp Chrome. "Watch how it works" link after the description's last paragraph, before the Product Details sections (both desktop and phone copies).
    Video starts at 1:58, where the cover setup begins.
    Opens Cloth & Paper's YouTube video in a pop-up. Nothing from YouTube loads until it's tapped (page stays fast);
    closing the pop-up removes the player so it stops. Uses youtube-nocookie and rel=0 (end suggestions limited to
@@ -5894,7 +5894,8 @@ try {
     '/shop/p/clear-vinyl-travel-notebook-cover': { id: '2sFfFPae-js', start: 118 },
     '/shop/p/act-of-keeping-notebook-cover': { id: '2sFfFPae-js', start: 118 }, // same mechanism; video shows the plain clear cover
     '/shop/p/commonplace-notebook-set': { id: 'DnoKFyySlIM', start: 0 },
-    '/shop/p/hoptimist-bumble-oak': { id: 'cathJGmWU-A', start: 0, label: 'Watch it bobble' } // Hoptimist Bumble, Oak
+    '/shop/p/hoptimist-bumble-oak': { id: 'cathJGmWU-A', start: 0, label: 'Watch it bobble' }, // Hoptimist Bumble, Oak
+    '/shop/p/hoptimist-lamp-chrome': { id: 'P4qDmahbF-A', start: 0, label: 'See it light up' } // shown in brown; chrome appears in the lineup ~0:14
   };
   var CFG = PAGES[location.pathname.replace(/\/$/, '')];
   if (!CFG) return;
