@@ -5890,13 +5890,16 @@ try {
 
 /* ==== 99-clear-vinyl-cover-how-it-works-video.js ==== */
 try {
-/* Nice Try (Dec 2026): Clear Vinyl Travel Notebook Cover. "Watch how it works" link after the description's first paragraph (both desktop and phone copies).
+/* Nice Try (Dec 2026): Clear Vinyl + Act of Keeping travel notebook covers. "Watch how it works" link after the description's first paragraph (both desktop and phone copies).
    Video starts at 1:58, where the cover setup begins.
    Opens Cloth & Paper's YouTube video in a pop-up. Nothing from YouTube loads until it's tapped (page stays fast);
    closing the pop-up removes the player so it stops. Uses youtube-nocookie and rel=0 (end suggestions limited to
    the same channel). Swap VIDEO for a self-hosted file later if Cloth & Paper shares one. */
 (function () {
-  var PAGES = { '/shop/p/clear-vinyl-travel-notebook-cover': { id: '2sFfFPae-js', start: 118 } };
+  var PAGES = {
+    '/shop/p/clear-vinyl-travel-notebook-cover': { id: '2sFfFPae-js', start: 118 },
+    '/shop/p/act-of-keeping-notebook-cover': { id: '2sFfFPae-js', start: 118 } // same mechanism; video shows the plain clear cover
+  };
   var CFG = PAGES[location.pathname.replace(/\/$/, '')];
   if (!CFG) return;
   var VIDEO = CFG.id;
@@ -5918,7 +5921,7 @@ try {
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) close(); });
     }
     box.querySelector('.nt-vid-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=' + (CFG.start || 0) + '" title="How the Clear Vinyl Travel Notebook Cover works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=' + (CFG.start || 0) + '" title="How the travel notebook cover works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     box.hidden = false; document.documentElement.classList.add('nt-nb-noscroll');
     box.querySelector('.nt-vid-close').focus();
     if (window.gtag) window.gtag('event', 'video_open', { item_name: document.title.split('|')[0].trim(), video_id: VIDEO });
