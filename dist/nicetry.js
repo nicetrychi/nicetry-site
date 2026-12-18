@@ -5890,7 +5890,7 @@ try {
 
 /* ==== 99-clear-vinyl-cover-how-it-works-video.js ==== */
 try {
-/* Nice Try (Dec 2026): Clear Vinyl + Act of Keeping travel notebook covers. "Watch how it works" link after the description's first paragraph (both desktop and phone copies).
+/* Nice Try (Dec 2026): Clear Vinyl + Act of Keeping travel notebook covers. "Watch how it works" link after the description's last paragraph, before the Product Details sections (both desktop and phone copies).
    Video starts at 1:58, where the cover setup begins.
    Opens Cloth & Paper's YouTube video in a pop-up. Nothing from YouTube loads until it's tapped (page stays fast);
    closing the pop-up removes the player so it stops. Uses youtube-nocookie and rel=0 (end suggestions limited to
@@ -5931,7 +5931,9 @@ try {
     if (!descs.length) return false;
     if (document.querySelector('.nt-vid-link')) return true;
     descs.forEach(function (d) {
-      var first = d.querySelector('p');
+      // after the last paragraph of the description text (not inside the Product Details / About accordions)
+      var ps = [].filter.call(d.querySelectorAll('p'), function (x) { return x.textContent.trim() && !x.closest('details, .accordion-item, [class*="accordion"], [data-nt-details]'); });
+      var first = ps[ps.length - 1];
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
       b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
       b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
