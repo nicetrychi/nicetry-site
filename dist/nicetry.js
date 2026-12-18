@@ -5864,11 +5864,11 @@ try {
 /* Nice Try: "1 / Set of 2" option buttons on products people buy in pairs (same look as other option buttons).
    Set of 2 sets the quantity to 2 and shows the pair price.
    - Dessert coupe: Squarespace automatic discount "Coupes are better in pairs: 2 for $58" (buy 1, get the 2nd $6 off) applies at checkout.
-   - Carretto Aperitivo Glass: no discount, just a one-tap pair (Dec 2026). */
+   - Carretto Aperitivo Glass: no discount, just a one-tap pair (Dec 2026). Button reads plain "Set of 2" (plainLabel), matching the mill set. */
 (function () {
   var CFG = {
     '/shop/p/italian-stainless-steel-dessert-cup': { one: '1 coupe', pair: 58, save: 6 },
-    '/shop/p/carretto-aperitivo-glass': { one: '1 glass', pair: 0, save: 0 }
+    '/shop/p/carretto-aperitivo-glass': { one: '1 glass', pair: 0, save: 0, plainLabel: true }
   };
   var cfg = CFG[location.pathname.replace(/\/$/, '')];
   if (!cfg) return;
@@ -5904,7 +5904,7 @@ try {
     var t = document.createElement('div'); t.className = 'variant-option-title title'; t.textContent = 'Buy:';
     row = document.createElement('div'); row.className = 'nt-variant-buttons';
     row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'How many');
-    [[1, cfg.one], [2, 'Set of 2 ($' + (PAIR % 1 ? PAIR.toFixed(2) : PAIR) + ')']].forEach(function (o) {
+    [[1, cfg.one], [2, cfg.plainLabel ? 'Set of 2' : 'Set of 2 ($' + (PAIR % 1 ? PAIR.toFixed(2) : PAIR) + ')']].forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-variant-btn';
       b.setAttribute('role', 'radio'); b.setAttribute('data-q', o[0]); b.textContent = o[1];
       b.addEventListener('click', function (e) { e.preventDefault(); setQty(o[0]); render(); });
