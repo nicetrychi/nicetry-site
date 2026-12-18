@@ -944,3 +944,7 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   .nt-nb-deal.is-plain { padding: 0; background: none; }
   .nt-nb-deal.is-plain .nt-nb-deal-more { margin-top: 0 !important; }
 
+
+/* ==== 98-dessert-coupe-2-for-58-callout.css ==== */
+  .nt-coupe-two { margin-top: 6px; }
+
