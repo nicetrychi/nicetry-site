@@ -1008,3 +1008,19 @@ section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiar
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::before { display: none !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #5C111E !important; color: #F7E6D3 !important; }
 
+/* "Small shop. Big opinions." teaser, rebuilt as a normal Squarespace section on the January draft (replaces the script-built one in 74/75 at go-live).
+   Words are edited in the editor. These rules only set the look. */
+section[data-section-id="6b256463433c29580e3ea714"],
+section[data-section-id="6b256463433c29580e3ea714"] .section-background { background: #F7E6D3 !important; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content { text-align: center; color: #5C111E !important; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content > p:first-child {
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FF5E3D !important; margin-bottom: 14px;
+}
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content h2 { color: #5C111E !important; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content > p:not(:first-child) { color: #5C111E !important; max-width: 36em; margin-left: auto; margin-right: auto; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content > p:last-child { font-weight: 700; font-size: 14px; letter-spacing: .02em; margin-top: 18px; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-button-element--primary {
+  background: #5C111E !important; color: #F7E6D3 !important; border: 2px solid #5C111E !important; font-weight: 700 !important;
+}
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-button-element--primary:hover { background: transparent !important; color: #5C111E !important; }
+
