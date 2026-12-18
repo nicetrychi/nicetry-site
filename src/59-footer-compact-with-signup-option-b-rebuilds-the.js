@@ -1,7 +1,7 @@
 (function () {
   var COLS = [
     ['Shop', [['/shop', 'Shop all'], ['/shop?best=1', 'Bestsellers'], ['/shop/decor', 'Home Accessories'], ['/shop/books', 'Books'], ['/shop/games-activities', 'Games + Activities']]],
-    ['Gifts', [['/2026-holiday-gift-guide', 'The gift guide'], ['/shop?price=under-25', 'Under $25'], ['/shop/gift-cards', 'Gift cards'], ['/shop/greeting-cards', 'Greeting cards']]],
+    ['Gifts', [['/2026-holiday-gift-guide', 'The gift guide'], ['/shop?price=under-25', 'Under $25'], ['/shop/p/nice-try-e-gift-card', 'Gift cards'], ['/shop/greeting-cards', 'Greeting cards']]],
     ['Help', [['/faq', 'Shipping + FAQ'], ['/return-policy', 'Return policy'], ['/privacy-policy', 'Privacy policy'], ['mailto:k@nicetrychi.com', 'k@nicetrychi.com'], ['/about', 'About Nice Try']]]
   ];
   var TAGLINE = 'Cool stuff for coolish people.';

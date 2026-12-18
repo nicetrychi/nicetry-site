@@ -31,7 +31,7 @@
     est.setAttribute('data-nt-later', '1');
     var html = 'Coming soon! This one ships around <strong>' + fmt(d, true) + '</strong>.';
     if (Date.now() < XMAS_END) {
-      html += '<span class="nt-xmas-pdp nt-later-xmas"> It won’t arrive by Christmas. Need a gift sooner? <a href="/shop/gift-cards">Gift cards</a> are emailed instantly.</span>';
+      html += '<span class="nt-xmas-pdp nt-later-xmas"> It won’t arrive by Christmas. Need a gift sooner? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly.</span>';
     }
     est.innerHTML = html;
   }

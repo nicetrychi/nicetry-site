@@ -18,10 +18,10 @@
   }
   var BAR_HTML = before
     ? ntCountdown()
-    : 'Too late to ship? <a href="/shop/gift-cards">Gift cards</a> are emailed instantly · ';
+    : 'Too late to ship? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly · ';
   var PDP_HTML = before
     ? ' Arrives by Christmas if you order by Wed, Dec 16.'
-    : ' May not arrive by Christmas. <a href="/shop/gift-cards">Gift cards</a> are emailed instantly.';
+    : ' May not arrive by Christmas. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly.';
 
   function bar() {
     var p = document.querySelector('.sqs-announcement-bar-text-inner p');

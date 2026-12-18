@@ -9,7 +9,7 @@ Nice Try: GA4 event for gift-guide clicks on the homepage hero, the "Who are you
     if (a.closest('.fe-block-f6f526fdef0099fa4471')) return 'hero_button';
     if (a.closest('.fe-block-12d37fd3322cabb5bd4b')) {
       var h = a.getAttribute('href') || '';
-      if (/[?&]price=|gift-cards/.test(h)) return 'budget_chip';
+      if (/[?&]price=|gift-card/.test(h)) return 'budget_chip';
       if (/#/.test(h)) return 'persona_chip';
       return 'see_whole_guide';
     }

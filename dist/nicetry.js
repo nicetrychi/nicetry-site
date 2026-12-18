@@ -3006,7 +3006,7 @@ try {
       '<div class="nt-gifts-panel"><div class="nt-gifts-inner">' +
         '<div class="nt-gp-col"><p class="nt-gp-h">Who’s it for?</p>' + peopleLinks() + '</div>' +
         '<div class="nt-gp-col"><p class="nt-gp-h">By budget</p>' + budgetLinks() +
-          '<p class="nt-gp-h">Last-minute</p><a href="/shop/gift-cards">Gift cards</a><p class="nt-gp-note">Emailed instantly</p>' +
+          '<p class="nt-gp-h">Last-minute</p><a href="/shop/p/nice-try-e-gift-card">Gift cards</a><p class="nt-gp-note">Emailed instantly</p>' +
           '<a class="nt-gp-all" href="' + GUIDE + '">The full gift guide →</a></div>' +
       '</div></div>';
     list.insertBefore(item, list.firstElementChild);
@@ -3032,7 +3032,7 @@ try {
       '<button type="button" class="nt-mm-toggle" aria-expanded="false">Gifts<span class="nt-mm-plus" aria-hidden="true">+</span></button>' +
       '<div class="nt-mm-sub">' +
         '<div class="nt-mm-group"><p class="nt-gp-h">Who’s it for?</p>' + peopleLinks() + '</div>' +
-        '<div class="nt-mm-group"><p class="nt-gp-h">By budget</p><div class="nt-mm-chips">' + budgetLinks() + '<a href="/shop/gift-cards">Gift cards</a></div></div>' +
+        '<div class="nt-mm-group"><p class="nt-gp-h">By budget</p><div class="nt-mm-chips">' + budgetLinks() + '<a href="/shop/p/nice-try-e-gift-card">Gift cards</a></div></div>' +
         '<a class="nt-mm-all" href="' + GUIDE + '">See the full gift guide →</a>' +
       '</div>';
     wrap.insertBefore(item, wrap.firstElementChild);
@@ -3057,7 +3057,7 @@ try {
       var row = document.createElement('nav');
       row.className = 'nt-budget-row';
       row.setAttribute('aria-label', 'Shop by budget');
-      row.innerHTML = '<span class="nt-budget-label">Or by budget:</span>' + budgetLinks() + '<a href="/shop/gift-cards">Gift cards</a>';
+      row.innerHTML = '<span class="nt-budget-label">Or by budget:</span>' + budgetLinks() + '<a href="/shop/p/nice-try-e-gift-card">Gift cards</a>';
       var ps = head.querySelector('.nt-gg-ps');
       head.insertBefore(row, ps || null);
     }
@@ -3071,7 +3071,7 @@ try {
       nh.classList.add('nt-hp-budget-h');
       nh.textContent = 'Or shop by budget';
       hc.insertBefore(nh, lastP);
-      BUDGET.concat([['/shop/gift-cards', 'Gift cards']]).forEach(function (b) {
+      BUDGET.concat([['/shop/p/nice-try-e-gift-card', 'Gift cards']]).forEach(function (b) {
         var p = document.createElement('p');
         p.className = 'nt-hp-budget-p';
         p.style.whiteSpace = 'pre-wrap';
@@ -3083,7 +3083,7 @@ try {
       // Phones: the persona row scrolls sideways, so budget gets its own row underneath
       var mob = document.createElement('div');
       mob.className = 'nt-hp-budget-mob';
-      mob.innerHTML = '<p class="nt-hp-budget-mob-h">Or shop by budget</p><div class="nt-hp-budget-mob-row">' + BUDGET.concat([['/shop/gift-cards', 'Gift cards']]).map(function (b) { return '<a href="' + b[0] + '">' + esc(b[1]) + '</a>'; }).join('') + '</div>';
+      mob.innerHTML = '<p class="nt-hp-budget-mob-h">Or shop by budget</p><div class="nt-hp-budget-mob-row">' + BUDGET.concat([['/shop/p/nice-try-e-gift-card', 'Gift cards']]).map(function (b) { return '<a href="' + b[0] + '">' + esc(b[1]) + '</a>'; }).join('') + '</div>';
       hc.parentNode.insertBefore(mob, hc.nextSibling);
     }
   }
@@ -3244,7 +3244,7 @@ Nice Try: GA4 event for gift-guide clicks on the homepage hero, the "Who are you
     if (a.closest('.fe-block-f6f526fdef0099fa4471')) return 'hero_button';
     if (a.closest('.fe-block-12d37fd3322cabb5bd4b')) {
       var h = a.getAttribute('href') || '';
-      if (/[?&]price=|gift-cards/.test(h)) return 'budget_chip';
+      if (/[?&]price=|gift-card/.test(h)) return 'budget_chip';
       if (/#/.test(h)) return 'persona_chip';
       return 'see_whole_guide';
     }
@@ -3290,10 +3290,10 @@ try {
   }
   var BAR_HTML = before
     ? ntCountdown()
-    : 'Too late to ship? <a href="/shop/gift-cards">Gift cards</a> are emailed instantly · ';
+    : 'Too late to ship? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly · ';
   var PDP_HTML = before
     ? ' Arrives by Christmas if you order by Wed, Dec 16.'
-    : ' May not arrive by Christmas. <a href="/shop/gift-cards">Gift cards</a> are emailed instantly.';
+    : ' May not arrive by Christmas. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly.';
 
   function bar() {
     var p = document.querySelector('.sqs-announcement-bar-text-inner p');
@@ -3518,7 +3518,7 @@ try {
     est.setAttribute('data-nt-later', '1');
     var html = 'Coming soon! This one ships around <strong>' + fmt(d, true) + '</strong>.';
     if (Date.now() < XMAS_END) {
-      html += '<span class="nt-xmas-pdp nt-later-xmas"> It won’t arrive by Christmas. Need a gift sooner? <a href="/shop/gift-cards">Gift cards</a> are emailed instantly.</span>';
+      html += '<span class="nt-xmas-pdp nt-later-xmas"> It won’t arrive by Christmas. Need a gift sooner? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly.</span>';
     }
     est.innerHTML = html;
   }
@@ -3631,7 +3631,7 @@ try {
 (function () {
   var COLS = [
     ['Shop', [['/shop', 'Shop all'], ['/shop?best=1', 'Bestsellers'], ['/shop/decor', 'Home Accessories'], ['/shop/books', 'Books'], ['/shop/games-activities', 'Games + Activities']]],
-    ['Gifts', [['/2026-holiday-gift-guide', 'The gift guide'], ['/shop?price=under-25', 'Under $25'], ['/shop/gift-cards', 'Gift cards'], ['/shop/greeting-cards', 'Greeting cards']]],
+    ['Gifts', [['/2026-holiday-gift-guide', 'The gift guide'], ['/shop?price=under-25', 'Under $25'], ['/shop/p/nice-try-e-gift-card', 'Gift cards'], ['/shop/greeting-cards', 'Greeting cards']]],
     ['Help', [['/faq', 'Shipping + FAQ'], ['/return-policy', 'Return policy'], ['/privacy-policy', 'Privacy policy'], ['mailto:k@nicetrychi.com', 'k@nicetrychi.com'], ['/about', 'About Nice Try']]]
   ];
   var TAGLINE = 'Cool stuff for coolish people.';

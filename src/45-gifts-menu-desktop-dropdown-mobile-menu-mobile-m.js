@@ -28,7 +28,7 @@
       '<div class="nt-gifts-panel"><div class="nt-gifts-inner">' +
         '<div class="nt-gp-col"><p class="nt-gp-h">Who’s it for?</p>' + peopleLinks() + '</div>' +
         '<div class="nt-gp-col"><p class="nt-gp-h">By budget</p>' + budgetLinks() +
-          '<p class="nt-gp-h">Last-minute</p><a href="/shop/gift-cards">Gift cards</a><p class="nt-gp-note">Emailed instantly</p>' +
+          '<p class="nt-gp-h">Last-minute</p><a href="/shop/p/nice-try-e-gift-card">Gift cards</a><p class="nt-gp-note">Emailed instantly</p>' +
           '<a class="nt-gp-all" href="' + GUIDE + '">The full gift guide →</a></div>' +
       '</div></div>';
     list.insertBefore(item, list.firstElementChild);
@@ -54,7 +54,7 @@
       '<button type="button" class="nt-mm-toggle" aria-expanded="false">Gifts<span class="nt-mm-plus" aria-hidden="true">+</span></button>' +
       '<div class="nt-mm-sub">' +
         '<div class="nt-mm-group"><p class="nt-gp-h">Who’s it for?</p>' + peopleLinks() + '</div>' +
-        '<div class="nt-mm-group"><p class="nt-gp-h">By budget</p><div class="nt-mm-chips">' + budgetLinks() + '<a href="/shop/gift-cards">Gift cards</a></div></div>' +
+        '<div class="nt-mm-group"><p class="nt-gp-h">By budget</p><div class="nt-mm-chips">' + budgetLinks() + '<a href="/shop/p/nice-try-e-gift-card">Gift cards</a></div></div>' +
         '<a class="nt-mm-all" href="' + GUIDE + '">See the full gift guide →</a>' +
       '</div>';
     wrap.insertBefore(item, wrap.firstElementChild);
@@ -79,7 +79,7 @@
       var row = document.createElement('nav');
       row.className = 'nt-budget-row';
       row.setAttribute('aria-label', 'Shop by budget');
-      row.innerHTML = '<span class="nt-budget-label">Or by budget:</span>' + budgetLinks() + '<a href="/shop/gift-cards">Gift cards</a>';
+      row.innerHTML = '<span class="nt-budget-label">Or by budget:</span>' + budgetLinks() + '<a href="/shop/p/nice-try-e-gift-card">Gift cards</a>';
       var ps = head.querySelector('.nt-gg-ps');
       head.insertBefore(row, ps || null);
     }
@@ -93,7 +93,7 @@
       nh.classList.add('nt-hp-budget-h');
       nh.textContent = 'Or shop by budget';
       hc.insertBefore(nh, lastP);
-      BUDGET.concat([['/shop/gift-cards', 'Gift cards']]).forEach(function (b) {
+      BUDGET.concat([['/shop/p/nice-try-e-gift-card', 'Gift cards']]).forEach(function (b) {
         var p = document.createElement('p');
         p.className = 'nt-hp-budget-p';
         p.style.whiteSpace = 'pre-wrap';
@@ -105,7 +105,7 @@
       // Phones: the persona row scrolls sideways, so budget gets its own row underneath
       var mob = document.createElement('div');
       mob.className = 'nt-hp-budget-mob';
-      mob.innerHTML = '<p class="nt-hp-budget-mob-h">Or shop by budget</p><div class="nt-hp-budget-mob-row">' + BUDGET.concat([['/shop/gift-cards', 'Gift cards']]).map(function (b) { return '<a href="' + b[0] + '">' + esc(b[1]) + '</a>'; }).join('') + '</div>';
+      mob.innerHTML = '<p class="nt-hp-budget-mob-h">Or shop by budget</p><div class="nt-hp-budget-mob-row">' + BUDGET.concat([['/shop/p/nice-try-e-gift-card', 'Gift cards']]).map(function (b) { return '<a href="' + b[0] + '">' + esc(b[1]) + '</a>'; }).join('') + '</div>';
       hc.parentNode.insertBefore(mob, hc.nextSibling);
     }
   }
