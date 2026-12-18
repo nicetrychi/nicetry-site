@@ -5372,8 +5372,8 @@ try {
 
 /* ==== 92-notebook-covers-fill-it-with-4-notebooks.js ==== */
 try {
-/* Nice Try: Travel notebook covers. Choose "Cover only" or "Cover + 4 notebooks".
-   With notebooks, the shopper picks any 4 Pocket Plus notebooks. Each one is added to the cart
+/* Nice Try: Travel notebook covers. Choose "Cover only" or "Cover + notebooks".
+   With notebooks, the shopper picks 1 to 4 Pocket Plus notebooks (the cover holds four). Each one is added to the cart
    as its own line item from the Travel Notebook (Pocket Plus) listing, so its stock is the real stock. */
 (function () {
   var COVERS = {
@@ -5407,7 +5407,7 @@ try {
     var el = priceEl(); if (!el) return;
     if (basePriceText == null) basePriceText = el.textContent.trim();
     var base = parseFloat(basePriceText.replace(/[^0-9.]/g, '')) || 0;
-    var want = mode === 'kit' ? money(base + NEED * nbPrice) : basePriceText;
+    var want = mode === 'kit' && picked() > 0 ? money(base + picked() * nbPrice) : basePriceText;
     if (el.textContent.trim() !== want) { el.__ntSet = true; el.textContent = want; setTimeout(function () { el.__ntSet = false; }, 0); }
   }
 
@@ -5419,8 +5419,8 @@ try {
     });
     picker.hidden = mode !== 'kit';
     var n = picked(), qty = qtyWanted();
-    countLine.textContent = n === NEED ? 'All set: 4 notebooks picked.' : 'Pick any ' + NEED + ' (' + (NEED - n) + ' to go). Mix and match, or double up.';
-    countLine.classList.toggle('is-done', n === NEED);
+    countLine.textContent = n === 0 ? 'Pick 1 to 4. The cover holds four, so mix, match or double up.' : n === NEED ? 'Fully loaded: 4 notebooks picked.' : n + ' picked. Room for ' + (NEED - n) + ' more, or add to cart as is.';
+    countLine.classList.toggle('is-done', n > 0);
     picker.querySelectorAll('.nt-nb-row').forEach(function (row) {
       var sku = row.getAttribute('data-sku'); var st = styles.filter(function (s) { return s.sku === sku; })[0];
       var c = picks[sku] || 0;
@@ -5444,7 +5444,7 @@ try {
     t.textContent = 'Notebooks:';
     var row = document.createElement('div'); row.className = 'nt-variant-buttons nt-nb-mode';
     row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Notebooks');
-    [['cover', 'Cover only'], ['kit', 'Cover + 4 notebooks (+$' + (NEED * nbPrice) + ')']].forEach(function (m) {
+    [['cover', 'Cover only'], ['kit', 'Cover + notebooks ($' + nbPrice + ' each)']].forEach(function (m) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-variant-btn';
       b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m[0]); b.textContent = m[1];
       b.addEventListener('click', function (e) {
@@ -5499,8 +5499,8 @@ try {
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.product-detail .sqs-add-to-cart-button, .ProductItem-details .sqs-add-to-cart-button');
     if (!btn || !q('.nt-nb-kit')) return;
-    if (mode === null) { e.preventDefault(); e.stopImmediatePropagation(); showNudge('Cover only, or cover + 4 notebooks? Pick one above \u2191'); return; }
-    if (mode === 'kit' && picked() !== NEED) { e.preventDefault(); e.stopImmediatePropagation(); showNudge('Pick ' + (NEED - picked()) + ' more notebook' + (NEED - picked() === 1 ? '' : 's') + ' above \u2191'); return; }
+    if (mode === null) { e.preventDefault(); e.stopImmediatePropagation(); showNudge('Cover only, or cover + notebooks? Pick one above \u2191'); return; }
+    if (mode === 'kit' && picked() === 0) { e.preventDefault(); e.stopImmediatePropagation(); showNudge('Pick at least 1 notebook above \u2191 (or choose Cover only)'); return; }
     if (mode === 'kit') {
       var qty = qtyWanted(), short = null;
       styles.forEach(function (s) { if ((picks[s.sku] || 0) * qty > s.stock) short = s; });
@@ -5541,7 +5541,7 @@ try {
     try {
       if (String(url).indexOf('/api/commerce/shopping-cart/entries') > -1 && typeof body === 'string') {
         var d = JSON.parse(body);
-        if (d && d.itemId === COVER_ID && mode === 'kit' && picked() === NEED) { var qty = d.quantity || 1; ok(function () { addNotebooks(qty); }); }
+        if (d && d.itemId === COVER_ID && mode === 'kit' && picked() > 0) { var qty = d.quantity || 1; ok(function () { addNotebooks(qty); }); }
       }
     } catch (e) {}
   }
