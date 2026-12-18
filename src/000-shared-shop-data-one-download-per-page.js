@@ -2,7 +2,9 @@
    Several features (restock tags, cart-add analytics, free-shipping gauge, quick add, "More stuff you might love",
    search, About, SEO) each fetch '/shop?format=json' (about 2 MB). This must run first: it answers every request
    for that exact URL from a single shared download, so the page fetches it once instead of 2-4 times.
-   Other URLs, and other methods, pass straight through. */
+   It also answers single-product requests ('/shop/p/<slug>?format=json', about 25 KB each; the homepage made 45 of
+   them for quick add and hover photos) from that same list, as { item: ... }. A product that isn't in the list
+   falls back to the network. Other URLs, and other methods, pass straight through. */
 (function () {
   if (!window.fetch || window.__ntShopShare) return;
   window.__ntShopShare = 1;
@@ -16,9 +18,37 @@
     var rest = Array.from(u.searchParams.keys()).filter(function (k) { return k !== 'format' && k !== 'offset'; });
     return rest.length ? null : 'shop|' + o;
   }
+  function productSlug(input) {
+    var u = typeof input === 'string' ? input : (input && input.url) || '';
+    try { u = new URL(u, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin) return null;
+    var m = u.pathname.match(/^\/shop\/p\/([^\/]+)\/?$/);
+    if (!m || u.searchParams.get('format') !== 'json') return null;
+    if (Array.from(u.searchParams.keys()).some(function (k) { return k !== 'format'; })) return null;
+    return decodeURIComponent(m[1]);
+  }
+  var bySlug = null;
+  function listMap() {
+    if (!bySlug) bySlug = window.fetch('/shop?format=json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var map = {};
+      (j.items || []).forEach(function (it) { if (it.urlId) map[it.urlId] = it; });
+      return map;
+    }).catch(function () { bySlug = null; return {}; });
+    return bySlug;
+  }
   window.fetch = function (input, init) {
     var method = (init && init.method) || (input && input.method) || 'GET';
-    var k = String(method).toUpperCase() === 'GET' ? key(input) : null;
+    var get = String(method).toUpperCase() === 'GET';
+    var slug = get ? productSlug(input) : null;
+    if (slug) {
+      var self = this, args = arguments;
+      return listMap().then(function (map) {
+        var it = map[slug];
+        if (!it) return orig.apply(self, args);
+        return new Response(JSON.stringify({ item: it }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      });
+    }
+    var k = get ? key(input) : null;
     if (!k) return orig.apply(this, arguments);
     if (!pending[k]) {
       pending[k] = orig.call(window, input, init).then(function (r) {
