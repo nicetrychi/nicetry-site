@@ -1088,9 +1088,15 @@ html body .product-mark.sold-out {
   height: auto !important;
 }
 /* left-side tags */
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-list-item .product-list-image-wrapper::after,
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-block .image-container::after,
 html body .product-list-image-wrapper::after,
 html body .product-block .image-container::after { top: 12px !important; left: 12px !important; right: auto !important; bottom: auto !important; }
 /* right-side tags */
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-list-item .product-mark.sale.sale,
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-list-item .product-mark.sold-out.sold-out,
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-block .product-mark.sale.sale,
+html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-block .product-mark.sold-out.sold-out,
 html body .product-mark.sale,
 html body .product-mark.sold-out { position: absolute !important; top: 12px !important; right: 12px !important; left: auto !important; bottom: auto !important; margin: 0 !important; z-index: 3; }
 html body .product-mark.sale { background: #FF5D3D !important; color: #FFFFFF !important; }
