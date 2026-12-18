@@ -8,7 +8,7 @@
     '/shop/p/clear-vinyl-travel-notebook-cover': { id: '2sFfFPae-js', start: 118 },
     '/shop/p/act-of-keeping-notebook-cover': { id: '2sFfFPae-js', start: 118 }, // same mechanism; video shows the plain clear cover
     '/shop/p/commonplace-notebook-set': { id: 'DnoKFyySlIM', start: 0 },
-    '/shop/p/hoptimist-bumble-chrome-e3r7n': { id: 'cathJGmWU-A', start: 0, label: 'Watch it bobble' } // Hoptimist Bumble, Oak (its URL says chrome)
+    '/shop/p/hoptimist-bumble-oak': { id: 'cathJGmWU-A', start: 0, label: 'Watch it bobble' } // Hoptimist Bumble, Oak
   };
   var CFG = PAGES[location.pathname.replace(/\/$/, '')];
   if (!CFG) return;
