@@ -5419,7 +5419,7 @@ try {
     });
     picker.hidden = mode !== 'kit';
     var n = picked(), qty = qtyWanted();
-    countLine.textContent = n === 0 ? 'Pick 1 to 4. The cover holds four, so mix, match or double up.' : n === NEED ? 'Fully loaded: 4 notebooks picked.' : n + ' picked. Room for ' + (NEED - n) + ' more, or add to cart as is.';
+    countLine.textContent = n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up.' : n === NEED ? 'Fully loaded: 4 notebooks picked.' : n + ' picked. Room for ' + (NEED - n) + ' more, or add to cart as is.';
     countLine.classList.toggle('is-done', n > 0);
     picker.querySelectorAll('.nt-nb-row').forEach(function (row) {
       var sku = row.getAttribute('data-sku'); var st = styles.filter(function (s) { return s.sku === sku; })[0];
