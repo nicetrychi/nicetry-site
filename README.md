@@ -19,14 +19,14 @@ The Code Injection **Header** stays in Squarespace. It's small, and parts of it 
 
 1. Edit the file in `src/` (or add a new one and list it in `src/manifest.json`).
 2. Run `npm install` once, then `npm run build`.
-3. Commit, then create a new release/tag with the next version number, e.g. `v1.0.1`.
-4. In Squarespace Code Injection, change the version number in the 4 links (2 in Header, 2 in Footer) to the new one.
+3. Commit and push to `main`.
+4. In Squarespace Code Injection, change the commit in the 4 links (2 in Header, 2 in Footer) to the new full commit hash (`git rev-parse HEAD`). A release tag such as `v1.0.6` works too, if you create one.
 
-Version numbers matter: jsDelivr caches tagged versions permanently, so a new tag is the reliable way to make a change go live everywhere at once.
+Pinning matters: jsDelivr caches a commit hash or tag permanently, so pointing the links at a new commit is the reliable way to make a change go live everywhere at once (and pointing back is an instant rollback).
 
 ## Rolling back
 
-Change the version number in Code Injection back to the previous tag. To undo the move entirely, paste the footer backup (kept outside this repo) back into Code Injection → Footer.
+Change the commit in Code Injection back to the previous one (`git log --oneline` lists them). To undo the move entirely, paste the footer backup (kept outside this repo) back into Code Injection → Footer.
 
 ## Notes
 
