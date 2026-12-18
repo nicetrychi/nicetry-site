@@ -5932,12 +5932,20 @@ try {
     if (document.querySelector('.nt-vid-link')) return true;
     descs.forEach(function (d) {
       // after the last paragraph of the description text (not inside the Product Details / About accordions)
-      var ps = [].filter.call(d.querySelectorAll('p'), function (x) { return x.textContent.trim() && !x.closest('details, .accordion-item, [class*="accordion"], [data-nt-details]'); });
+      // [details] ... [/details] markers become accordions (src/11); stop at the first marker in case they aren't built yet
+      var ps = [], hitMarker = false;
+      [].forEach.call(d.querySelectorAll('p'), function (x) {
+        var t = x.textContent.trim();
+        if (/^\[\/?details/i.test(t)) hitMarker = true;
+        if (!hitMarker && t && !x.closest('details, .accordion-item, [class*="accordion"]')) ps.push(x);
+      });
       var first = ps[ps.length - 1];
+      var acc = d.querySelector('details.product-details-section');
+      if (acc && (!first || (first.compareDocumentPosition(acc) & Node.DOCUMENT_POSITION_PRECEDING))) first = null;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
       b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
       b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
-      if (first && first.parentNode) first.parentNode.insertBefore(b, first.nextSibling); else d.insertBefore(b, d.firstChild);
+      if (first && first.parentNode) first.parentNode.insertBefore(b, first.nextSibling); else if (acc) acc.parentNode.insertBefore(b, acc); else d.appendChild(b);
     });
     return true;
   }
