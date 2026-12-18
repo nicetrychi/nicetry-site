@@ -1,0 +1,24 @@
+/* Nice Try (Dec 2026): Hero A for the January homepage, built on the hidden page "Home DRAFT January (new hero)".
+   Scoped to that section only, so nothing on the live site changes until the draft becomes the homepage.
+   Look: cream background, orange pill eyebrow, maroon headline and text, maroon pill + outline pill buttons. */
+section[data-section-id="6b255fe3149d825cfa8382ec"] { background: #F7E6D3 !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .section-background { background: #F7E6D3 !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content,
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content h1,
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content p { color: #5C111E !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content > p:first-child {
+  display: inline-block; background: #FF5E3D; color: #5C111E !important; border-radius: 999px;
+  padding: 7px 14px; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2;
+}
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content > p:not(:first-child) { font-size: 19px; line-height: 1.45; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-container { text-align: left !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-element {
+  display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; min-height: 56px;
+  padding: 0 32px !important; border-radius: 999px !important; font-weight: 700 !important; letter-spacing: .04em;
+}
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary { background: #5C111E !important; color: #F7E6D3 !important; border: 2px solid #5C111E !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary:hover { background: #FF5E3D !important; border-color: #FF5E3D !important; color: #5C111E !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary { background: transparent !important; color: #5C111E !important; border: 2px solid #5C111E !important; text-decoration: none !important; box-shadow: none !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::after,
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::before { display: none !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #5C111E !important; color: #F7E6D3 !important; }
