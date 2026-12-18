@@ -996,11 +996,12 @@ section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b40690
 section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e::after { content: ""; position: absolute; inset: 0; background: rgba(30, 8, 12, 0.38); pointer-events: none; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-f214798731e5d2547029, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { z-index: 2 !important; }
-/* desktop placement: bottom-left */
+/* desktop placement: bottom-left, and a shorter section so the buttons show without scrolling on a laptop */
 @media (min-width: 768px) {
-  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-f214798731e5d2547029 { grid-area: 12 / 2 / 19 / 14 !important; }
-  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95 { grid-area: 20 / 2 / 22 / 7 !important; }
-  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { grid-area: 20 / 7 / 22 / 12 !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fluid-engine { grid-template-rows: repeat(13, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto)) !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-f214798731e5d2547029 { grid-area: 4 / 2 / 11 / 14 !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95 { grid-area: 12 / 2 / 14 / 7 !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { grid-area: 12 / 7 / 14 / 12 !important; }
 }
 /* text */
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content h1, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content p { color: #FFFFFF !important; }
