@@ -5672,11 +5672,11 @@ try {
 /* Nice Try (Dec 2026): "More stuff you might love" on product pages shows alternatives, not random items.
    Picks: same subcategory first, then same top category, then bestsellers. Never repeats this product's
    "Pairs well with" add-ons, never shows sold-out items, gift cards, or greeting cards (unless you're on a card).
-   Bestseller-tagged products go first in each group; the rest rotate daily. Replaces Squarespace's own picks
+   Within each group, products sharing the most descriptive tags go first, then bestsellers; ties rotate daily. Replaces Squarespace's own picks
    inside the existing section, so styling, quick add (+), maker names and stickers all still apply. */
 (function () {
   if (!/^\/shop\/p\//.test(location.pathname)) return;
-  var CACHE_KEY = 'ntRelData1', CACHE_MS = 30 * 60 * 1000;
+  var CACHE_KEY = 'ntRelData2', CACHE_MS = 30 * 60 * 1000;
 
   function slug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -5735,10 +5735,20 @@ try {
     var skip = {}; skip[me.id] = 1; me.add.forEach(function (a) { skip[a] = 1; });
     var ok = data.items.filter(function (it) { return !skip[it.id] && it.s && !it.gift && (me.card || !it.card) && it.img.length; });
     var day = new Date().toISOString().slice(0, 10) + me.id;
+    // specific tags (not gift/occasion/maker/merch tags) say what a product actually is
+    var GENERIC = /^(gift|for-|author-|bestseller|popular|new|sale|kristins-pick|not-restocking|ships-|stocking|birthday|housewarming|wedding|host|hostess|holiday|christmas|small-batch|independent|artisan|made-in|family-made|modern|contemporary|minimalist|unique|cool|fun|cute)/;
+    var mine = me.tags.filter(function (t) { return !GENERIC.test(t) && !/-gift$|gifts?-/.test(t); });
+    function overlap(it) { var n = 0; for (var i = 0; i < it.tags.length; i++) if (mine.indexOf(it.tags[i]) >= 0) n++; return n; }
     function order(list) {
-      var best = list.filter(function (it) { return it.tags.indexOf('bestseller') >= 0; });
-      var rest = list.filter(function (it) { return it.tags.indexOf('bestseller') < 0; });
-      return seeded(best, day + 'b').concat(seeded(rest, day + 'r'));
+      var mixed = seeded(list, day);
+      var rank = {}; mixed.forEach(function (it, i) { rank[it.id] = i; });
+      return mixed.sort(function (a, b) {
+        var oa = Math.min(overlap(a), 4), ob = Math.min(overlap(b), 4);
+        if (oa !== ob) return ob - oa;
+        var ba = a.tags.indexOf('bestseller') >= 0 ? 1 : 0, bb = b.tags.indexOf('bestseller') >= 0 ? 1 : 0;
+        if (ba !== bb) return bb - ba;
+        return rank[a.id] - rank[b.id];
+      });
     }
     var used = {}, out = [];
     function take(list) { order(list).forEach(function (it) { if (out.length < n && !used[it.id]) { used[it.id] = 1; out.push(it); } }); }
@@ -5758,7 +5768,7 @@ try {
     var price = it.min !== it.max ? 'from ' + money(it.min) : money(it.min);
     if (it.sale) price = '<span class="visually-hidden">Sale Price:</span> <span class="sale-price"> ' + money(it.min) + ' </span> <span class="visually-hidden">Original Price:</span> <span class="original-price"> ' + money(it.sale) + ' </span>';
     var hover = it.img[1];
-    return '<div class="product-list-item nt-rel-item ' + it.tags.map(function (t) { return 'tag-' + t; }).join(' ') + '" data-nt-rel="' + i + '">' +
+    return '<div class="product-list-item is-loaded nt-rel-item ' + it.tags.map(function (t) { return 'tag-' + t; }).join(' ') + '" data-nt-rel="' + i + '">' +
       '<a class="product-list-item-link" href="' + esc(it.u) + '" aria-label="' + esc(it.t) + '">' +
       '<div class="product-list-image-wrapper"><figure class="product-list-item-image" data-test="plp-grid-image">' +
       '<div class="grid-image-wrapper' + (hover ? ' has-hover-img' : '') + '">' +
