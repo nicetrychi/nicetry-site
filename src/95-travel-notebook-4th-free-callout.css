@@ -5,3 +5,5 @@
   .nt-nb-deal-line { font-size: .9em; margin-top: 2px !important; }
   .nt-nb-deal-more { font-size: .85em; margin-top: 8px !important; }
   .nt-nb-deal-more a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .nt-nb-deal.is-plain { padding: 0; background: none; }
+  .nt-nb-deal.is-plain .nt-nb-deal-more { margin-top: 0 !important; }

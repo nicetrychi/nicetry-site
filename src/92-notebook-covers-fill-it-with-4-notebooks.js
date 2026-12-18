@@ -9,6 +9,7 @@
   var NB_PATH = '/shop/p/travel-notebook-pocket-plus';
   var NB_ID = '6ab6e3c70c65b027d6f3e64b';
   var NEED = 4;
+  var FREE4 = false; // true when the Squarespace "Your 4th notebook's on us" discount is active
   var path = location.pathname.replace(/\/$/, '');
   var COVER_ID = COVERS[path];
   if (!COVER_ID) return;
@@ -33,7 +34,7 @@
     var el = priceEl(); if (!el) return;
     if (basePriceText == null) basePriceText = el.textContent.trim();
     var base = parseFloat(basePriceText.replace(/[^0-9.]/g, '')) || 0;
-    var paid = picked() === NEED ? NEED - 1 : picked();
+    var paid = FREE4 && picked() === NEED ? NEED - 1 : picked();
     var want = mode === 'kit' && picked() > 0 ? money(base + paid * nbPrice) : basePriceText;
     if (el.textContent.trim() !== want) { el.__ntSet = true; el.textContent = want; setTimeout(function () { el.__ntSet = false; }, 0); }
   }
@@ -46,7 +47,7 @@
     });
     picker.hidden = mode !== 'kit';
     var n = picked(), qty = qtyWanted();
-    countLine.textContent = n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up. Pick 4 and the 4th is on us.' : n === NEED ? 'Fully loaded. Your 4th notebook is on us.' : n === NEED - 1 ? '3 picked. Add a 4th, it\u2019s on us.' : n + ' picked. Room for ' + (NEED - n) + ' more, and the 4th is free.';
+    countLine.textContent = !FREE4 ? (n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up.' : n === NEED ? 'Fully loaded: 4 notebooks picked.' : n + ' picked. Room for ' + (NEED - n) + ' more, or add to cart as is.') : n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up. Pick 4 and the 4th is on us.' : n === NEED ? 'Fully loaded. Your 4th notebook is on us.' : n === NEED - 1 ? '3 picked. Add a 4th, it\u2019s on us.' : n + ' picked. Room for ' + (NEED - n) + ' more, and the 4th is free.';
     countLine.classList.toggle('is-done', n > 0);
     picker.querySelectorAll('.nt-nb-row').forEach(function (row) {
       var sku = row.getAttribute('data-sku'); var st = styles.filter(function (s) { return s.sku === sku; })[0];
@@ -71,7 +72,7 @@
     t.textContent = 'Notebooks:';
     var row = document.createElement('div'); row.className = 'nt-variant-buttons nt-nb-mode';
     row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Notebooks');
-    [['cover', 'Cover only'], ['kit', 'Cover + notebooks (4th one free)']].forEach(function (m) {
+    [['cover', 'Cover only'], ['kit', FREE4 ? 'Cover + notebooks (4th one free)' : 'Cover + notebooks ($' + nbPrice + ' each)']].forEach(function (m) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-variant-btn';
       b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m[0]); b.textContent = m[1];
       b.addEventListener('click', function (e) {

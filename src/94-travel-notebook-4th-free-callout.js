@@ -2,6 +2,7 @@
    (Squarespace discount "Your 4th notebook's on us": buy 3, get 1 free, any styles). Cross-links the covers. */
 (function () {
   if (location.pathname.replace(/\/$/, '') !== '/shop/p/travel-notebook-pocket-plus') return;
+  var FREE4 = false; // true when the Squarespace "Your 4th notebook's on us" discount is active
   var box, line;
   function qty() {
     var el = document.querySelector('.product-detail .product-quantity-input input, .ProductItem-details .product-quantity-input input');
@@ -23,7 +24,8 @@
     line = document.createElement('p'); line.className = 'nt-nb-deal-line';
     var more = document.createElement('p'); more.className = 'nt-nb-deal-more';
     more.innerHTML = 'Need somewhere to keep them? The <a href="/shop/p/clear-vinyl-travel-notebook-cover">Clear Vinyl</a> and <a href="/shop/p/act-of-keeping-notebook-cover">Act of Keeping</a> covers hold four.';
-    box.appendChild(h); box.appendChild(line); box.appendChild(more);
+    if (FREE4) { box.appendChild(h); box.appendChild(line); } else { box.classList.add('is-plain'); line = null; }
+    box.appendChild(more);
     ac.parentNode.insertBefore(box, ac);
     document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('.product-quantity-input')) render(); }, true);
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.product-quantity-input')) setTimeout(render, 30); }, true);
