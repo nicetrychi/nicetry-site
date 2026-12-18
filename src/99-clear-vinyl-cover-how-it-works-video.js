@@ -51,7 +51,7 @@
       var acc = d.querySelector('details.product-details-section');
       if (acc && (!first || (first.compareDocumentPosition(acc) & Node.DOCUMENT_POSITION_PRECEDING))) first = null;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
-      b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
+      b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6\uFE0E</span><span class="nt-vid-text">Watch how it works</span>';
       b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
       if (first && first.parentNode) first.parentNode.insertBefore(b, first.nextSibling); else if (acc) acc.parentNode.insertBefore(b, acc); else d.appendChild(b);
     });

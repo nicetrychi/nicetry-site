@@ -954,14 +954,21 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
 
 /* ==== 100-clear-vinyl-cover-how-it-works-video.css ==== */
   /* "Watch how it works" video link + pop-up */
-  .nt-vid-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 1.2em; padding: 0; background: none; border: 0; font: inherit; font-size: .9em; font-weight: 700; color: #FF5D3D; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .nt-vid-play { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #FF5D3D; color: #fff; font-size: 10px; text-decoration: none; padding-left: 2px; }
+  /* matches the "Drop a hint" link: maroon text, orange underline, orange circle; hover = maroon circle + maroon underline */
+  html body:not(.sqs-edit-mode-active) .nt-vid-link { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 1.2em; padding: 4px 0; background: none; border: 0; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #5A111D; text-decoration: none; }
+  html body:not(.sqs-edit-mode-active) .nt-vid-text { text-decoration: underline; text-decoration-color: #FF5D3D; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .15s ease; }
+  html body:not(.sqs-edit-mode-active) .nt-vid-play { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: #FF5D3D; color: #FFFFFF; font-size: 12px; padding-left: 2px; transition: background-color .15s ease, color .15s ease; }
+  html body:not(.sqs-edit-mode-active) .nt-vid-link:hover .nt-vid-play, html body:not(.sqs-edit-mode-active) .nt-vid-link:focus-visible .nt-vid-play { background: #5A111D; color: #F9F4F0; }
+  html body:not(.sqs-edit-mode-active) .nt-vid-link:hover .nt-vid-text, html body:not(.sqs-edit-mode-active) .nt-vid-link:focus-visible .nt-vid-text { text-decoration-color: #5A111D; }
+  /* "Drop a hint" share icon: white link on the orange circle (hover stays cream on maroon) */
+  html body:not(.sqs-edit-mode-active) .nt-share-icon { color: #FFFFFF; }
+  html body:not(.sqs-edit-mode-active) .nt-share-btn:hover .nt-share-icon { color: #F9F4F0; }
   .nt-vid-box { position: fixed; inset: 0; z-index: 100000; background: rgba(30, 6, 10, .75); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .nt-vid-box[hidden] { display: none !important; }
   .nt-vid-card { position: relative; width: 100%; max-width: 960px; }
   .nt-vid-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .nt-vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .nt-vid-close { position: absolute; top: -44px; right: 0; width: 40px; height: 40px; border: 0; background: transparent; color: #fff; font-size: 32px; line-height: 1; cursor: pointer; }
-  .nt-vid-link { width: auto !important; max-width: max-content; outline-offset: 4px; }
+  html body .nt-vid-link { width: auto !important; max-width: max-content; outline-offset: 4px; }
   .nt-vid-link:focus:not(:focus-visible) { outline: none; }
 
