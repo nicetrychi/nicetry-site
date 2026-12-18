@@ -14,7 +14,7 @@ section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content > p:first-
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-container { text-align: left !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-element {
   display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; min-width: 220px;
-  height: 56px; padding: 0 20px !important; border-radius: 0 !important;
+  height: 56px !important; min-height: 0 !important; align-self: flex-start; padding: 0 20px !important; border-radius: 0 !important;
   font-family: "Space Grotesk", sans-serif !important; font-size: 14px !important; font-weight: 700 !important;
   letter-spacing: normal !important; text-transform: uppercase !important; text-decoration: none !important;
   transition: background-color .15s ease, color .15s ease;
