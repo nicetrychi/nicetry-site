@@ -33,7 +33,8 @@
     var el = priceEl(); if (!el) return;
     if (basePriceText == null) basePriceText = el.textContent.trim();
     var base = parseFloat(basePriceText.replace(/[^0-9.]/g, '')) || 0;
-    var want = mode === 'kit' && picked() > 0 ? money(base + picked() * nbPrice) : basePriceText;
+    var paid = picked() === NEED ? NEED - 1 : picked();
+    var want = mode === 'kit' && picked() > 0 ? money(base + paid * nbPrice) : basePriceText;
     if (el.textContent.trim() !== want) { el.__ntSet = true; el.textContent = want; setTimeout(function () { el.__ntSet = false; }, 0); }
   }
 
@@ -45,7 +46,7 @@
     });
     picker.hidden = mode !== 'kit';
     var n = picked(), qty = qtyWanted();
-    countLine.textContent = n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up.' : n === NEED ? 'Fully loaded: 4 notebooks picked.' : n + ' picked. Room for ' + (NEED - n) + ' more, or add to cart as is.';
+    countLine.textContent = n === 0 ? 'The cover holds up to 4 travel notebooks, so mix, match or double up. Pick 4 and the 4th is on us.' : n === NEED ? 'Fully loaded. Your 4th notebook is on us.' : n === NEED - 1 ? '3 picked. Add a 4th, it\u2019s on us.' : n + ' picked. Room for ' + (NEED - n) + ' more, and the 4th is free.';
     countLine.classList.toggle('is-done', n > 0);
     picker.querySelectorAll('.nt-nb-row').forEach(function (row) {
       var sku = row.getAttribute('data-sku'); var st = styles.filter(function (s) { return s.sku === sku; })[0];
@@ -70,7 +71,7 @@
     t.textContent = 'Notebooks:';
     var row = document.createElement('div'); row.className = 'nt-variant-buttons nt-nb-mode';
     row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Notebooks');
-    [['cover', 'Cover only'], ['kit', 'Cover + notebooks ($' + nbPrice + ' each)']].forEach(function (m) {
+    [['cover', 'Cover only'], ['kit', 'Cover + notebooks (4th one free)']].forEach(function (m) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-variant-btn';
       b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m[0]); b.textContent = m[1];
       b.addEventListener('click', function (e) {
@@ -89,7 +90,15 @@
       var name = document.createElement('span'); name.className = 'nt-nb-name'; name.textContent = short(s.name);
       var lab = document.createElement('span'); lab.className = 'nt-nb-label';
       if (s.img) { var im = document.createElement('img'); im.className = 'nt-nb-thumb'; im.src = s.img; im.alt = ''; im.loading = 'lazy'; im.width = 40; im.height = 40; lab.appendChild(im); }
-      lab.appendChild(name);
+      var txt = document.createElement('span'); txt.className = 'nt-nb-txt'; txt.appendChild(name);
+      if (s.inside) {
+        var pk = document.createElement('button'); pk.type = 'button'; pk.className = 'nt-nb-peek'; pk.textContent = 'Peek inside';
+        pk.setAttribute('aria-label', 'Peek inside ' + s.name);
+        pk.addEventListener('click', function (e) { e.preventDefault(); peek(s, pk); });
+        txt.appendChild(pk);
+        if (lab.firstChild) { lab.firstChild.style.cursor = 'zoom-in'; lab.firstChild.addEventListener('click', function () { peek(s, pk); }); }
+      }
+      lab.appendChild(txt);
       var ctl = document.createElement('span'); ctl.className = 'nt-nb-ctl';
       var minus = document.createElement('button'); minus.type = 'button'; minus.className = 'nt-nb-minus'; minus.textContent = '\u2212';
       minus.setAttribute('aria-label', 'One fewer ' + s.name);
@@ -110,6 +119,29 @@
     render();
     return true;
   }
+
+
+  var peekBox, lastFocus;
+  function peek(s, from) {
+    lastFocus = from;
+    if (!peekBox) {
+      peekBox = document.createElement('div'); peekBox.className = 'nt-nb-peekbox'; peekBox.hidden = true;
+      peekBox.setAttribute('role', 'dialog'); peekBox.setAttribute('aria-modal', 'true');
+      peekBox.innerHTML = '<div class="nt-nb-peekcard"><button type="button" class="nt-nb-peekclose" aria-label="Close">\u00d7</button><p class="nt-nb-peektitle"></p><div class="nt-nb-peekimgs"></div></div>';
+      document.body.appendChild(peekBox);
+      peekBox.addEventListener('click', function (e) { if (e.target === peekBox || e.target.closest('.nt-nb-peekclose')) closePeek(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !peekBox.hidden) closePeek(); });
+    }
+    peekBox.querySelector('.nt-nb-peektitle').textContent = s.name;
+    var wrap = peekBox.querySelector('.nt-nb-peekimgs'); wrap.innerHTML = '';
+    [[s.inside, 'Inside pages of ' + s.name], [s.big, s.name + ' cover']].forEach(function (p) {
+      if (!p[0]) return; var im = document.createElement('img'); im.src = p[0]; im.alt = p[1]; wrap.appendChild(im);
+    });
+    peekBox.hidden = false; document.documentElement.classList.add('nt-nb-noscroll');
+    peekBox.querySelector('.nt-nb-peekclose').focus();
+    if (window.gtag) window.gtag('event', 'notebook_peek', { item_variant: s.name });
+  }
+  function closePeek() { peekBox.hidden = true; document.documentElement.classList.remove('nt-nb-noscroll'); if (lastFocus) lastFocus.focus(); }
 
   function showNudge(msg) {
     var wrap = q('.product-detail .product-add-to-cart-button-wrapper, .ProductItem-details .product-add-to-cart-button-wrapper');
@@ -189,11 +221,15 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var it = j.item || {};
+        var imgs = it.items || [];
         (it.variants || []).forEach(function (v) {
           var name = v.attributes && v.attributes.Style;
           if (!name || !v.sku) return;
           var img = v.mainImage && v.mainImage.assetUrl;
-          styles.push({ name: name, sku: v.sku, stock: v.unlimited ? Infinity : (v.qtyInStock || 0), img: img ? img + '?format=100w' : '' });
+          var inside = '';
+          var mid = v.mainImage && v.mainImage.id;
+          for (var x = 0; x < imgs.length; x++) { if (imgs[x].id === mid) { var nx = imgs[x + 1]; if (nx && /^open\b/i.test(nx.title || '') && nx.assetUrl) inside = nx.assetUrl; break; } }
+          styles.push({ name: name, sku: v.sku, stock: v.unlimited ? Infinity : (v.qtyInStock || 0), img: img ? img + '?format=100w' : '', big: img ? img + '?format=750w' : '', inside: inside ? inside + '?format=750w' : '' });
           if (v.priceMoney && v.priceMoney.value) nbPrice = parseFloat(v.priceMoney.value) || nbPrice;
         });
         if (!styles.some(function (s) { return s.stock >= NEED; }) && styles.reduce(function (a, s) { return a + Math.max(0, s.stock); }, 0) < NEED) return; // not enough notebooks: leave the page as it is
