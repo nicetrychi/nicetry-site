@@ -983,19 +983,34 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
 
 
 /* ==== 102-january-homepage-hero-a-draft.css ==== */
-/* Nice Try (Dec 2026): Hero A for the January homepage, built on the hidden page "Home DRAFT January (new hero)".
-   Scoped to that section only, so nothing on the live site changes until it goes live.
-   Matches the site's house styles: cream background, the standard eyebrow (13px Space Grotesk, bold, uppercase, orange on cream),
-   maroon headline and text, and the standard square buttons (maroon filled + maroon outline; filled turns outlined on hover, and the reverse). */
-section[data-section-id="6b255fe3149d825cfa8382ec"],
-section[data-section-id="6b255fe3149d825cfa8382ec"] .section-background { background: #F7E6D3 !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content,
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content h1,
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content p { color: #5A111D !important; }
+/* Nice Try (Dec 2026): January homepage hero, option A3 ("full width, text on photo"), built on the hidden page
+   "Home DRAFT January (new hero)". The photo fills the whole section, slightly darkened so white text stays readable;
+   eyebrow, headline, intro and two buttons sit bottom-left. House styles: 13px bold uppercase eyebrow, square 56px buttons
+   (white filled + white outline; they swap on hover). Swap the photo in the editor as usual (click the image, then Replace).
+   Block IDs change when this section moves to the real homepage: update the four .fe-block IDs below. */
+section[data-section-id="6b255fe3149d825cfa8382ec"] .section-background { background: #3A2A24 !important; }
+/* photo: whole section, behind everything */
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e { grid-area: 1 / 1 / -1 / -1 !important; z-index: 0 !important; position: relative; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .sqs-block, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .sqs-block-content, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .image-block-outer-wrapper, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .fluid-image-component-root,
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .fluid-image-animation-wrapper, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .fluid-image-container, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e .content-fill { height: 100% !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-51e67a3954b0b406903e::after { content: ""; position: absolute; inset: 0; background: rgba(30, 8, 12, 0.38); pointer-events: none; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-f214798731e5d2547029, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95, section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { z-index: 2 !important; }
+/* desktop placement: bottom-left */
+@media (min-width: 768px) {
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-f214798731e5d2547029 { grid-area: 12 / 2 / 19 / 14 !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95 { grid-area: 20 / 2 / 22 / 7 !important; }
+  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { grid-area: 20 / 7 / 22 / 12 !important; }
+}
+/* text */
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content h1, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content p { color: #FFFFFF !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content > p:first-child {
   font-family: "Space Grotesk", sans-serif !important; font-size: 13px !important; font-weight: 700 !important;
-  letter-spacing: .1em !important; text-transform: uppercase !important; line-height: 1.3 !important; color: #FF5D3D !important;
+  letter-spacing: .1em !important; text-transform: uppercase !important; line-height: 1.3 !important; color: #FFFFFF !important;
 }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-html-content > p:not(:first-child) { max-width: 34em; }
+/* buttons */
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button .sqs-block-content { display: flex; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-container { text-align: left !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-element {
   display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; min-width: 220px;
@@ -1004,19 +1019,11 @@ section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-element {
   letter-spacing: normal !important; text-transform: uppercase !important; text-decoration: none !important;
   transition: background-color .15s ease, color .15s ease;
 }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary { background: #5A111D !important; color: #F7E6D3 !important; border: 2px solid #5A111D !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary:hover { background: transparent !important; color: #5A111D !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary { background: transparent !important; color: #5A111D !important; border: 2px solid #5A111D !important; box-shadow: none !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::before,
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::after { display: none !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #5A111D !important; color: #F7E6D3 !important; }
-
-/* Buttons side by side on desktop, like the live hero (the editor drag couldn't be done remotely). Block IDs change when the section moves to the real homepage: update these two. */
-@media (min-width: 768px) {
-  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-3979fb42bfc581709a95 { grid-area: 16 / 15 / 18 / 20 !important; }
-  section[data-section-id="6b255fe3149d825cfa8382ec"] .fe-block-0153891dbe01cfee9b39 { grid-area: 16 / 20 / 18 / 25 !important; }
-}
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button .sqs-block-content { display: flex; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary { background: #FFFFFF !important; color: #5A111D !important; border: 2px solid #FFFFFF !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary:hover { background: transparent !important; color: #FFFFFF !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary { background: transparent !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; box-shadow: none !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::before, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::after { display: none !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #FFFFFF !important; color: #5A111D !important; }
 
 /* "Small shop. Big opinions." teaser, rebuilt as a normal Squarespace section on the January draft (replaces the script-built one in 74/75 at go-live).
    Words are edited in the editor. These rules only set the look. */
