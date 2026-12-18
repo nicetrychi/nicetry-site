@@ -917,4 +917,7 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   .nt-nb-ctl button[disabled] { opacity: .3; cursor: not-allowed; }
   .nt-nb-count { min-width: 1.2em; text-align: center; font-variant-numeric: tabular-nums; }
   .nt-nb-nudge { margin: .5em 0 0; font-size: .85em; color: #FF5D3D; font-weight: 700; }
+  .nt-nb-label { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .nt-nb-thumb { width: 40px; height: 40px; object-fit: cover; flex: none; background: rgba(90, 17, 29, .06); }
+  .nt-nb-row.is-out .nt-nb-thumb { opacity: .4; }
 

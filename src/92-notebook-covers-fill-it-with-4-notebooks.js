@@ -87,6 +87,9 @@
     styles.forEach(function (s) {
       var r = document.createElement('div'); r.className = 'nt-nb-row'; r.setAttribute('data-sku', s.sku);
       var name = document.createElement('span'); name.className = 'nt-nb-name'; name.textContent = short(s.name);
+      var lab = document.createElement('span'); lab.className = 'nt-nb-label';
+      if (s.img) { var im = document.createElement('img'); im.className = 'nt-nb-thumb'; im.src = s.img; im.alt = ''; im.loading = 'lazy'; im.width = 40; im.height = 40; lab.appendChild(im); }
+      lab.appendChild(name);
       var ctl = document.createElement('span'); ctl.className = 'nt-nb-ctl';
       var minus = document.createElement('button'); minus.type = 'button'; minus.className = 'nt-nb-minus'; minus.textContent = '\u2212';
       minus.setAttribute('aria-label', 'One fewer ' + s.name);
@@ -96,7 +99,7 @@
       minus.addEventListener('click', function (e) { e.preventDefault(); if (picks[s.sku] > 0) picks[s.sku]--; render(); });
       plus.addEventListener('click', function (e) { e.preventDefault(); if (picked() < NEED) picks[s.sku] = (picks[s.sku] || 0) + 1; if (nudge) nudge.hidden = true; render(); });
       ctl.appendChild(minus); ctl.appendChild(count); ctl.appendChild(plus);
-      r.appendChild(name); r.appendChild(ctl);
+      r.appendChild(lab); r.appendChild(ctl);
       picker.appendChild(r);
     });
 
@@ -189,7 +192,8 @@
         (it.variants || []).forEach(function (v) {
           var name = v.attributes && v.attributes.Style;
           if (!name || !v.sku) return;
-          styles.push({ name: name, sku: v.sku, stock: v.unlimited ? Infinity : (v.qtyInStock || 0) });
+          var img = v.mainImage && v.mainImage.assetUrl;
+          styles.push({ name: name, sku: v.sku, stock: v.unlimited ? Infinity : (v.qtyInStock || 0), img: img ? img + '?format=100w' : '' });
           if (v.priceMoney && v.priceMoney.value) nbPrice = parseFloat(v.priceMoney.value) || nbPrice;
         });
         if (!styles.some(function (s) { return s.stock >= NEED; }) && styles.reduce(function (a, s) { return a + Math.max(0, s.stock); }, 0) < NEED) return; // not enough notebooks: leave the page as it is
