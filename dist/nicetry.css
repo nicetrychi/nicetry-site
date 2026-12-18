@@ -932,3 +932,13 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   html.nt-nb-noscroll, html.nt-nb-noscroll body { overflow: hidden; }
   @media (max-width: 640px) { .nt-nb-peekimgs { grid-template-columns: 1fr; } .nt-nb-peekimgs img + img { display: none; } }
 
+
+/* ==== 95-travel-notebook-4th-free-callout.css ==== */
+  /* Travel Notebook page: "4th free" callout */
+  .nt-nb-deal { margin: 0 0 16px; padding: 12px 14px; background: #FBE3D6; color: #5A111D; }
+  .nt-nb-deal p { margin: 0; }
+  .nt-nb-deal-head { font-weight: 700; color: #FF5D3D; }
+  .nt-nb-deal-line { font-size: .9em; margin-top: 2px !important; }
+  .nt-nb-deal-more { font-size: .85em; margin-top: 8px !important; }
+  .nt-nb-deal-more a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+

@@ -1,0 +1,7 @@
+  /* Travel Notebook page: "4th free" callout */
+  .nt-nb-deal { margin: 0 0 16px; padding: 12px 14px; background: #FBE3D6; color: #5A111D; }
+  .nt-nb-deal p { margin: 0; }
+  .nt-nb-deal-head { font-weight: 700; color: #FF5D3D; }
+  .nt-nb-deal-line { font-size: .9em; margin-top: 2px !important; }
+  .nt-nb-deal-more { font-size: .85em; margin-top: 8px !important; }
+  .nt-nb-deal-more a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
