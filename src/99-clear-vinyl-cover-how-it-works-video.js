@@ -1,11 +1,13 @@
-/* Nice Try (Dec 2026): Clear Vinyl Travel Notebook Cover. "Watch how it works" link under the price.
+/* Nice Try (Dec 2026): Clear Vinyl Travel Notebook Cover. "Watch how it works" link after the description's first paragraph (both desktop and phone copies).
+   Video starts at 1:58, where the cover setup begins.
    Opens Cloth & Paper's YouTube video in a pop-up. Nothing from YouTube loads until it's tapped (page stays fast);
    closing the pop-up removes the player so it stops. Uses youtube-nocookie and rel=0 (end suggestions limited to
    the same channel). Swap VIDEO for a self-hosted file later if Cloth & Paper shares one. */
 (function () {
-  var PAGES = { '/shop/p/clear-vinyl-travel-notebook-cover': '2sFfFPae-js' };
-  var VIDEO = PAGES[location.pathname.replace(/\/$/, '')];
-  if (!VIDEO) return;
+  var PAGES = { '/shop/p/clear-vinyl-travel-notebook-cover': { id: '2sFfFPae-js', start: 118 } };
+  var CFG = PAGES[location.pathname.replace(/\/$/, '')];
+  if (!CFG) return;
+  var VIDEO = CFG.id;
   var box, last;
   function close() {
     if (!box) return;
@@ -24,19 +26,22 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) close(); });
     }
     box.querySelector('.nt-vid-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO +
-      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="How the Clear Vinyl Travel Notebook Cover works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1&start=' + (CFG.start || 0) + '" title="How the Clear Vinyl Travel Notebook Cover works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     box.hidden = false; document.documentElement.classList.add('nt-nb-noscroll');
     box.querySelector('.nt-vid-close').focus();
     if (window.gtag) window.gtag('event', 'video_open', { item_name: document.title.split('|')[0].trim(), video_id: VIDEO });
   }
   function build() {
-    var price = document.querySelector('.product-detail .product-price, .ProductItem-details .product-price');
-    if (!price) return false;
+    var descs = document.querySelectorAll('.product-detail .product-description, .ProductItem-details .product-description');
+    if (!descs.length) return false;
     if (document.querySelector('.nt-vid-link')) return true;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
-    b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
-    b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
-    price.parentNode.insertBefore(b, price.nextSibling);
+    descs.forEach(function (d) {
+      var first = d.querySelector('p');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
+      b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
+      b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
+      if (first && first.parentNode) first.parentNode.insertBefore(b, first.nextSibling); else d.insertBefore(b, d.firstChild);
+    });
     return true;
   }
   var tries = 0;

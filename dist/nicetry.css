@@ -954,7 +954,7 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
 
 /* ==== 100-clear-vinyl-cover-how-it-works-video.css ==== */
   /* "Watch how it works" video link + pop-up */
-  .nt-vid-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0; background: none; border: 0; font: inherit; font-size: .9em; font-weight: 700; color: #FF5D3D; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .nt-vid-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 1.2em; padding: 0; background: none; border: 0; font: inherit; font-size: .9em; font-weight: 700; color: #FF5D3D; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .nt-vid-play { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #FF5D3D; color: #fff; font-size: 10px; text-decoration: none; padding-left: 2px; }
   .nt-vid-box { position: fixed; inset: 0; z-index: 100000; background: rgba(30, 6, 10, .75); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .nt-vid-box[hidden] { display: none !important; }
