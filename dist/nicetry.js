@@ -5826,12 +5826,18 @@ try {
 
 /* ==== 97-dessert-coupe-2-for-58-callout.js ==== */
 try {
-/* Nice Try: Italian Dessert Coupe page. "1 coupe / Set of 2" option buttons (same look as other option buttons).
-   Set of 2 sets the quantity to 2; the Squarespace automatic discount "Coupes are better in pairs: 2 for $58"
-   (buy 1, get the 2nd $6 off, every pair) takes the $6 off at checkout. The price shown follows the choice. */
+/* Nice Try: "1 / Set of 2" option buttons on products people buy in pairs (same look as other option buttons).
+   Set of 2 sets the quantity to 2 and shows the pair price.
+   - Dessert coupe: Squarespace automatic discount "Coupes are better in pairs: 2 for $58" (buy 1, get the 2nd $6 off) applies at checkout.
+   - Carretto Aperitivo Glass: no discount, just a one-tap pair (Dec 2026). */
 (function () {
-  if (location.pathname.replace(/\/$/, '') !== '/shop/p/italian-stainless-steel-dessert-cup') return;
-  var ONE = 32, PAIR = 58, row, basePrice;
+  var CFG = {
+    '/shop/p/italian-stainless-steel-dessert-cup': { one: '1 coupe', pair: 58, save: 6 },
+    '/shop/p/carretto-aperitivo-glass': { one: '1 glass', pair: 0, save: 0 }
+  };
+  var cfg = CFG[location.pathname.replace(/\/$/, '')];
+  if (!cfg) return;
+  var PAIR, row, basePrice;
   function qtyInput() { return document.querySelector('.product-detail .product-quantity-input input, .ProductItem-details .product-quantity-input input'); }
   function qty() { var el = qtyInput(); return Math.max(1, parseInt(el && el.value, 10) || 1); }
   function setQty(n) {
@@ -5849,18 +5855,21 @@ try {
     });
     var p = priceEl(); if (!p) return;
     if (basePrice == null) basePrice = p.innerHTML;
-    var want = q === 2 ? '$' + PAIR.toFixed(2) + ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5D3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $6</span>' : basePrice;
+    var want = q === 2 ? '$' + PAIR.toFixed(2) + (!cfg.save ? '' : ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5D3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $' + cfg.save + '</span>') : basePrice;
     if (p.innerHTML !== want) p.innerHTML = want;
   }
   function build() {
     var ac = document.querySelector('.product-detail .product-add-to-cart, .ProductItem-details .product-add-to-cart');
     if (!ac) return false;
     if (document.querySelector('.nt-coupe-opts')) return true;
+    var p0 = priceEl(); var one = p0 ? parseFloat(p0.textContent.replace(/[^0-9.]/g, '')) : 0;
+    if (!one || !qtyInput()) return false;
+    PAIR = cfg.pair || one * 2;
     var box = document.createElement('div'); box.className = 'nt-coupe-opts';
     var t = document.createElement('div'); t.className = 'variant-option-title title'; t.textContent = 'Buy:';
     row = document.createElement('div'); row.className = 'nt-variant-buttons';
-    row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'How many coupes');
-    [[1, '1 coupe'], [2, 'Set of 2 ($58)']].forEach(function (o) {
+    row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'How many');
+    [[1, cfg.one], [2, 'Set of 2 ($' + (PAIR % 1 ? PAIR.toFixed(2) : PAIR) + ')']].forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-variant-btn';
       b.setAttribute('role', 'radio'); b.setAttribute('data-q', o[0]); b.textContent = o[1];
       b.addEventListener('click', function (e) { e.preventDefault(); setQty(o[0]); render(); });
