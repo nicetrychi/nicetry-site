@@ -962,4 +962,6 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   .nt-vid-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .nt-vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .nt-vid-close { position: absolute; top: -44px; right: 0; width: 40px; height: 40px; border: 0; background: transparent; color: #fff; font-size: 32px; line-height: 1; cursor: pointer; }
+  .nt-vid-link { width: auto !important; max-width: max-content; outline-offset: 4px; }
+  .nt-vid-link:focus:not(:focus-visible) { outline: none; }
 
