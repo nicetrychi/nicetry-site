@@ -38,3 +38,7 @@ section[data-section-id="6b256463433c29580e3ea714"] .sqs-button-element--primary
   background: #5C111E !important; color: #F7E6D3 !important; border: 2px solid #5C111E !important; font-weight: 700 !important;
 }
 section[data-section-id="6b256463433c29580e3ea714"] .sqs-button-element--primary:hover { background: transparent !important; color: #5C111E !important; }
+/* The layout this section started from left 12 empty rows under the button; trim them on desktop. */
+@media (min-width: 768px) {
+  section[data-section-id="6b256463433c29580e3ea714"] .fluid-engine { grid-template-rows: repeat(14, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto)) !important; }
+}
