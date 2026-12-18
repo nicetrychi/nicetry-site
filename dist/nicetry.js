@@ -5887,3 +5887,52 @@ try {
 })();
 
 } catch (e) { console.error('[Nice Try] 97-dessert-coupe-2-for-58-callout.js', e); }
+
+/* ==== 99-clear-vinyl-cover-how-it-works-video.js ==== */
+try {
+/* Nice Try (Dec 2026): Clear Vinyl Travel Notebook Cover. "Watch how it works" link under the price.
+   Opens Cloth & Paper's YouTube video in a pop-up. Nothing from YouTube loads until it's tapped (page stays fast);
+   closing the pop-up removes the player so it stops. Uses youtube-nocookie and rel=0 (end suggestions limited to
+   the same channel). Swap VIDEO for a self-hosted file later if Cloth & Paper shares one. */
+(function () {
+  var PAGES = { '/shop/p/clear-vinyl-travel-notebook-cover': '2sFfFPae-js' };
+  var VIDEO = PAGES[location.pathname.replace(/\/$/, '')];
+  if (!VIDEO) return;
+  var box, last;
+  function close() {
+    if (!box) return;
+    box.hidden = true; box.querySelector('.nt-vid-frame').innerHTML = '';
+    document.documentElement.classList.remove('nt-nb-noscroll');
+    if (last) last.focus();
+  }
+  function open(from) {
+    last = from;
+    if (!box) {
+      box = document.createElement('div'); box.className = 'nt-vid-box'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'How the cover works');
+      box.innerHTML = '<div class="nt-vid-card"><button type="button" class="nt-vid-close" aria-label="Close">\u00d7</button><div class="nt-vid-frame"></div></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('.nt-vid-close')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box && !box.hidden) close(); });
+    }
+    box.querySelector('.nt-vid-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="How the Clear Vinyl Travel Notebook Cover works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    box.hidden = false; document.documentElement.classList.add('nt-nb-noscroll');
+    box.querySelector('.nt-vid-close').focus();
+    if (window.gtag) window.gtag('event', 'video_open', { item_name: document.title.split('|')[0].trim(), video_id: VIDEO });
+  }
+  function build() {
+    var price = document.querySelector('.product-detail .product-price, .ProductItem-details .product-price');
+    if (!price) return false;
+    if (document.querySelector('.nt-vid-link')) return true;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'nt-vid-link';
+    b.innerHTML = '<span class="nt-vid-play" aria-hidden="true">\u25B6</span> Watch how it works';
+    b.addEventListener('click', function (e) { e.preventDefault(); open(b); });
+    price.parentNode.insertBefore(b, price.nextSibling);
+    return true;
+  }
+  var tries = 0;
+  (function wait() { if (!build() && ++tries < 40) setTimeout(wait, 150); })();
+})();
+
+} catch (e) { console.error('[Nice Try] 99-clear-vinyl-cover-how-it-works-video.js', e); }

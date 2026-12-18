@@ -590,5 +590,17 @@
   "file": "98-dessert-coupe-2-for-58-callout.css",
   "kind": "style",
   "chars": 249
+ },
+ {
+  "i": 99,
+  "file": "99-clear-vinyl-cover-how-it-works-video.js",
+  "kind": "script",
+  "chars": 2827
+ },
+ {
+  "i": 100,
+  "file": "100-clear-vinyl-cover-how-it-works-video.css",
+  "kind": "style",
+  "chars": 1216
  }
 ]
