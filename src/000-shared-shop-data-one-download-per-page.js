@@ -27,7 +27,7 @@
     if (Array.from(u.searchParams.keys()).some(function (k) { return k !== 'format'; })) return null;
     return decodeURIComponent(m[1]);
   }
-  var bySlug = null;
+  var bySlug = null, productAsks = 0;
   function listMap() {
     if (!bySlug) bySlug = window.fetch('/shop?format=json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
       var map = {};
@@ -40,6 +40,9 @@
     var method = (init && init.method) || (input && input.method) || 'GET';
     var get = String(method).toUpperCase() === 'GET';
     var slug = get ? productSlug(input) : null;
+    // Use the list when it's already downloading/downloaded, or once a page has asked for 4+ products
+    // (a page needing only 1-3 products is cheaper fetched one by one).
+    if (slug && !bySlug && !pending['shop|'] && ++productAsks < 4) slug = null;
     if (slug) {
       var self = this, args = arguments;
       return listMap().then(function (map) {
