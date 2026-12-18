@@ -72,7 +72,7 @@ section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::f
 /* Desktop layout for the teaser. (Typing in the editor stretched the text block to 37 rows and pushed the button to row 41;
    these keep it compact. If you resize these blocks in the editor, this rule wins on desktop: tell Claude to update it.) */
 @media (min-width: 768px) {
-  section[data-section-id="6b256463433c29580e3ea714"] .fluid-engine { grid-template-rows: repeat(15, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto)) !important; }
-  section[data-section-id="6b256463433c29580e3ea714"] .fe-block-95ef2938abfb419bad5e { grid-area: 2 / 7 / 12 / 21 !important; }
-  section[data-section-id="6b256463433c29580e3ea714"] .fe-block-e6fbf97b22e64559960f { grid-area: 13 / 11 / 15 / 17 !important; }
+  section[data-section-id="6b256463433c29580e3ea714"] .fluid-engine { grid-template-rows: repeat(13, minmax(calc(var(--container-width) * var(--row-height-scaling-factor)), auto)) !important; }
+  section[data-section-id="6b256463433c29580e3ea714"] .fe-block-95ef2938abfb419bad5e { grid-area: 2 / 7 / 10 / 21 !important; }
+  section[data-section-id="6b256463433c29580e3ea714"] .fe-block-e6fbf97b22e64559960f { grid-area: 11 / 11 / 13 / 17 !important; }
 }
