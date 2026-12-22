@@ -12,7 +12,7 @@ Product pages (Dec 2026): "Drop a hint" share link (phones: share menu, desktop:
     var meta = detail.querySelector('.product-meta');
     if (!meta || meta.querySelector('.nt-share')) return;
     var m = new Date().getMonth();
-    var hint = (m === 10 || m === 11);
+    var hint = (m === 10 || m === 11) && Date.now() < Date.UTC(2026, 11, 23, 6, 0, 0); // "Send to a friend" from Dec 23 (too late for hints)
     var label = hint ? 'Drop a hint' : 'Send to a friend';
     var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && navigator.share);
     var helper = hint

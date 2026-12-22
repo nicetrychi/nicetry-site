@@ -1,9 +1,11 @@
 (function () {
   var CUTOFF = Date.UTC(2026, 11, 17, 6, 0, 0);   // Dec 17, 12:00am Central = end of Dec 16
-  var XMAS_END = Date.UTC(2026, 11, 25, 6, 0, 0); // Dec 25, 12:00am Central
+  var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central: holiday break starts
+  var BREAK_END = Date.UTC(2027, 0, 4, 6, 0, 0);     // Jan 4, 12:00am Central: shipping resumes
   var now = Date.now();
-  if (now >= XMAS_END) return;
+  if (now >= BREAK_END) return;
   var before = now < CUTOFF;
+  var onBreak = now >= BREAK_START;
 
   // Count down the days left to order (Central time)
   function ntCountdown() {
@@ -16,7 +18,9 @@
     if (left <= 7) return '<strong>' + left + ' days left</strong> to order for delivery by Christmas (order by Wed, Dec 16) · ';
     return 'Order by Wed, Dec 16 for delivery by Christmas · ';
   }
-  var BAR_HTML = before
+  var BAR_HTML = onBreak
+    ? 'We\u2019re on holiday break! Orders placed now ship Mon, Jan 4. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly. · '
+    : before
     ? ntCountdown()
     : 'Too late to ship? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly · ';
   var PDP_HTML = before
@@ -34,6 +38,7 @@
   }
   function pdp() {
     var est = document.getElementById('nt-ship-estimate');
+    if (onBreak) return; // during the break the line under Add to Cart says when it ships (25-delivery-estimate)
     if (!est || est.querySelector('.nt-xmas-pdp') || !est.textContent.trim()) return;
     if (getComputedStyle(est).display === 'none') return;
     var s = document.createElement('span');

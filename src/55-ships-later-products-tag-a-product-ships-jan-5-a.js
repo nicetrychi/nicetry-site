@@ -2,7 +2,8 @@
   var MONTHS = { jan:0, january:0, feb:1, february:1, mar:2, march:2, apr:3, april:3, may:4, jun:5, june:5,
                  jul:6, july:6, aug:7, august:7, sep:8, sept:8, september:8, oct:9, october:9,
                  nov:10, november:10, dec:11, december:11 };
-  var XMAS_END = Date.UTC(2026, 11, 25, 6, 0, 0); // Dec 25, 12:00am Central
+  var XMAS_END = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central (holiday break starts; Christmas line no longer needed)
+  var BREAK_START = XMAS_END, BREAK_END = Date.UTC(2027, 0, 4, 6, 0, 0); // during the break everything ships Jan 4
 
   function shipDate(el) {
     if (!el) return null;
@@ -16,6 +17,7 @@
     var d = new Date(today.getFullYear(), MONTHS[m[1]], +m[2]);
     if (d < today && (today - d) > 60 * 864e5) d.setFullYear(d.getFullYear() + 1);
     if (d < today) return null;
+    if (Date.now() >= BREAK_START && Date.now() < BREAK_END && d <= new Date(2027, 0, 4)) return null;
     return d;
   }
   function fmt(d, weekday) {

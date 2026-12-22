@@ -39,7 +39,7 @@
     hero.className = 'ntL-hero';
     hero.innerHTML = '<div><p class="ntF-eyebrow">Help</p><h1>' + esc(title) + '</h1>' +
       (intro ? '<p class="ntL-short">' + esc(intro) + '</p>' : '') +
-      '<ul class="ntF-facts">' + (hot ? '<li class="is-hot">Order by Wed, Dec 16 for Christmas</li>' : '') + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
+      '<ul class="ntF-facts">' + (Date.now() >= Date.UTC(2026, 11, 23, 6, 0, 0) && Date.now() < Date.UTC(2027, 0, 4, 6, 0, 0) ? '<li class="is-hot">Holiday break: orders ship Mon, Jan 4</li>' : '') + (hot ? '<li class="is-hot">Order by Wed, Dec 16 for Christmas</li>' : '') + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
       (toc.length ? '<nav class="ntL-toc" aria-label="On this page"><p class="ntF-eyebrow">On this page</p><ol>' + toc.join('') + '</ol></nav>' : '');
     top.parentNode.insertBefore(hero, top);
     top.classList.add('ntF-hidden');

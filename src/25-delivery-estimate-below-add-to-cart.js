@@ -29,12 +29,18 @@ Nice Try: delivery estimate below Add to Cart
   function buildMessage() {
     var fmt = { weekday: 'short', month: 'short', day: 'numeric' };
     var today = new Date();
+    // Holiday break: Dec 23, 12:00am Central until Jan 4, 12:00am Central. Nothing ships until Mon, Jan 4.
+    var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0), BREAK_END = Date.UTC(2027, 0, 4, 6, 0, 0);
+    var onBreak = Date.now() >= BREAK_START && Date.now() < BREAK_END;
+    if (onBreak) today = new Date(2027, 0, 4);
     var from = noSunday(addDays(today, MIN_DAYS)).toLocaleDateString('en-US', fmt);
     var to = noSunday(addDays(today, MAX_DAYS)).toLocaleDateString('en-US', fmt);
     var el = document.createElement('div');
     el.id = 'nt-ship-estimate';
     // Through Christmas Eve (until Dec 25, 12:00am Central) the holiday line replaces the delivery dates
-    el.innerHTML = Date.now() < Date.UTC(2026, 11, 25, 6, 0, 0)
+    el.innerHTML = onBreak
+      ? '📦 In stock. Ships <strong>Mon, Jan 4</strong>, after our holiday break, and arrives around <strong>' + from + ' – ' + to + '</strong>.'
+      : Date.now() < BREAK_START
       ? '📦 In stock and ready to ship.'
       : '📦 In stock and ready to ship. Order today and expect delivery <strong>' + from + ' – ' + to + '</strong>.';
     return el;
