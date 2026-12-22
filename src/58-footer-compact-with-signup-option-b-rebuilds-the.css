@@ -10,12 +10,12 @@ Nice Try: footer, "compact with signup" (option B). Rebuilds the site footer as 
   .nt-foot.nt-foot-nosignup .nt-foot-row { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
   .nt-foot-logo { display: block; width: 150px; height: auto; }
   .nt-foot-tag { font-size: 15px; line-height: 1.5; margin: 18px 0 16px !important; color: rgba(249,244,240,.85); max-width: 240px; }
-  .nt-foot-h { font-family: 'Unbounded', sans-serif !important; font-weight: 900; font-size: 12px !important; letter-spacing: .08em; text-transform: uppercase; color: #FF5D3D !important; margin: 0 0 14px !important; line-height: 1.3 !important; }
+  .nt-foot-h { font-family: 'Unbounded', sans-serif !important; font-weight: 900; font-size: 12px !important; letter-spacing: .08em; text-transform: uppercase; color: #FF5E3D !important; margin: 0 0 14px !important; line-height: 1.3 !important; }
   .nt-foot ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
   .nt-foot li { margin: 0 0 9px !important; padding: 0 !important; font-size: 15px; line-height: 1.35; }
   .nt-foot li::before, .nt-foot li::marker { content: none !important; }
   html body .nt-foot a { color: #F9F4F0 !important; text-decoration: none !important; }
-  html body .nt-foot a:hover { color: #FF5D3D !important; text-decoration: underline !important; text-underline-offset: 3px; }
+  html body .nt-foot a:hover { color: #FF5E3D !important; text-decoration: underline !important; text-underline-offset: 3px; }
   .nt-foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid rgba(249,244,240,.25); margin-top: 52px; padding-top: 22px; font-size: 13px; color: rgba(249,244,240,.75); }
   .nt-foot-brand .sqs-block { padding: 0 !important; }
   .nt-foot-brand .sqs-svg-icon--list { justify-content: flex-start !important; }
@@ -32,10 +32,10 @@ Nice Try: footer, "compact with signup" (option B). Rebuilds the site footer as 
   html body .nt-foot-signup input.newsletter-form-field-element::placeholder { color: rgba(249,244,240,.6) !important; }
   .nt-foot-signup .newsletter-form-button-wrapper { flex: 0 0 auto; margin: 0 !important; padding: 0 !important; }
   html body .nt-foot-signup .sqs-block-newsletter button.newsletter-form-button.sqs-button-element--primary:not(#nt-x) {
-    height: 46px !important; margin: 0 !important; padding: 0 18px !important; border: 0 !important; border-radius: 0 !important; background: #FF5D3D !important; color: #F9F4F0 !important;
+    height: 46px !important; margin: 0 !important; padding: 0 18px !important; border: 0 !important; border-radius: 0 !important; background: #FF5E3D !important; color: #F9F4F0 !important;
     font: 700 13px/1 'Space Grotesk', sans-serif !important; letter-spacing: .06em !important; text-transform: uppercase !important; white-space: nowrap;
   }
-  html body .nt-foot-signup .sqs-block-newsletter button.newsletter-form-button.sqs-button-element--primary:not(#nt-x):hover { background: #F9F4F0 !important; color: #5A111D !important; }
+  html body .nt-foot-signup .sqs-block-newsletter button.newsletter-form-button.sqs-button-element--primary:not(#nt-x):hover { background: #F9F4F0 !important; color: #5C111E !important; }
   .nt-foot-signup .newsletter-form-footnote, .nt-foot-signup .newsletter-form-footnote p { font-size: 13px !important; line-height: 1.45 !important; color: rgba(249,244,240,.7) !important; margin: 10px 0 0 !important; text-align: left !important; }
   .nt-foot-signup .form-submission-text { color: #F9F4F0 !important; font-size: 14px !important; text-align: left !important; }
   @media (max-width: 1000px) {

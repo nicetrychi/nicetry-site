@@ -27,7 +27,7 @@
     });
     var p = priceEl(); if (!p) return;
     if (basePrice == null) basePrice = p.innerHTML;
-    var want = q === 2 ? '$' + PAIR.toFixed(2) + (!cfg.save ? '' : ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5D3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $' + cfg.save + '</span>') : basePrice;
+    var want = q === 2 ? '$' + PAIR.toFixed(2) + (!cfg.save ? '' : ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5E3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $' + cfg.save + '</span>') : basePrice;
     if (p.innerHTML !== want) p.innerHTML = want;
   }
   function build() {

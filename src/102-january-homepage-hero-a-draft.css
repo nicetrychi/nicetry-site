@@ -35,11 +35,11 @@ section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-block-button-element {
   letter-spacing: normal !important; text-transform: uppercase !important; text-decoration: none !important;
   transition: background-color .15s ease, color .15s ease;
 }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary { background: #FFFFFF !important; color: #5A111D !important; border: 2px solid #FFFFFF !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary { background: #FFFFFF !important; color: #5C111E !important; border: 2px solid #FFFFFF !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--primary:hover { background: transparent !important; color: #FFFFFF !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary { background: transparent !important; color: #FFFFFF !important; border: 2px solid #FFFFFF !important; box-shadow: none !important; }
 section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::before, section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary::after { display: none !important; }
-section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #FFFFFF !important; color: #5A111D !important; }
+section[data-section-id="6b255fe3149d825cfa8382ec"] .sqs-button-element--tertiary:hover { background: #FFFFFF !important; color: #5C111E !important; }
 
 /* "Small shop. Big opinions." teaser, rebuilt as a normal Squarespace section on the January draft (replaces the script-built one in 74/75 at go-live).
    Words are edited in the editor. These rules only set the look. */
@@ -58,15 +58,15 @@ section[data-section-id="6b256463433c29580e3ea714"] .sqs-button-element--primary
 /* Teaser stats: a normal bulleted list in the editor (number, line break, label), shown like the live homepage:
    three columns with big orange numbers and thin dividers; stacked on phones. */
 section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul { list-style: none !important; margin: 28px auto 8px !important; padding: 0 !important; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 720px; }
-section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li { margin: 0 !important; padding: 0 16px !important; font-family: "Space Grotesk", sans-serif; font-size: 14px !important; line-height: 1.3 !important; color: #5A111D !important; text-align: center; }
-section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li + li { border-left: 2px solid rgba(90, 17, 29, .15); }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li { margin: 0 !important; padding: 0 16px !important; font-family: "Space Grotesk", sans-serif; font-size: 14px !important; line-height: 1.3 !important; color: #5C111E !important; text-align: center; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li + li { border-left: 2px solid rgba(92, 17, 30, .15); }
 section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li::before, section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li::marker, section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::before { content: none !important; display: none !important; }
-section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p { margin: 0 !important; font-size: 14px !important; line-height: 1.3 !important; color: #5A111D !important; max-width: none !important; }
-section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::first-line { font-family: Unbounded, sans-serif; font-weight: 900; font-size: 40px; line-height: 1.3; color: #FF5D3D; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p { margin: 0 !important; font-size: 14px !important; line-height: 1.3 !important; color: #5C111E !important; max-width: none !important; }
+section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::first-line { font-family: Unbounded, sans-serif; font-weight: 900; font-size: 40px; line-height: 1.3; color: #FF5E3D; }
 @media (max-width: 767px) {
   section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul { grid-template-columns: 1fr; gap: 20px; max-width: 280px; }
   section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li { padding: 0 !important; }
-  section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li + li { border-left: 0; border-top: 2px solid rgba(90, 17, 29, .15); padding-top: 20px !important; }
+  section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li + li { border-left: 0; border-top: 2px solid rgba(92, 17, 30, .15); padding-top: 20px !important; }
   section[data-section-id="6b256463433c29580e3ea714"] .sqs-html-content ul li p::first-line { font-size: 32px; }
 }
 /* Desktop layout for the teaser. (Typing in the editor stretched the text block to 37 rows and pushed the button to row 41;

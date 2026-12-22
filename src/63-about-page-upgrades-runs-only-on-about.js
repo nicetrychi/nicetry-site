@@ -152,7 +152,7 @@
       var h = sc.querySelector('h1, h2');
       if (h && /contact us/i.test(h.textContent)) h.textContent = 'Say hi.';
       var p = Array.prototype.filter.call(sc.querySelectorAll('p'), function (x) { return /working together/i.test(x.textContent); })[0];
-      if (p) { p.textContent = 'Question about an order? A maker we should know about? Press, or just want to talk shop? Send a note and we’ll get back to you soon.'; p.style.color = '#5A111D'; }
+      if (p) { p.textContent = 'Question about an order? A maker we should know about? Press, or just want to talk shop? Send a note and we’ll get back to you soon.'; p.style.color = '#5C111E'; }
     }
   }
   function people(items) {
@@ -179,7 +179,7 @@
     var n = fe.querySelector('.ntA-note');
     if (!n) {
       n = document.createElement('div'); n.className = 'ntA-note'; n.setAttribute('aria-hidden', 'true');
-      n.innerHTML = '<span>This is all her fault.</span><svg viewBox="0 0 150 110"><path d="M140 6 C 130 55, 85 92, 18 96" fill="none" stroke="#FF5D3D" stroke-width="3.5" stroke-linecap="round"/><path d="M34 84 L 18 96 L 36 106" fill="none" stroke="#FF5D3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      n.innerHTML = '<span>This is all her fault.</span><svg viewBox="0 0 150 110"><path d="M140 6 C 130 55, 85 92, 18 96" fill="none" stroke="#FF5E3D" stroke-width="3.5" stroke-linecap="round"/><path d="M34 84 L 18 96 L 36 106" fill="none" stroke="#FF5E3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       fe.style.position = 'relative';
       fe.appendChild(n);
     }

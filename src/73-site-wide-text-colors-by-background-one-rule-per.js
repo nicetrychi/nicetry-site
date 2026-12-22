@@ -1,6 +1,6 @@
 (function () {
   if (window.self !== window.top) return; // not inside the Squarespace editor
-  var MAROON = '#5A111D', CREAM = '#F9F4F0', ORANGE = '#FF5D3D', DEEP = '#BE3517';
+  var MAROON = '#5C111E', CREAM = '#F9F4F0', ORANGE = '#FF5E3D', DEEP = '#BE3517';
   var RULES = {
     light:  { eb: ORANGE, h: MAROON, b: MAROON },
     pink:   { eb: MAROON, h: MAROON, b: MAROON },
@@ -17,8 +17,8 @@
   function kind(c) {
     if (!c) return null;
     var near = function (r, g, b) { return Math.abs(c[0] - r) + Math.abs(c[1] - g) + Math.abs(c[2] - b) < 30; };
-    if (near(90, 17, 29)) return 'maroon';
-    if (near(255, 93, 61)) return 'orange';
+    if (near(92, 17, 30)) return 'maroon';
+    if (near(255, 94, 61)) return 'orange';
     if (near(248, 201, 205)) return 'pink';
     if (near(249, 244, 240) || near(247, 230, 211) || near(255, 255, 255)) return 'light';
     return null;

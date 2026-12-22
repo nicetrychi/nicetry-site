@@ -3213,7 +3213,7 @@ try {
 try {
 (function () {
   var THRESHOLD = window.NT_FS || 100;
-  var COLORS = ['#FF5D3D', '#5A111D', '#F8C9CD', '#F7E6D3', '#FFFFFF'];
+  var COLORS = ['#FF5E3D', '#5C111E', '#F8C9CD', '#F7E6D3', '#FFFFFF'];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function money(n) { return '$' + n.toFixed(2).replace(/\.00$/, ''); }
@@ -4219,7 +4219,7 @@ try {
       var h = sc.querySelector('h1, h2');
       if (h && /contact us/i.test(h.textContent)) h.textContent = 'Say hi.';
       var p = Array.prototype.filter.call(sc.querySelectorAll('p'), function (x) { return /working together/i.test(x.textContent); })[0];
-      if (p) { p.textContent = 'Question about an order? A maker we should know about? Press, or just want to talk shop? Send a note and we’ll get back to you soon.'; p.style.color = '#5A111D'; }
+      if (p) { p.textContent = 'Question about an order? A maker we should know about? Press, or just want to talk shop? Send a note and we’ll get back to you soon.'; p.style.color = '#5C111E'; }
     }
   }
   function people(items) {
@@ -4246,7 +4246,7 @@ try {
     var n = fe.querySelector('.ntA-note');
     if (!n) {
       n = document.createElement('div'); n.className = 'ntA-note'; n.setAttribute('aria-hidden', 'true');
-      n.innerHTML = '<span>This is all her fault.</span><svg viewBox="0 0 150 110"><path d="M140 6 C 130 55, 85 92, 18 96" fill="none" stroke="#FF5D3D" stroke-width="3.5" stroke-linecap="round"/><path d="M34 84 L 18 96 L 36 106" fill="none" stroke="#FF5D3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      n.innerHTML = '<span>This is all her fault.</span><svg viewBox="0 0 150 110"><path d="M140 6 C 130 55, 85 92, 18 96" fill="none" stroke="#FF5E3D" stroke-width="3.5" stroke-linecap="round"/><path d="M34 84 L 18 96 L 36 106" fill="none" stroke="#FF5E3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       fe.style.position = 'relative';
       fe.appendChild(n);
     }
@@ -4498,7 +4498,7 @@ try {
 try {
 (function () {
   if (window.self !== window.top) return; // not inside the Squarespace editor
-  var MAROON = '#5A111D', CREAM = '#F9F4F0', ORANGE = '#FF5D3D', DEEP = '#BE3517';
+  var MAROON = '#5C111E', CREAM = '#F9F4F0', ORANGE = '#FF5E3D', DEEP = '#BE3517';
   var RULES = {
     light:  { eb: ORANGE, h: MAROON, b: MAROON },
     pink:   { eb: MAROON, h: MAROON, b: MAROON },
@@ -4515,8 +4515,8 @@ try {
   function kind(c) {
     if (!c) return null;
     var near = function (r, g, b) { return Math.abs(c[0] - r) + Math.abs(c[1] - g) + Math.abs(c[2] - b) < 30; };
-    if (near(90, 17, 29)) return 'maroon';
-    if (near(255, 93, 61)) return 'orange';
+    if (near(92, 17, 30)) return 'maroon';
+    if (near(255, 94, 61)) return 'orange';
     if (near(248, 201, 205)) return 'pink';
     if (near(249, 244, 240) || near(247, 230, 211) || near(255, 255, 255)) return 'light';
     return null;
@@ -5935,7 +5935,7 @@ try {
     });
     var p = priceEl(); if (!p) return;
     if (basePrice == null) basePrice = p.innerHTML;
-    var want = q === 2 ? '$' + PAIR.toFixed(2) + (!cfg.save ? '' : ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5D3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $' + cfg.save + '</span>') : basePrice;
+    var want = q === 2 ? '$' + PAIR.toFixed(2) + (!cfg.save ? '' : ' <span class="nt-coupe-save" style="font-size:.55em !important;color:#FF5E3D !important;font-weight:700 !important;vertical-align:middle;margin-left:.4em">You save $' + cfg.save + '</span>') : basePrice;
     if (p.innerHTML !== want) p.innerHTML = want;
   }
   function build() {

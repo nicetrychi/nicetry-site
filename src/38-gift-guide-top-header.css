@@ -1,18 +1,18 @@
 /*
 Nice Try: gift guide top header
 */
-  .nt-gg-head { background: #F9F4F0; color: #5A111D; padding: 36px 4vw 28px; text-align: center; }
-  .nt-gg-head .nt-gg-eyebrow { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; color: #FF5D3D; }
-  .nt-gg-head h1 { font-family: "Unbounded", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.02; margin: 0 0 12px; color: #5A111D; }
+  .nt-gg-head { background: #F9F4F0; color: #5C111E; padding: 36px 4vw 28px; text-align: center; }
+  .nt-gg-head .nt-gg-eyebrow { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; color: #FF5E3D; }
+  .nt-gg-head h1 { font-family: "Unbounded", sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.02; margin: 0 0 12px; color: #5C111E; }
   .nt-gg-head .nt-gg-sub { font-family: "Space Grotesk", sans-serif; font-size: 17px; line-height: 1.45; margin: 0 auto 18px; max-width: 560px; }
   .nt-gg-head .nt-gg-sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .nt-gg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1200px; margin: 0 auto; }
   html body .nt-gg-first { padding-top: 0 !important; }
-  .nt-gg-chips a { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5A111D; border: 1.5px solid #5A111D; padding: 8px 12px; text-decoration: none; border-radius: 0; transition: background .15s, color .15s; }
+  .nt-gg-chips a { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5C111E; border: 1.5px solid #5C111E; padding: 8px 12px; text-decoration: none; border-radius: 0; transition: background .15s, color .15s; }
   .nt-gg-head .nt-gg-ps { font-family: "Space Grotesk", sans-serif; font-size: 14px; margin: 16px 0 0; }
-  .nt-gg-head .nt-gg-ps a { color: #5A111D; text-decoration: underline; text-underline-offset: 3px; }
+  .nt-gg-head .nt-gg-ps a { color: #5C111E; text-decoration: underline; text-underline-offset: 3px; }
   .nt-gg-signature { font-family: "Reenie Beanie", cursive !important; font-size: 44px !important; line-height: 1 !important; color: inherit !important; transform: rotate(-3deg); transform-origin: left center; display: inline-block; margin-top: 4px !important; letter-spacing: 0 !important; }
-  .nt-gg-chips a:hover { background: #5A111D; color: #F9F4F0; }
+  .nt-gg-chips a:hover { background: #5C111E; color: #F9F4F0; }
   @media (max-width: 640px) {
     .nt-gg-head { padding: 26px 16px 20px; }
     .nt-gg-head .nt-gg-sub { font-size: 16px; margin-bottom: 14px; }

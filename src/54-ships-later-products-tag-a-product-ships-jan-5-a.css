@@ -9,8 +9,8 @@ Nice Try: "ships later" products. Tag a product  ships jan 5  (any month + day) 
   html body:not(.sqs-edit-mode-active) .product-list-item.nt-ships-later .product-list-image-wrapper:not(#nt-x) { position: relative; }
   html body:not(.sqs-edit-mode-active) .product-list-item.nt-ships-later .product-list-image-wrapper:not(#nt-x)::after {
     content: attr(data-nt-ships); position: absolute; z-index: 7; top: 12px; left: 12px; padding: 5px 9px; border-radius: 999px;
-    background: #FF5D3D; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; line-height: 1.2;
+    background: #FF5E3D; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; line-height: 1.2;
     letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none;
   }
-  .nt-later-xmas { color: #FF5D3D; font-weight: 700; }
+  .nt-later-xmas { color: #FF5E3D; font-weight: 700; }
   .nt-later-xmas a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

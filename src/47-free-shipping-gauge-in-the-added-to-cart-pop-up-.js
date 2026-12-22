@@ -1,6 +1,6 @@
 (function () {
   var THRESHOLD = window.NT_FS || 100;
-  var COLORS = ['#FF5D3D', '#5A111D', '#F8C9CD', '#F7E6D3', '#FFFFFF'];
+  var COLORS = ['#FF5E3D', '#5C111E', '#F8C9CD', '#F7E6D3', '#FFFFFF'];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function money(n) { return '$' + n.toFixed(2).replace(/\.00$/, ''); }

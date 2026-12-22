@@ -3,19 +3,19 @@ Nice Try: shop cards that show "View Options" (products with many size x color c
 */
   html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button {
     font-family: "Space Grotesk", sans-serif !important; font-size: 14px !important; font-weight: 700 !important;
-    letter-spacing: .04em !important; text-transform: uppercase !important; color: #F7E6D3 !important; background-color: #5A111D !important;
+    letter-spacing: .04em !important; text-transform: uppercase !important; color: #F7E6D3 !important; background-color: #5C111E !important;
     transition: background-color .15s ease, color .15s ease, box-shadow .15s ease !important;
   }
   html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button * {
     font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; color: inherit !important;
   }
   html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button:hover {
-    background-color: transparent !important; color: #5A111D !important; box-shadow: inset 0 0 0 2px #5A111D !important; opacity: 1 !important;
+    background-color: transparent !important; color: #5C111E !important; box-shadow: inset 0 0 0 2px #5C111E !important; opacity: 1 !important;
   }
   @media (max-width: 767px) {
     html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button { font-size: 12px !important; height: 44px !important; }
   }
   @media (hover: none) {
-    html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button:hover { background-color: #5A111D !important; color: #F7E6D3 !important; box-shadow: none !important; }
+    html body:not(.sqs-edit-mode-active) .product-list .product-list-item .sqs-view-options-button:hover { background-color: #5C111E !important; color: #F7E6D3 !important; box-shadow: none !important; }
   }
   .nt-opts.nt-opts-preview { margin-bottom: 10px; }

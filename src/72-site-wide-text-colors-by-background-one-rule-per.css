@@ -1,9 +1,9 @@
 /*
 Nice Try: site-wide text colors by background (one rule per background color).
-     Light (cream / peach / white): eyebrow orange #FF5D3D, headline + body maroon
+     Light (cream / peach / white): eyebrow orange #FF5E3D, headline + body maroon
      Pink: eyebrow, headline + body all maroon
      Orange: eyebrow maroon, headline + body cream
-     Maroon: eyebrow orange #FF5D3D, headline + body cream
+     Maroon: eyebrow orange #FF5E3D, headline + body cream
      Text sitting on a photo, link cards (like Shop by collection tiles), product grids, buttons and the footer are left alone.
 */
-  .ntL-toc a span { color: #FF5D3D !important; }
+  .ntL-toc a span { color: #FF5E3D !important; }

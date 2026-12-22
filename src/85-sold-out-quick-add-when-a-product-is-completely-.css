@@ -7,7 +7,7 @@ Sold-out quick add (Dec 2026): when a product is completely sold out, the round 
   html body .sqs-add-to-cart-button.nt-out-btn:not(#nt-a):not(#nt-b) {
     width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
     padding: 9px 11px !important; border-radius: 0 !important; border: 0 !important;
-    background: #F7E6D3 !important; color: #5A111D !important; box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
+    background: #F7E6D3 !important; color: #5C111E !important; box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
     font: 700 11px/1 'Space Grotesk', sans-serif !important; letter-spacing: .08em !important; text-transform: uppercase !important; white-space: nowrap !important;
     pointer-events: none !important; cursor: default !important; opacity: 1 !important;
   }

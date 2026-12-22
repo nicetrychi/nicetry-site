@@ -33,5 +33,5 @@ html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-block .produ
 html:not(.nt-x) body:not(.nt-x):not(.sqs-edit-mode-active) .product-block .product-mark.sold-out.sold-out,
 html body .product-mark.sale,
 html body .product-mark.sold-out { position: absolute !important; top: 12px !important; right: 12px !important; left: auto !important; bottom: auto !important; margin: 0 !important; z-index: 3; }
-html body .product-mark.sale { background: #FF5D3D !important; color: #FFFFFF !important; }
-html body .product-mark.sold-out { background: #5A111D !important; color: #F7E6D3 !important; }
+html body .product-mark.sale { background: #FF5E3D !important; color: #FFFFFF !important; }
+html body .product-mark.sold-out { background: #5C111E !important; color: #F7E6D3 !important; }

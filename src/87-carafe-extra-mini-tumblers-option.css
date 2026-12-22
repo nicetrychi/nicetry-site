@@ -1,5 +1,5 @@
   /* Carafe: extra mini tumblers option */
   .nt-carafe-tumblers { margin: 0 0 16px; }
   .nt-carafe-tumblers .variant-option-title { margin-bottom: .5em; }
-  .nt-carafe-nudge { margin: .5em 0 0; font-size: .85em; color: #FF5D3D; font-weight: 700; }
+  .nt-carafe-nudge { margin: .5em 0 0; font-size: .85em; color: #FF5E3D; font-weight: 700; }
   .nt-carafe-tumblers .nt-variant-btn[disabled] { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
