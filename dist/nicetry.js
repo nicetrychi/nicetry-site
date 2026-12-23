@@ -101,15 +101,15 @@ try {
 /* ==== 00-free-shipping-minimum-100-through-dec-31-2026-th.js ==== */
 try {
 /*
-Free-shipping minimum: $100 through Dec 31, 2026, then $125 from Jan 1, 2027 (Chicago time). The checkout discounts are scheduled to match. After Jan 1 this also swaps '$100' to '$125' in the announcement bar and FAQ text.
+Free-shipping minimum: $100. (Dec 23, 2026: Kristin decided to keep $100; the planned Jan 1 switch to $125 is cancelled.) To change it, set NT_FS below AND the checkout discount in Squarespace. When NT_FS isn't 100, this also swaps '$100' in the announcement bar and FAQ text.
 */
-window.NT_FS = Date.now() >= Date.parse('2027-01-01T06:00:00Z') ? 125 : 100;
+window.NT_FS = 100;
 (function () {
-if (window.NT_FS !== 125) return;
+if (window.NT_FS === 100) return;
 function swap(root) {
 if (!root) return;
 var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
-while ((n = w.nextNode())) { if (/(over|of) \$100\b/.test(n.data)) n.data = n.data.replace(/(over|of) \$100\b/g, function (m, w) { return w + ' $' + '125'; }); }
+while ((n = w.nextNode())) { if (/(over|of) \$100\b/.test(n.data)) n.data = n.data.replace(/(over|of) \$100\b/g, function (m, w) { return w + ' $' + window.NT_FS; }); }
 }
 function run() {
 document.querySelectorAll('.sqs-announcement-bar, .sqs-announcement-bar-dropzone').forEach(swap);
