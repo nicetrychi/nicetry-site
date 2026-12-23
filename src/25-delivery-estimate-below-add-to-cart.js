@@ -3,6 +3,8 @@ Nice Try: delivery estimate below Add to Cart
 */
 (function () {
   // ---- Settings ----
+  var SHOW = false;           // Off since Dec 23, 2026 (Kristin): no ship/arrival line under Add to Cart. Set true to bring it back.
+  if (!SHOW) return;
   var MIN_DAYS = 4;          // earliest arrival
   var MAX_DAYS = 6;          // latest arrival
   var BUSINESS_DAYS = false; // true = skip Saturdays and Sundays
