@@ -2306,7 +2306,7 @@ Product pages (Dec 2026): "Drop a hint" share link (phones: share menu, desktop:
     var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && navigator.share);
     var helper = hint
       ? (touch ? 'Send this to whoever’s shopping for you' : 'Copy a link for whoever’s shopping for you')
-      : (touch ? 'Share this with someone' : 'Copy a link to share');
+      : 'Copy a link to this item';
     var titleEl = meta.querySelector('.product-title');
     var title = titleEl ? titleEl.textContent.trim() : document.title;
     var icon = touch
