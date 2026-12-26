@@ -1,7 +1,7 @@
 (function () {
   var CUTOFF = Date.UTC(2026, 11, 17, 6, 0, 0);   // Dec 17, 12:00am Central = end of Dec 16
   var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central: holiday break starts
-  var BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);     // Jan 2, 12:00am Central: holiday-break bar message ends (Kristin, 12/23). Shipping resumes Jan 4.
+  var BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);     // Jan 2, 12:00am Central: holiday-break bar message ends (Kristin, 12/23). Shipping resumes Sat, Jan 2 (Kristin, 12/25).
   var now = Date.now();
   if (now >= BREAK_END) return;
   var before = now < CUTOFF;
@@ -19,7 +19,7 @@
     return 'Order by Wed, Dec 16 for delivery by Christmas · ';
   }
   var BAR_HTML = onBreak
-    ? 'We\u2019re on holiday break! Orders placed now ship Mon, Jan 4. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly. · '
+    ? 'We\u2019re on holiday break! Orders placed now ship Sat, Jan 2. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly. · '
     : before
     ? ntCountdown()
     : 'Too late to ship? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly · ';

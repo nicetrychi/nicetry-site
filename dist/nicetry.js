@@ -1560,17 +1560,17 @@ Nice Try: delivery estimate below Add to Cart
   function buildMessage() {
     var fmt = { weekday: 'short', month: 'short', day: 'numeric' };
     var today = new Date();
-    // Holiday break: Dec 23, 12:00am Central until Jan 4, 12:00am Central. Nothing ships until Mon, Jan 4.
-    var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0), BREAK_END = Date.UTC(2027, 0, 4, 6, 0, 0);
+    // Holiday break: Dec 23, 12:00am Central until Jan 2, 12:00am Central. Nothing ships until Sat, Jan 2 (changed from Jan 4 on 12/25).
+    var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0), BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);
     var onBreak = Date.now() >= BREAK_START && Date.now() < BREAK_END;
-    if (onBreak) today = new Date(2027, 0, 4);
+    if (onBreak) today = new Date(2027, 0, 2);
     var from = noSunday(addDays(today, MIN_DAYS)).toLocaleDateString('en-US', fmt);
     var to = noSunday(addDays(today, MAX_DAYS)).toLocaleDateString('en-US', fmt);
     var el = document.createElement('div');
     el.id = 'nt-ship-estimate';
     // Through Christmas Eve (until Dec 25, 12:00am Central) the holiday line replaces the delivery dates
     el.innerHTML = onBreak
-      ? '📦 In stock. Ships <strong>Mon, Jan 4</strong>, after our holiday break, and arrives around <strong>' + from + ' – ' + to + '</strong>.'
+      ? '📦 In stock. Ships <strong>Sat, Jan 2</strong>, after our holiday break, and arrives around <strong>' + from + ' – ' + to + '</strong>.'
       : Date.now() < BREAK_START
       ? '📦 In stock and ready to ship.'
       : '📦 In stock and ready to ship. Order today and expect delivery <strong>' + from + ' – ' + to + '</strong>.';
@@ -3390,7 +3390,7 @@ try {
 (function () {
   var CUTOFF = Date.UTC(2026, 11, 17, 6, 0, 0);   // Dec 17, 12:00am Central = end of Dec 16
   var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central: holiday break starts
-  var BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);     // Jan 2, 12:00am Central: holiday-break bar message ends (Kristin, 12/23). Shipping resumes Jan 4.
+  var BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);     // Jan 2, 12:00am Central: holiday-break bar message ends (Kristin, 12/23). Shipping resumes Sat, Jan 2 (Kristin, 12/25).
   var now = Date.now();
   if (now >= BREAK_END) return;
   var before = now < CUTOFF;
@@ -3408,7 +3408,7 @@ try {
     return 'Order by Wed, Dec 16 for delivery by Christmas · ';
   }
   var BAR_HTML = onBreak
-    ? 'We\u2019re on holiday break! Orders placed now ship Mon, Jan 4. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly. · '
+    ? 'We\u2019re on holiday break! Orders placed now ship Sat, Jan 2. <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly. · '
     : before
     ? ntCountdown()
     : 'Too late to ship? <a href="/shop/p/nice-try-e-gift-card">Gift cards</a> are emailed instantly · ';
@@ -3612,7 +3612,7 @@ try {
                  jul:6, july:6, aug:7, august:7, sep:8, sept:8, september:8, oct:9, october:9,
                  nov:10, november:10, dec:11, december:11 };
   var XMAS_END = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central (holiday break starts; Christmas line no longer needed)
-  var BREAK_START = XMAS_END, BREAK_END = Date.UTC(2027, 0, 4, 6, 0, 0); // during the break everything ships Jan 4
+  var BREAK_START = XMAS_END, BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0); // during the break everything ships Sat, Jan 2 (changed from Jan 4 on 12/25); later 'ships' tags still show
 
   function shipDate(el) {
     if (!el) return null;
@@ -3626,7 +3626,7 @@ try {
     var d = new Date(today.getFullYear(), MONTHS[m[1]], +m[2]);
     if (d < today && (today - d) > 60 * 864e5) d.setFullYear(d.getFullYear() + 1);
     if (d < today) return null;
-    if (Date.now() >= BREAK_START && Date.now() < BREAK_END && d <= new Date(2027, 0, 4)) return null;
+    if (Date.now() >= BREAK_START && Date.now() < BREAK_END && d <= new Date(2027, 0, 2)) return null;
     return d;
   }
   function fmt(d, weekday) {
@@ -4413,7 +4413,7 @@ try {
     hero.className = 'ntL-hero';
     hero.innerHTML = '<div><p class="ntF-eyebrow">Help</p><h1>' + esc(title) + '</h1>' +
       (intro ? '<p class="ntL-short">' + esc(intro) + '</p>' : '') +
-      '<ul class="ntF-facts">' + (Date.now() >= Date.UTC(2026, 11, 23, 6, 0, 0) && Date.now() < Date.UTC(2027, 0, 2, 6, 0, 0) ? '<li class="is-hot">Holiday break: orders ship Mon, Jan 4</li>' : '') + (hot ? '<li class="is-hot">Order by Wed, Dec 16 for Christmas</li>' : '') + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
+      '<ul class="ntF-facts">' + (Date.now() >= Date.UTC(2026, 11, 23, 6, 0, 0) && Date.now() < Date.UTC(2027, 0, 2, 6, 0, 0) ? '<li class="is-hot">Holiday break: orders ship Sat, Jan 2</li>' : '') + (hot ? '<li class="is-hot">Order by Wed, Dec 16 for Christmas</li>' : '') + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
       (toc.length ? '<nav class="ntL-toc" aria-label="On this page"><p class="ntF-eyebrow">On this page</p><ol>' + toc.join('') + '</ol></nav>' : '');
     top.parentNode.insertBefore(hero, top);
     top.classList.add('ntF-hidden');
