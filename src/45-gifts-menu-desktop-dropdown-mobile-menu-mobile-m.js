@@ -1,4 +1,6 @@
 (function () {
+  // Dec 25, 2026: gift guide retired after Christmas. Set to true to bring the Gifts menu and budget chips back next season.
+  var SHOW_GIFTS = false;
   var GUIDE = '/2026-holiday-gift-guide';
   var PEOPLE = [
     ['breakfast-person', 'The breakfast person'],
@@ -47,7 +49,8 @@
 
   function mobile() {
     var wrap = document.querySelector('.header-menu .header-menu-nav-wrapper');
-    if (!wrap || wrap.querySelector('.nt-mm-gifts')) return;
+    if (!wrap || wrap.querySelector('.nt-mm-gifts') || wrap.parentElement.querySelector('.nt-mm-foot')) return;
+    if (SHOW_GIFTS) {
     var item = document.createElement('div');
     item.className = 'container header-menu-nav-item nt-mm-gifts';
     item.innerHTML =
@@ -63,6 +66,7 @@
       var open = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    }
     var content = wrap.parentElement;
     if (content && !content.querySelector('.nt-mm-foot')) {
       var foot = document.createElement('p');
@@ -112,9 +116,10 @@
 
   function run() {
     if (document.body.classList.contains('sqs-edit-mode-active')) return;
-    desktop(); mobile(); budgetChips();
+    if (SHOW_GIFTS) { desktop(); budgetChips(); }
+    mobile();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
-  window.addEventListener('load', budgetChips);
+  if (SHOW_GIFTS) window.addEventListener('load', budgetChips);
 })();
