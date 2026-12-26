@@ -4577,7 +4577,7 @@ try {
     var els = art.querySelectorAll('h1, h2, h3, h4, p, .ntA-nums div, [class*="eyebrow"]');
     Array.prototype.forEach.call(els, function (el) {
       if (el.hasAttribute('data-ntc') || skip(el) || !el.textContent.trim()) return;
-      if (el.tagName === 'P' && parseFloat(getComputedStyle(el).fontSize) >= 28) return; // big headline-style lines (like Shop by collection) keep their own color
+      if (el.tagName === 'P' && (el.matches('.sqsrte-large, .sqsrte-larger') || parseFloat(getComputedStyle(el).fontSize) >= 28)) return; // big headline-style lines (like Shop by collection) keep their own color, phones included (their font shrinks below 28px there)
       var k = bgOf(el); if (!k || onPhoto(el)) return;
       var r = RULES[k];
       if (isEyebrow(el)) paint(el, r.eb);
