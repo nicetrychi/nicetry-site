@@ -1256,3 +1256,13 @@ html.nt-rd body:not(#nt-x) .nt-rd-ru-text .fe-block:last-child { margin-top: 8px
   html.nt-rd body:not(#nt-x) .product-block .productDetails > .product-price { grid-column: 1 !important; text-align: left !important; white-space: normal !important; }
 }
 
+/* round-up titles: same size everywhere, never split a word */
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text :is(h1,h2,h3), html.nt-rd body:not(#nt-x) .nt-rd-ru-text :is(h1,h2,h3) * {
+  font-size: 34px !important; line-height: 1.04 !important; word-break: keep-all !important; overflow-wrap: normal !important; hyphens: none !important;
+}
+/* NYE text + button on cream */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text :is(h1,h2,h3,p,span) { color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .fe-block:first-child :is(p,span) { color: #BE3517 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .sqs-block-button-element { background: #5C111E !important; color: #FFFFFF !important; border-color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .product-block .productDetails { border-top-color: rgba(92,17,30,.3) !important; }
+

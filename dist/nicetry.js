@@ -4568,7 +4568,7 @@ try {
     });
   }
   function skip(el) {
-    if (document.documentElement.classList.contains('nt-rd') && el.closest('section[data-section-id^="6a2b14db"], section[data-section-id^="6ab2f2dd"], section[data-section-id^="6a8cc1e3"]')) return true; // 2027 redesign colors these in CSS
+    if (document.documentElement.classList.contains('nt-rd') && el.closest('section[data-section-id^="6a2b14db"], section[data-section-id^="6ab2f2dd"], section[data-section-id^="6a8cc1e3"], section[data-section-id^="6b1d890e"]')) return true; // 2027 redesign colors these in CSS
     return el.closest('section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6ab2f2ddb59c901e34f1d1ee"], a, button, .product-list-item, .list-item, .summary-item, .ntF-facts, .ntL-toc, .accordion-item__title, .nt-tray, .nt-sheet, form, footer, header') ||
       el.closest('.fe-block') && parseFloat(getComputedStyle(el.closest('.fe-block')).borderTopWidth) > 0;
   }
