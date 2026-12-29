@@ -51,7 +51,10 @@
     texts.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
     texts.forEach(function (b) { col.appendChild(b); });
     grid.appendChild(col);
-    var pick = want.map(function (k) { return prods.filter(function (b) { var a = b.querySelector('a[href*="/p/"]'); return a && a.getAttribute('href').indexOf(k) > -1; })[0]; }).filter(Boolean);
+    // want: [[exact product slug, 'desktop' | 'mobile' | ''], ...]
+    function slug(b) { var a = b.querySelector('a[href*="/p/"]'); return a ? a.getAttribute('href').split('/p/')[1].split(/[?#/]/)[0] : ''; }
+    var pick = [];
+    want.forEach(function (w) { var b = prods.filter(function (x) { return slug(x) === w[0]; })[0]; if (b) { if (w[1]) b.setAttribute('data-nt-only', w[1]); pick.push(b); } });
     if (pick.length < count) pick = prods.slice(0, count);
     pick.forEach(function (b) { grid.appendChild(b); });
     var wrap = el('div', 'nt-rd-wrap'); wrap.appendChild(grid);
@@ -78,7 +81,13 @@
     if (!on() || !isHome()) return;
     try { hero(); } catch (e) {}
     try { strip(); } catch (e) {}
-    try { roundup('6ab2f2dd', ['dawn-1000', 'the-drummer', 'the-big-city'], 3); } catch (e) {}
+    try { roundup('6ab2f2dd', [
+      ['dawn-1000-piece-jigsaw-puzzle-etienne-chaize', ''],
+      ['the-drummer-1000-piece-jigsaw-puzzle', ''],
+      ['the-big-city-1000-piece-jigsaw-puzzle-editions-2042', 'desktop'],
+      ['welcome-to-influences-1000-piece-jigsaw-puzzle', 'mobile'],
+      ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b-db8ym', 'mobile'] // "Home" 2000 piece
+    ], 3); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();

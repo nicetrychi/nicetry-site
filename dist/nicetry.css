@@ -1230,7 +1230,12 @@ html.nt-rd body:not(#nt-x) .product-list-item-meta > .product-list-title-price {
 html.nt-rd body:not(#nt-x) .nt-ship-box { background: transparent !important; border: 1.5px solid #5C111E !important; border-radius: 0 !important; }
 html.nt-rd body:not(#nt-x) .nt-ship-box .shipping-callout { border: 0 !important; background: transparent !important; }
 /* phones: round-up shows 2 products so the 2-column grid has no hole */
-@media (max-width: 900px) { html.nt-rd body:not(#nt-x) section[data-section-id^="6ab2f2dd"] .nt-rd-ru > .fe-block:not(.nt-rd-ru-text):nth-of-type(n+4) { display: none !important; } }
+/* round-up products marked for one screen size: desktop shows Dawn, Drummer, Big City; phones show Dawn, Drummer, Welcome to Influences, Home */
+html.nt-rd body:not(#nt-x) .nt-rd-ru > [data-nt-only="mobile"] { display: none !important; }
+@media (max-width: 900px) {
+  html.nt-rd body:not(#nt-x) .nt-rd-ru > [data-nt-only="mobile"] { display: block !important; }
+  html.nt-rd body:not(#nt-x) .nt-rd-ru > [data-nt-only="desktop"] { display: none !important; }
+}
 
 /* NYE round-up ("Everything but the guests"): shop-page cream, 6 products, text column spans both rows */
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .section-background { background: #F9F4F0 !important; }
