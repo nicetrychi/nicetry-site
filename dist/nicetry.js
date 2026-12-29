@@ -6107,8 +6107,8 @@ try {
     var oh = old.querySelector('h1'); if (oh) oh.setAttribute('aria-hidden', 'true');
   }
 
-  function roundup() {
-    var s = sec('6ab2f2dd'); if (!s || s.classList.contains('nt-rd-ru-done')) return;
+  function roundup(id, want, count) {
+    var s = sec(id); if (!s || s.classList.contains('nt-rd-ru-done')) return;
     var fe = s.querySelector('.fluid-engine'); if (!fe) return;
     var blocks = Array.prototype.slice.call(fe.children).filter(function (b) { return b.classList.contains('fe-block'); });
     if (!blocks.length) return;
@@ -6119,9 +6119,8 @@ try {
     texts.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
     texts.forEach(function (b) { col.appendChild(b); });
     grid.appendChild(col);
-    var want = ['dawn-1000', 'the-drummer', 'the-big-city'];
     var pick = want.map(function (k) { return prods.filter(function (b) { var a = b.querySelector('a[href*="/p/"]'); return a && a.getAttribute('href').indexOf(k) > -1; })[0]; }).filter(Boolean);
-    if (pick.length < 3) pick = prods.slice(0, 3);
+    if (pick.length < count) pick = prods.slice(0, count);
     pick.forEach(function (b) { grid.appendChild(b); });
     var wrap = el('div', 'nt-rd-wrap'); wrap.appendChild(grid);
     fe.parentNode.insertBefore(wrap, fe);
@@ -6147,7 +6146,8 @@ try {
     if (!on() || !isHome()) return;
     try { hero(); } catch (e) {}
     try { strip(); } catch (e) {}
-    try { roundup(); } catch (e) {}
+    try { roundup('6ab2f2dd', ['dawn-1000', 'the-drummer', 'the-big-city'], 3); } catch (e) {}
+    try { roundup('6b1d890e', [], 6); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('load', function () { go(); setTimeout(go, 1500); });

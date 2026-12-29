@@ -1135,7 +1135,6 @@ html.nt-rd body:not(#nt-x) .shipping-callout {
 
 /* ---------- homepage ---------- */
 html.nt-rd body:not(#nt-x) section[data-section-id="6af24ef3e30c0e3170e11e17"],
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"],
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b11be41"] { display: none !important; }
 
 html.nt-rd body:not(#nt-x) .nt-hi { display: none !important; } /* old about teaser; replaced by Who's picking */
@@ -1143,7 +1142,7 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .content-wrapper
 
 /* new hero (built by 105) */
 .nt-rd-hero, .nt-rd-strip, .nt-rd-who { display: none; }
-html.nt-rd .nt-rd-hero, html.nt-rd .nt-rd-who { display: block; }
+html.nt-rd .nt-rd-hero { display: block; } /* who's picking hidden for now (Dec 29); add html.nt-rd .nt-rd-who back here to show it */
 html.nt-rd .nt-rd-strip { display: block; }
 .nt-rd-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; }
 .nt-rd-hero { background: #5C111E; color: #FFFFFF; font-family: "Space Grotesk", sans-serif; }
@@ -1231,5 +1230,29 @@ html.nt-rd body:not(#nt-x) .product-list-item-meta > .product-list-title-price {
 html.nt-rd body:not(#nt-x) .nt-ship-box { background: transparent !important; border: 1.5px solid #5C111E !important; border-radius: 0 !important; }
 html.nt-rd body:not(#nt-x) .nt-ship-box .shipping-callout { border: 0 !important; background: transparent !important; }
 /* phones: round-up shows 2 products so the 2-column grid has no hole */
-@media (max-width: 900px) { html.nt-rd body:not(#nt-x) .nt-rd-ru > .fe-block:not(.nt-rd-ru-text):nth-of-type(n+4) { display: none !important; } }
+@media (max-width: 900px) { html.nt-rd body:not(#nt-x) section[data-section-id^="6ab2f2dd"] .nt-rd-ru > .fe-block:not(.nt-rd-ru-text):nth-of-type(n+4) { display: none !important; } }
+
+/* NYE round-up ("Everything but the guests"): shop-page cream, 6 products, text column spans both rows */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .section-background { background: #F9F4F0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .section-background > * { display: none !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"].nt-rd-ru-done .fluid-engine { display: none !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text { grid-row: span 2; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text :is(h1,h2,h3) { color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .fe-block:first-child p { color: #BE3517 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text p { color: #5C111E !important; }
+
+/* one rhythm for eyebrow > title > text > button in every round-up, matching Who's picking (20px) */
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text { gap: 20px !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block-content, html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-html-content { padding: 0 !important; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-html-content > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .fe-block:last-child { margin-top: 8px; }
+
+/* phones: price goes under the product name, not beside it */
+@media (max-width: 900px) {
+  html.nt-rd body:not(#nt-x) .product-list-title-price,
+  html.nt-rd body:not(#nt-x) .product-block .productDetails { grid-template-columns: minmax(0, 1fr) !important; }
+  html.nt-rd body:not(#nt-x) .product-list-title-price > .product-list-item-price,
+  html.nt-rd body:not(#nt-x) .product-block .productDetails > .product-price { grid-column: 1 !important; text-align: left !important; white-space: normal !important; }
+}
 
