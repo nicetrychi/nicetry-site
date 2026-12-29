@@ -32,6 +32,9 @@ html.nt-rd body:not(#nt-x) section[data-section-id="6af24ef3e30c0e3170e11e17"],
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"],
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b11be41"] { display: none !important; }
 
+html.nt-rd body:not(#nt-x) .nt-hi { display: none !important; } /* old about teaser; replaced by Who's picking */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .content-wrapper { padding-top: 24px !important; }
+
 /* new hero (built by 105) */
 .nt-rd-hero, .nt-rd-strip, .nt-rd-who { display: none; }
 html.nt-rd .nt-rd-hero, html.nt-rd .nt-rd-who { display: block; }

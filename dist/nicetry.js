@@ -6119,7 +6119,10 @@ try {
     texts.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
     texts.forEach(function (b) { col.appendChild(b); });
     grid.appendChild(col);
-    prods.slice(0, 3).forEach(function (b) { grid.appendChild(b); });
+    var want = ['dawn-1000', 'the-drummer', 'the-big-city'];
+    var pick = want.map(function (k) { return prods.filter(function (b) { var a = b.querySelector('a[href*="/p/"]'); return a && a.getAttribute('href').indexOf(k) > -1; })[0]; }).filter(Boolean);
+    if (pick.length < 3) pick = prods.slice(0, 3);
+    pick.forEach(function (b) { grid.appendChild(b); });
     var wrap = el('div', 'nt-rd-wrap'); wrap.appendChild(grid);
     fe.parentNode.insertBefore(wrap, fe);
     s.classList.add('nt-rd-ru-done');
