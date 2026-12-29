@@ -124,3 +124,5 @@ html.nt-rd body:not(#nt-x) .product-list-item-meta > .product-list-title-price {
 /* product page: outline the free-shipping box itself, not the line inside it */
 html.nt-rd body:not(#nt-x) .nt-ship-box { background: transparent !important; border: 1.5px solid #5C111E !important; border-radius: 0 !important; }
 html.nt-rd body:not(#nt-x) .nt-ship-box .shipping-callout { border: 0 !important; background: transparent !important; }
+/* phones: round-up shows 2 products so the 2-column grid has no hole */
+@media (max-width: 900px) { html.nt-rd body:not(#nt-x) .nt-rd-ru > .fe-block:not(.nt-rd-ru-text):nth-of-type(n+4) { display: none !important; } }
