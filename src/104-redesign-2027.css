@@ -123,4 +123,4 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .section-backgro
 html.nt-rd body:not(#nt-x) .product-list-item-meta > .product-list-title-price { width: 100% !important; flex: 1 1 100% !important; align-self: stretch !important; }
 /* product page: outline the free-shipping box itself, not the line inside it */
 html.nt-rd body:not(#nt-x) .nt-ship-box { background: transparent !important; border: 1.5px solid #5C111E !important; border-radius: 0 !important; }
-html.nt-rd body:not(#nt-x) .nt-ship-box .shipping-callout { border: 0 !important; background: transparent !important; padding: 0 !important; }
+html.nt-rd body:not(#nt-x) .nt-ship-box .shipping-callout { border: 0 !important; background: transparent !important; }
