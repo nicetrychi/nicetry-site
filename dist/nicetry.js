@@ -1,5 +1,25 @@
 /* Nice Try site code. Built from src/ by build.js. Edit src/, not this file. */
 
+/* ==== 000c-redesign-2027-preview-switch.js ==== */
+try {
+/* Nice Try: 2027 redesign switch.
+   LAUNCHED = false: only people who opened any page with ?nt_preview=1 see the redesign (remembered on that browser).
+   ?nt_preview=0 turns the preview off again. Set LAUNCHED = true to show it to everyone.
+   A copy of the check also sits at the top of Header Code Injection so the page doesn't flash the old look. */
+(function () {
+  var LAUNCHED = false;
+  try {
+    var q = location.search;
+    if (/[?&]nt_preview=1/.test(q)) localStorage.setItem('nt_rd', '1');
+    if (/[?&]nt_preview=0/.test(q)) localStorage.removeItem('nt_rd');
+    if (LAUNCHED || localStorage.getItem('nt_rd') === '1') document.documentElement.classList.add('nt-rd');
+    else document.documentElement.classList.remove('nt-rd');
+  } catch (e) { if (LAUNCHED) document.documentElement.classList.add('nt-rd'); }
+  window.NT_RD_LAUNCHED = LAUNCHED;
+})();
+
+} catch (e) { console.error('[Nice Try] 000c-redesign-2027-preview-switch.js', e); }
+
 /* ==== 000-shared-shop-data-one-download-per-page.js ==== */
 try {
 /* Nice Try (Dec 2026): one download of the full product list per page.
@@ -4509,6 +4529,7 @@ try {
     orange: { eb: MAROON, h: CREAM,  b: CREAM },
     maroon: { eb: ORANGE, h: CREAM,  b: CREAM }
   };
+  if (document.documentElement.classList.contains('nt-rd')) { RULES.maroon = { eb: ORANGE, h: '#FFFFFF', b: '#FFFFFF' }; } // 2027 redesign: white on maroon
   function rgb(c) { var m = String(c).match(/[\d.]+/g); if (!m) return null; if (m.length > 3 && +m[3] === 0) return null; return m.slice(0, 3).map(Number); }
   function hsla(v) { // Squarespace section color comes as hsla(h,s%,l%,a)
     var m = String(v).match(/hsla?\(([\d.]+),\s*([\d.]+)%,\s*([\d.]+)%/); if (!m) return null;
@@ -6041,3 +6062,87 @@ try {
 })();
 
 } catch (e) { console.error('[Nice Try] 99-clear-vinyl-cover-how-it-works-video.js', e); }
+
+/* ==== 105-redesign-2027-homepage.js ==== */
+try {
+/* Nice Try 2027 redesign, homepage pieces. Only runs when <html> has .nt-rd (see 000c switch).
+   Builds the new hero, the gift card strip and "Who's picking", and lays the puzzles round-up on the 4-column grid.
+   Copy lives here; Stuff We Love, Shop by collection, the puzzles round-up and the newsletter stay editable in Squarespace. */
+(function () {
+  if (window.self !== window.top) return;
+  var HERO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df821e853505c7356c7/1798573560854/nt-hero-kitchen.jpg';
+  var WHO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df85708b369dae8127e/1798573560796/nt-who-boxes.jpg';
+  var COPY = {
+    h1: 'Cool stuff for coolish people.',
+    intro: 'Home goods and gifts from small studios, picked in Chicago for people who notice the details.',
+    pictured: [['Upton Record + Book Stand, Pale Yellow', '/shop/p/upton-lp-book-stand']],
+    strip: ['Gift cards, emailed instantly.', 'For the one you remembered at 11pm.', 'Buy a gift card →', '/shop/p/nice-try-e-gift-card'],
+    whoEb: "Who's picking",
+    whoH: 'Small shop. Big opinions.',
+    whoP: "Hi, I'm Kristin. Nice Try is my shop of home goods and gifts from small studios, chosen in Chicago with unreasonable care. If it's here, I'd put it in my own home, and I probably already have.",
+    whoNote: 'Online for now. A Chicago storefront is coming soon.'
+  };
+  function on() { return document.documentElement.classList.contains('nt-rd'); }
+  function isHome() { return location.pathname === '/' || location.pathname === ''; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function sec(id) { return document.querySelector('section[data-section-id^="' + id + '"]'); }
+
+  function hero() {
+    if (document.querySelector('.nt-rd-hero')) return;
+    var old = sec('6af24ef3'); if (!old) return;
+    var pic = COPY.pictured.map(function (p) { return '<a href="' + p[1] + '">' + esc(p[0]) + '</a>'; }).join(', ');
+    var s = el('section', 'nt-rd-hero');
+    s.setAttribute('aria-label', 'Intro');
+    s.innerHTML = '<div class="nt-rd-wrap"><div class="nt-rd-top"><h1>' + esc(COPY.h1) + '</h1><div class="nt-rd-side"><p>' + esc(COPY.intro) +
+      '</p><div class="nt-rd-btns"><a class="nt-rd-btn is-solid" href="/shop?best=1">Shop bestsellers</a><a class="nt-rd-btn is-line" href="/shop">Shop everything</a></div></div></div>' +
+      '<figure><img src="' + HERO_IMG + '" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
+    old.parentNode.insertBefore(s, old);
+    // the old hero's h1 is hidden with its section; keep one h1 on the page
+    var oh = old.querySelector('h1'); if (oh) oh.setAttribute('aria-hidden', 'true');
+  }
+
+  function roundup() {
+    var s = sec('6ab2f2dd'); if (!s || s.classList.contains('nt-rd-ru-done')) return;
+    var fe = s.querySelector('.fluid-engine'); if (!fe) return;
+    var blocks = Array.prototype.slice.call(fe.children).filter(function (b) { return b.classList.contains('fe-block'); });
+    if (!blocks.length) return;
+    var prods = blocks.filter(function (b) { return b.querySelector('.product-block'); });
+    if (prods.length < 3) return;
+    var texts = blocks.filter(function (b) { return !b.querySelector('.product-block') && (b.querySelector('.sqs-html-content') || b.querySelector('.sqs-block-button-element')); });
+    var grid = el('div', 'nt-rd-ru'), col = el('div', 'nt-rd-ru-text');
+    texts.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+    texts.forEach(function (b) { col.appendChild(b); });
+    grid.appendChild(col);
+    prods.slice(0, 3).forEach(function (b) { grid.appendChild(b); });
+    var wrap = el('div', 'nt-rd-wrap'); wrap.appendChild(grid);
+    fe.parentNode.insertBefore(wrap, fe);
+    s.classList.add('nt-rd-ru-done');
+  }
+
+  function strip() {
+    if (document.querySelector('.nt-rd-strip')) return;
+    var news = sec('6a8cc1e3'); if (!news) return;
+    var s = el('section', 'nt-rd-strip');
+    s.setAttribute('aria-label', 'Gift cards');
+    s.innerHTML = '<div class="nt-rd-wrap"><p><strong>' + esc(COPY.strip[0]) + '</strong> ' + esc(COPY.strip[1]) + '</p><a href="' + COPY.strip[3] + '">' + esc(COPY.strip[2]) + '</a></div>';
+    news.parentNode.insertBefore(s, news);
+    var w = el('section', 'nt-rd-who');
+    w.setAttribute('aria-label', 'About Nice Try');
+    w.innerHTML = '<div class="nt-rd-wrap"><img src="' + WHO_IMG + '" alt="Two white mailer boxes stacked on a white table" loading="lazy"><div class="nt-rd-copy"><p class="nt-rd-eb">' + esc(COPY.whoEb) +
+      '</p><h2>' + esc(COPY.whoH) + '</h2><p>' + esc(COPY.whoP) + '</p><p class="nt-rd-note">' + esc(COPY.whoNote) +
+      '</p><div class="nt-rd-btns"><a class="nt-rd-btn is-line" href="/about">More about us</a></div></div></div>';
+    news.parentNode.insertBefore(w, news);
+  }
+
+  function go() {
+    if (!on() || !isHome()) return;
+    try { hero(); } catch (e) {}
+    try { strip(); } catch (e) {}
+    try { roundup(); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('load', function () { go(); setTimeout(go, 1500); });
+})();
+
+} catch (e) { console.error('[Nice Try] 105-redesign-2027-homepage.js', e); }

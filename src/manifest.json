@@ -1,5 +1,11 @@
 [
  {
+  "i": -2,
+  "file": "000c-redesign-2027-preview-switch.js",
+  "kind": "script",
+  "chars": 866
+ },
+ {
   "i": -1,
   "file": "000-shared-shop-data-one-download-per-page.js",
   "kind": "script",
@@ -626,5 +632,17 @@
   "file": "103-product-tags-one-square-style.css",
   "kind": "style",
   "chars": 2380
+ },
+ {
+  "i": 104,
+  "file": "104-redesign-2027.css",
+  "kind": "style",
+  "chars": 9155
+ },
+ {
+  "i": 105,
+  "file": "105-redesign-2027-homepage.js",
+  "kind": "script",
+  "chars": 5535
  }
 ]

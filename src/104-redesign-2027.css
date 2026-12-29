@@ -1,0 +1,110 @@
+/* Nice Try 2027 redesign. Everything here only applies when <html> has .nt-rd (see 000c switch). */
+
+/* ---------- product cards, site-wide (shop grid, related, homepage blocks) ---------- */
+html.nt-rd body .product-list-title-price {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline;
+  border-top: 1px solid rgba(92, 17, 30, .3); padding-top: 12px !important; margin-top: 2px; text-align: left;
+}
+html.nt-rd body .product-list-title-price > * { grid-column: 1 / -1; margin: 0 !important; }
+html.nt-rd body .product-list-title-price > .product-list-item-title,
+html.nt-rd body .product-block .productDetails > .product-title {
+  grid-column: 1; font-family: "Space Grotesk", sans-serif !important; font-size: 16px !important; font-weight: 400 !important;
+  text-transform: none !important; letter-spacing: 0 !important; line-height: 1.35 !important;
+}
+html.nt-rd body .product-list-title-price > .product-list-item-price,
+html.nt-rd body .product-block .productDetails > .product-price {
+  grid-column: 2; font-size: 16px !important; font-weight: 700 !important; text-align: right; white-space: nowrap; line-height: 1.35 !important;
+}
+html.nt-rd body .product-block .productDetails {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: baseline;
+  border-top: 1px solid rgba(92, 17, 30, .3); padding-top: 12px !important; margin-top: 14px !important; text-align: left !important;
+}
+html.nt-rd body .product-block .productDetails > * { grid-column: 1 / -1; margin: 0 !important; }
+html.nt-rd body .product-list-author, html.nt-rd body .nt-card-author { font-size: 12px !important; letter-spacing: .04em !important; }
+
+/* ---------- product page: outlined free-shipping box ---------- */
+html.nt-rd body .shipping-callout {
+  background: transparent !important; border: 1.5px solid #5C111E !important; border-radius: 0 !important; box-shadow: none !important;
+}
+
+/* ---------- homepage ---------- */
+html.nt-rd body section[data-section-id="6af24ef3e30c0e3170e11e17"],
+html.nt-rd body section[data-section-id^="6b1d890e"],
+html.nt-rd body section[data-section-id^="6b11be41"] { display: none !important; }
+
+/* new hero (built by 105) */
+.nt-rd-hero, .nt-rd-strip, .nt-rd-who { display: none; }
+html.nt-rd .nt-rd-hero, html.nt-rd .nt-rd-who { display: block; }
+html.nt-rd .nt-rd-strip { display: block; }
+.nt-rd-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; }
+.nt-rd-hero { background: #5C111E; color: #FFFFFF; font-family: "Space Grotesk", sans-serif; }
+.nt-rd-hero .nt-rd-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 64px; padding: 72px 0 48px; }
+.nt-rd-hero h1 { flex: 999 1 600px; margin: 0; font-family: "Unbounded", sans-serif !important; font-weight: 900 !important; font-size: clamp(44px, 7.4vw, 108px) !important; line-height: .98 !important; text-transform: uppercase; letter-spacing: -.01em; color: #FFFFFF !important; }
+.nt-rd-hero .nt-rd-side { flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 24px; }
+.nt-rd-hero .nt-rd-side p { margin: 0; font-size: 20px; line-height: 1.4; color: #FFFFFF !important; }
+.nt-rd-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.nt-rd-btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 24px; box-sizing: border-box; font: 700 14px/1 "Space Grotesk", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important; border: 2px solid currentColor; }
+.nt-rd-btn.is-solid { background: #FFFFFF; color: #5C111E !important; border-color: #FFFFFF; }
+.nt-rd-btn.is-line { background: transparent; color: #FFFFFF !important; }
+.nt-rd-hero figure { margin: 0; padding-bottom: 72px; display: flex; flex-direction: column; gap: 12px; }
+.nt-rd-hero figure img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 58%; }
+.nt-rd-hero figcaption { font-size: 13px; color: #F8C7CC; }
+.nt-rd-hero figcaption a { color: #F8C7CC !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Stuff We Love on maroon */
+html.nt-rd body section[data-section-id^="6a2b14db"] .section-background { background: #5C111E !important; }
+html.nt-rd body section[data-section-id^="6a2b14db"] .section-background > * { display: none !important; }
+html.nt-rd body section[data-section-id^="6a2b14db"] .productDetails,
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .productDetails { border-top-color: rgba(255, 255, 255, .4); }
+html.nt-rd body section[data-section-id^="6a2b14db"] .nt-card-author,
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .nt-card-author { color: #F8C7CC !important; }
+html.nt-rd body section[data-section-id^="6a2b14db"] .product-title,
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .product-title { color: #FFFFFF !important; }
+html.nt-rd body section[data-section-id^="6a2b14db"] .product-price,
+html.nt-rd body section[data-section-id^="6a2b14db"] .product-price *,
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .product-price,
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .product-price * { color: #FF6A4B !important; }
+
+/* Shop by collection on oxblood */
+html.nt-rd body section[data-section-id^="6a31e836"] .section-background { background: #2E080F !important; }
+html.nt-rd body section[data-section-id^="6a31e836"] .section-background > * { display: none !important; }
+
+/* puzzles round-up on maroon, rebuilt into the 4-column grid by 105 */
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .section-background { background: #5C111E !important; }
+html.nt-rd body section[data-section-id^="6ab2f2dd"] .section-background > * { display: none !important; }
+html.nt-rd body section[data-section-id^="6ab2f2dd"].nt-rd-ru-done .fluid-engine { display: none !important; }
+.nt-rd-ru { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; align-items: start; padding: 24px 0; }
+.nt-rd-ru > .fe-block { grid-area: auto !important; position: relative !important; inset: auto !important; width: auto !important; height: auto !important; min-height: 0 !important; z-index: auto !important; }
+.nt-rd-ru-text { display: flex; flex-direction: column; gap: 14px; padding-right: 16px; }
+.nt-rd-ru-text > .fe-block { position: relative !important; grid-area: auto !important; width: auto !important; height: auto !important; }
+.nt-rd-ru-text h2, .nt-rd-ru-text h3 { font-size: 36px !important; line-height: 1.02 !important; }
+
+/* gift card strip + who's picking (built by 105) */
+.nt-rd-strip { background: #FF5E3D; color: #2E080F; font-family: "Space Grotesk", sans-serif; }
+.nt-rd-strip .nt-rd-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-top: 22px; padding-bottom: 22px; }
+.nt-rd-strip p { margin: 0; font-size: 18px; line-height: 1.4; color: #2E080F !important; }
+.nt-rd-strip strong { font-family: "Unbounded", sans-serif; font-weight: 900; text-transform: uppercase; font-size: 20px; }
+.nt-rd-strip a { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; background: #2E080F; color: #FFFFFF !important; font: 700 14px/1 "Space Grotesk", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none !important; }
+.nt-rd-who { background: #5C111E; color: #FFFFFF; font-family: "Space Grotesk", sans-serif; }
+.nt-rd-who .nt-rd-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+.nt-rd-who img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.nt-rd-who .nt-rd-copy { display: flex; flex-direction: column; gap: 20px; max-width: 520px; }
+.nt-rd-who .nt-rd-eb { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #FF6A4B !important; }
+.nt-rd-who h2 { margin: 0; font-family: "Unbounded", sans-serif !important; font-weight: 900 !important; font-size: 52px !important; line-height: 1.02 !important; text-transform: uppercase; color: #FFFFFF !important; }
+.nt-rd-who p { margin: 0; font-size: 19px; line-height: 1.5; color: #FFFFFF !important; }
+.nt-rd-who p.nt-rd-note { font-size: 16px; color: #F8C7CC !important; }
+
+/* newsletter section on maroon */
+html.nt-rd body section[data-section-id^="6a8cc1e3"] .section-background { background: #5C111E !important; }
+html.nt-rd body section[data-section-id^="6a8cc1e3"] .section-background > * { display: none !important; }
+
+@media (max-width: 900px) {
+  .nt-rd-wrap { padding: 0 20px; }
+  .nt-rd-hero .nt-rd-top { padding: 40px 0 32px; }
+  .nt-rd-hero figure { padding-bottom: 40px; }
+  .nt-rd-hero figure img { aspect-ratio: 4 / 3; }
+  .nt-rd-ru { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+  .nt-rd-ru-text { grid-column: 1 / -1; padding-right: 0; }
+  .nt-rd-who .nt-rd-wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 56px; }
+  .nt-rd-who h2 { font-size: 36px !important; }
+}

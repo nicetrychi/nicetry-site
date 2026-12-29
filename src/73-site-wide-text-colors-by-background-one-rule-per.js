@@ -7,6 +7,7 @@
     orange: { eb: MAROON, h: CREAM,  b: CREAM },
     maroon: { eb: ORANGE, h: CREAM,  b: CREAM }
   };
+  if (document.documentElement.classList.contains('nt-rd')) { RULES.maroon = { eb: ORANGE, h: '#FFFFFF', b: '#FFFFFF' }; } // 2027 redesign: white on maroon
   function rgb(c) { var m = String(c).match(/[\d.]+/g); if (!m) return null; if (m.length > 3 && +m[3] === 0) return null; return m.slice(0, 3).map(Number); }
   function hsla(v) { // Squarespace section color comes as hsla(h,s%,l%,a)
     var m = String(v).match(/hsla?\(([\d.]+),\s*([\d.]+)%,\s*([\d.]+)%/); if (!m) return null;
