@@ -1882,6 +1882,7 @@ Shop page (Dec 2026): filters + sorting. Bestsellers, price, maker, sort, produc
     { key: 'price-desc', label: 'Price: high to low' },
     { key: 'newest', label: 'Newest' }
   ];
+  var SHOW_GIFT_LINE = false; // gift guide line above the grid (and after row 1 on phones); retired Dec 29, 2026
   var GIFT_GUIDE = { text: 'Not sure what to get them?', link: 'See the 2026 gift guide', href: '/2026-holiday-gift-guide' };
   var PHONE = window.matchMedia('(max-width: 767px)');
   var FINE = window.matchMedia('(min-width: 768px) and (pointer: fine)');
@@ -2058,6 +2059,7 @@ Shop page (Dec 2026): filters + sorting. Bestsellers, price, maker, sort, produc
     gg.appendChild(document.createTextNode(GIFT_GUIDE.text + ' '));
     var gl = el('a', '', GIFT_GUIDE.link + ' →'); gl.href = GIFT_GUIDE.href;
     gg.appendChild(gl);
+    if (!SHOW_GIFT_LINE) gg.style.display = 'none';
     top.appendChild(gg);
     var bar = el('div', 'nt-toolbar');
     var count = el('p', 'nt-count'); count.setAttribute('aria-live', 'polite');
@@ -2999,7 +3001,7 @@ try {
     var title = NAMES[tag];
     if (!title) return;
     document.body.classList.add('nt-tag-view');
-    var intro = 'Gift ideas ' + title.toLowerCase() + ', picked from our 2026 holiday gift guide.';
+    var intro = 'Gift ideas ' + title.toLowerCase() + '.'; // gift guide mention + back link retired Dec 29, 2026
     function apply() {
       var h = document.querySelector('section[data-section-id="6a678259928ae57491edbd11"] .fe-block-yui_3_17_2_1_1787863511724_1952 h4');
       if (h && h.textContent !== title) h.textContent = title;
@@ -3007,12 +3009,7 @@ try {
       if (cur && cur.textContent !== title) cur.textContent = title;
       var p = document.querySelector('.nt-cat-intro');
       if (p && p.textContent.indexOf(intro) !== 0) {
-        p.textContent = intro + ' ';
-        var a = document.createElement('a');
-        a.className = 'nt-tag-back';
-        a.href = GUIDE + '#' + tag.slice(4);
-        a.textContent = '← Back to the gift guide';
-        p.appendChild(a);
+        p.textContent = intro;
       }
       document.querySelectorAll('.product-list .category-link.active').forEach(function (l) {
         if (/^all$/i.test(l.textContent.trim())) l.classList.remove('active');

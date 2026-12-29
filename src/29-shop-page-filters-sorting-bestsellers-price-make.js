@@ -14,6 +14,7 @@ Shop page (Dec 2026): filters + sorting. Bestsellers, price, maker, sort, produc
     { key: 'price-desc', label: 'Price: high to low' },
     { key: 'newest', label: 'Newest' }
   ];
+  var SHOW_GIFT_LINE = false; // gift guide line above the grid (and after row 1 on phones); retired Dec 29, 2026
   var GIFT_GUIDE = { text: 'Not sure what to get them?', link: 'See the 2026 gift guide', href: '/2026-holiday-gift-guide' };
   var PHONE = window.matchMedia('(max-width: 767px)');
   var FINE = window.matchMedia('(min-width: 768px) and (pointer: fine)');
@@ -190,6 +191,7 @@ Shop page (Dec 2026): filters + sorting. Bestsellers, price, maker, sort, produc
     gg.appendChild(document.createTextNode(GIFT_GUIDE.text + ' '));
     var gl = el('a', '', GIFT_GUIDE.link + ' →'); gl.href = GIFT_GUIDE.href;
     gg.appendChild(gl);
+    if (!SHOW_GIFT_LINE) gg.style.display = 'none';
     top.appendChild(gg);
     var bar = el('div', 'nt-toolbar');
     var count = el('p', 'nt-count'); count.setAttribute('aria-live', 'polite');

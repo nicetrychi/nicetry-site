@@ -73,7 +73,7 @@
     var title = NAMES[tag];
     if (!title) return;
     document.body.classList.add('nt-tag-view');
-    var intro = 'Gift ideas ' + title.toLowerCase() + ', picked from our 2026 holiday gift guide.';
+    var intro = 'Gift ideas ' + title.toLowerCase() + '.'; // gift guide mention + back link retired Dec 29, 2026
     function apply() {
       var h = document.querySelector('section[data-section-id="6a678259928ae57491edbd11"] .fe-block-yui_3_17_2_1_1787863511724_1952 h4');
       if (h && h.textContent !== title) h.textContent = title;
@@ -81,12 +81,7 @@
       if (cur && cur.textContent !== title) cur.textContent = title;
       var p = document.querySelector('.nt-cat-intro');
       if (p && p.textContent.indexOf(intro) !== 0) {
-        p.textContent = intro + ' ';
-        var a = document.createElement('a');
-        a.className = 'nt-tag-back';
-        a.href = GUIDE + '#' + tag.slice(4);
-        a.textContent = '← Back to the gift guide';
-        p.appendChild(a);
+        p.textContent = intro;
       }
       document.querySelectorAll('.product-list .category-link.active').forEach(function (l) {
         if (/^all$/i.test(l.textContent.trim())) l.classList.remove('active');
