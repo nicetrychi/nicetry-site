@@ -31,6 +31,10 @@
       '</p><div class="nt-rd-btns"><a class="nt-rd-btn is-solid" href="/shop?best=1">Shop bestsellers</a><a class="nt-rd-btn is-line" href="/shop">Shop everything</a></div></div></div>' +
       '<figure><img src="' + HERO_IMG + '" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
     old.parentNode.insertBefore(s, old);
+    // the site header floats over the first section, so push the hero down by its height
+    var hd = document.querySelector('#header, header.header');
+    function pad() { if (!hd) return; var cs = getComputedStyle(hd); var over = cs.position === 'absolute' || cs.position === 'fixed'; s.style.paddingTop = over ? Math.round(hd.getBoundingClientRect().bottom + (cs.position === 'fixed' ? 0 : window.scrollY)) + 'px' : ''; }
+    pad(); window.addEventListener('resize', pad); setTimeout(pad, 800);
     // the old hero's h1 is hidden with its section; keep one h1 on the page
     var oh = old.querySelector('h1'); if (oh) oh.setAttribute('aria-hidden', 'true');
   }
