@@ -267,3 +267,8 @@ html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block-button-element {
 html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block-button :is(.sqs-block-button-container, .sqs-block-content) { height: auto !important; }
 /* same space above and below every round-up */
 html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section.nt-rd-ru-done .content-wrapper { padding-top: 8px !important; padding-bottom: 8px !important; }
+/* old per-block margins and scaled-text wrappers were adding to the 20px rhythm */
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block { margin: 0 !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:last-child { margin-top: 8px !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqsrte-scaled-text-container, html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqsrte-scaled-text { display: block !important; line-height: inherit !important; }
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-html-content { transform: none !important; }
