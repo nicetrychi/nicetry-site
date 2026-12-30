@@ -203,7 +203,7 @@ html.nt-rd body:not(#nt-x) .nt-hi-stats b { margin: 0 !important; min-width: 4.2
 /* newsletter, as designed: headline + line on the left, one email field with "Join" on the right; no Instagram grid */
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-badb9f2e736d31be2db4,
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-5c89d711357a05ffb678 { display: none !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-yui_3_17_2_1_1787608959946_2868 { grid-area: 1 / 2 / 2 / 26 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-yui_3_17_2_1_1787608959946_2868 { grid-area: 1 / 2 / 2 / -2 !important; } /* -2 = last content column on both the desktop and phone grids */
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-block { padding: 0 !important; background: transparent !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(280px, 460px); grid-template-areas: "head body" "head foot"; column-gap: 48px; row-gap: 12px; align-items: end; text-align: left !important; max-width: none !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header { grid-area: head; margin: 0 !important; max-width: 680px; text-align: left !important; }
@@ -222,7 +222,7 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-footnote { grid-area: foot; margin: 0 !important; text-align: left !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-footnote p { font-size: 13px !important; color: #F8C7CC !important; margin: 0 !important; }
 @media (max-width: 900px) {
-  html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { grid-template-columns: 1fr; grid-template-areas: "head" "body" "foot"; row-gap: 20px; }
+  html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body" "foot"; row-gap: 20px; }
   html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-title { font-size: 30px !important; }
 }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-wrapper { max-width: none !important; width: 100% !important; margin: 0 !important; }
