@@ -33,7 +33,7 @@
     s.setAttribute('aria-label', 'Intro');
     s.innerHTML = '<div class="nt-rd-wrap"><div class="nt-rd-top"><h1>' + esc(COPY.h1) + '</h1><div class="nt-rd-side"><p>' + esc(COPY.intro) +
       '</p><div class="nt-rd-btns"><a class="nt-rd-btn is-solid" href="/shop?best=1">Shop bestsellers</a><a class="nt-rd-btn is-line" href="/shop">Shop everything</a></div></div></div>' +
-      '<figure><img src="' + HERO_IMG + '" srcset="' + HERO_SET + '" sizes="(max-width: 767px) 88vw, 95vw" width="1104" height="828" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
+      '<figure><img src="' + HERO_IMG + '" srcset="' + HERO_SET + '" sizes="(max-width: 767px) 88vw, 95vw" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
     old.parentNode.insertBefore(s, old);
     // the site header floats over the first section, so push the hero down by its height
     var hd = document.querySelector('#header, header.header');
