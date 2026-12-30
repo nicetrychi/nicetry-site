@@ -6158,10 +6158,22 @@ try {
   }
   window.addEventListener('resize', function () { clearTimeout(window.__ntG); window.__ntG = setTimeout(function () { if (on() && isHome()) gutters(); }, 150); });
 
+  // newsletter copy to match the design (the form itself still lives in Squarespace)
+  function newsletter() {
+    var s = sec('6a8cc1e3'); if (!s || s.getAttribute('data-nt-nl')) return;
+    var d = s.querySelector('.newsletter-form-header-description'), b = s.querySelector('.newsletter-form-button-label'), e = s.querySelector('input[name="email"]');
+    if (!d || !b) return;
+    d.innerHTML = '<p>Join the list for new arrivals, restocks and the occasional strong opinion.</p>';
+    b.textContent = 'Join \u2192';
+    if (e) e.setAttribute('placeholder', 'Your email');
+    s.setAttribute('data-nt-nl', '1');
+  }
+
   function go() {
     if (!on() || !isHome()) return;
     try { gutters(); } catch (e) {}
     try { hero(); } catch (e) {}
+    try { newsletter(); } catch (e) {}
     try { strip(); } catch (e) {}
     try { roundup('6ab2f2dd', [
       ['dawn-1000-piece-jigsaw-puzzle-etienne-chaize', ''],

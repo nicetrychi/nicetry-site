@@ -195,3 +195,29 @@ html.nt-rd body:not(#nt-x) .nt-hi-stats b { margin: 0 !important; min-width: 4.2
   html.nt-rd body:not(#nt-x) .nt-hi-stats li { padding: 16px 0 !important; }
   html.nt-rd body:not(#nt-x) .nt-hi-stats b { font-size: 32px !important; }
 }
+
+/* newsletter, as designed: headline + line on the left, one email field with "Join" on the right; no Instagram grid */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-badb9f2e736d31be2db4,
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-5c89d711357a05ffb678 { display: none !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fe-block-yui_3_17_2_1_1787608959946_2868 { grid-area: 1 / 2 / 2 / 26 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-block { padding: 0 !important; background: transparent !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(280px, 460px); grid-template-areas: "head body" "head foot"; column-gap: 48px; row-gap: 12px; align-items: end; text-align: left !important; max-width: none !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header { grid-area: head; margin: 0 !important; max-width: 680px; text-align: left !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-title { font-family: "Unbounded", sans-serif !important; font-weight: 900 !important; font-size: 40px !important; line-height: 1.05 !important; text-transform: uppercase !important; color: #FFFFFF !important; margin: 0 0 12px !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-description, html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-description p { font-size: 18px !important; line-height: 1.45 !important; color: #F8C7CC !important; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-body { grid-area: body; display: flex !important; align-items: stretch; border-bottom: 2px solid #FFFFFF; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-fields-wrapper { flex: 1 1 auto; display: block !important; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-name-fieldset { display: none !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-wrapper { margin: 0 !important; padding: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-element { height: 56px !important; border: 0 !important; background: transparent !important; color: #FFFFFF !important; font-family: "Space Grotesk", sans-serif !important; font-size: 17px !important; padding: 0 !important; box-shadow: none !important; width: 100% !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-element::placeholder { color: #F8C7CC !important; opacity: 1; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button-wrapper { flex: none; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button { height: 56px !important; padding: 0 4px 0 16px !important; border: 0 !important; background: transparent !important; color: #FFFFFF !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: .06em !important; text-transform: uppercase !important; box-shadow: none !important; width: auto !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button:hover { color: #FF6A4B !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-footnote { grid-area: foot; margin: 0 !important; text-align: left !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-footnote p { font-size: 13px !important; color: #F8C7CC !important; margin: 0 !important; }
+@media (max-width: 900px) {
+  html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { grid-template-columns: 1fr; grid-template-areas: "head" "body" "foot"; row-gap: 20px; }
+  html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-title { font-size: 30px !important; }
+}
