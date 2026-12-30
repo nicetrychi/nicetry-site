@@ -221,3 +221,5 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form
   html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { grid-template-columns: 1fr; grid-template-areas: "head" "body" "foot"; row-gap: 20px; }
   html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-header-title { font-size: 30px !important; }
 }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-wrapper { max-width: none !important; width: 100% !important; margin: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form { width: 100% !important; }
