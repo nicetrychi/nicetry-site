@@ -116,6 +116,8 @@
     ], 3); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
   }
+  // this script loads at the end of the page, so the old hero is already there: build the new one right away instead of waiting
+  try { if (on() && isHome()) { gutters(); hero(); } } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('load', function () { go(); setTimeout(go, 1500); });
 })();
