@@ -6100,7 +6100,10 @@ try {
    Copy lives here; Stuff We Love, Shop by collection, the puzzles round-up and the newsletter stay editable in Squarespace. */
 (function () {
   if (window.self !== window.top) return;
-  var HERO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df821e853505c7356c7/1798573560854/nt-hero-kitchen.jpg';
+  // hero photo in three sizes (4:3 crop of the kitchen photo, from img/ in this repo). The preload script in Header Code Injection must list the same files.
+  var HERO_BASE = 'https://cdn.jsdelivr.net/gh/nicetrychi/nicetry-site@90fbc08741ed1d31a43cd102851de3302a83be28/img/hero-kitchen-';
+  var HERO_IMG = HERO_BASE + '1104.webp';
+  var HERO_SET = HERO_BASE + '640.webp 640w, ' + HERO_BASE + '828.webp 828w, ' + HERO_BASE + '1104.webp 1104w';
   var WHO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df85708b369dae8127e/1798573560796/nt-who-boxes.jpg';
   var SHOW_WHO = false; // "Who's picking" is off for now; true builds it (also needs display:block back in 104)
   var COPY = {
@@ -6127,7 +6130,7 @@ try {
     s.setAttribute('aria-label', 'Intro');
     s.innerHTML = '<div class="nt-rd-wrap"><div class="nt-rd-top"><h1>' + esc(COPY.h1) + '</h1><div class="nt-rd-side"><p>' + esc(COPY.intro) +
       '</p><div class="nt-rd-btns"><a class="nt-rd-btn is-solid" href="/shop?best=1">Shop bestsellers</a><a class="nt-rd-btn is-line" href="/shop">Shop everything</a></div></div></div>' +
-      '<figure><img src="' + HERO_IMG + '" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
+      '<figure><img src="' + HERO_IMG + '" srcset="' + HERO_SET + '" sizes="(max-width: 767px) 88vw, 95vw" width="1104" height="828" alt="A cookbook open on the Upton Record + Book Stand in pale yellow, on a sunny kitchen counter" fetchpriority="high"><figcaption>Pictured: ' + pic + '</figcaption></figure></div>';
     old.parentNode.insertBefore(s, old);
     // the site header floats over the first section, so push the hero down by its height
     var hd = document.querySelector('#header, header.header');
@@ -6206,7 +6209,7 @@ try {
     var c = sec('6a31e836');
     if (c) Array.prototype.forEach.call(c.querySelectorAll('p'), function (p) { if (/^shop by collection$/i.test(p.textContent.trim())) { p.setAttribute('role', 'heading'); p.setAttribute('aria-level', '2'); } });
     // round-up eyebrows are H4s sitting above an H2: they're labels, not headings
-    Array.prototype.forEach.call(document.querySelectorAll('.nt-rd-ru-text > .fe-block:first-child h4'), function (h) { h.setAttribute('role', 'paragraph'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.nt-rd-ru-text > .fe-block:first-child h4'), function (h) { h.setAttribute('role', 'none'); });
     Array.prototype.forEach.call(document.querySelectorAll('.product-block'), function (b) {
       var t = b.querySelector('.product-title'); if (!t) return;
       Array.prototype.forEach.call(b.querySelectorAll('.image-container img'), function (i) { if (!i.closest('.nt-tray') && !(i.getAttribute('alt') || '').trim()) i.setAttribute('alt', t.textContent.trim()); });
@@ -6392,3 +6395,18 @@ try {
 })();
 
 } catch (e) { console.error('[Nice Try] 109-product-data-real-brand-or-author.js', e); }
+
+/* ==== 110-homepage-skip-hidden-sections.js ==== */
+try {
+/* Homepage: sections that are hidden from shoppers were still downloading photos. Take them out of the page as it loads.
+   They stay in the Squarespace editor. Must run after 02 (it moves backup products out of the backup section first).
+   6b1d890e = NYE round-up (only while the winter round-up is on), 6b1f4fc7 = Stuff We Love backups. */
+(function () {
+  if (window.self !== window.top || document.body.classList.contains('sqs-edit-mode-active')) return;
+  if (location.pathname !== '/') return;
+  var c = document.documentElement.classList, ids = ['6b1f4fc7'];
+  if (c.contains('nt-rd') && c.contains('nt-winter')) ids.push('6b1d890e');
+  ids.forEach(function (id) { var s = document.querySelector('section[data-section-id^="' + id + '"]'); if (s) s.remove(); });
+})();
+
+} catch (e) { console.error('[Nice Try] 110-homepage-skip-hidden-sections.js', e); }

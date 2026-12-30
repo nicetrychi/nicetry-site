@@ -674,5 +674,11 @@
   "file": "109-product-data-real-brand-or-author.js",
   "kind": "script",
   "chars": 1944
+ },
+ {
+  "i": 110,
+  "file": "110-homepage-skip-hidden-sections.js",
+  "kind": "script",
+  "chars": 777
  }
 ]
