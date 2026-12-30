@@ -8,7 +8,28 @@
   function vImage(v) { var m = v.mainImage || v.image || null; return m && (m.assetUrl || m.url) ? (m.assetUrl || m.url) + '?format=100w' : ''; }
   var cache = {};
   function getProduct(href) { if (!cache[href]) { cache[href] = fetch(href + (href.indexOf('?') > -1 ? '&' : '?') + 'format=json').then(function (r) { return r.json(); }).then(function (j) { return j.item; }); } return cache[href]; }
-  function closeAll(except) { document.querySelectorAll('.product-block.nt-hp-opts.nt-tray-open').forEach(function (b) { if (b !== except) b.classList.remove('nt-tray-open'); }); }
+  // on phones the tray opens as a sheet from the bottom of the screen, same as the shop page (61)
+  var PHONE = window.matchMedia('(max-width: 767px)'), backdrop = null;
+  function openTray(block) {
+    block.classList.add('nt-tray-open');
+    var tray = block._ntTray;
+    if (!tray || !PHONE.matches) return;
+    if (!backdrop) { backdrop = el('div', 'nt-sheet-backdrop'); backdrop.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeAll(null); }); }
+    document.body.appendChild(backdrop);
+    tray.classList.add('nt-sheet');
+    document.body.appendChild(tray);
+    document.body.classList.add('nt-sheet-on');
+  }
+  function closeTray(block) {
+    block.classList.remove('nt-tray-open');
+    var tray = block._ntTray;
+    if (!tray || !tray.classList.contains('nt-sheet')) return;
+    tray.classList.remove('nt-sheet');
+    block._ntWrap.appendChild(tray);
+    if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+    document.body.classList.remove('nt-sheet-on');
+  }
+  function closeAll(except) { document.querySelectorAll('.product-block.nt-hp-opts.nt-tray-open').forEach(function (b) { if (b !== except) closeTray(b); }); }
   function setup(block) {
     if (block.classList.contains('nt-hp-opts')) return;
     var selects = block.querySelectorAll('.product-variants select'); if (!selects.length) return;
@@ -26,8 +47,12 @@
       tray = el('div', 'nt-tray'); tray.setAttribute('role', 'dialog'); tray.setAttribute('aria-label', 'Pick a ' + first.name.toLowerCase());
       var top = el('div', 'nt-tray-top'); top.appendChild(el('p', 'nt-tray-h', 'Pick a ' + (opts.length > 1 ? 'option' : first.name.toLowerCase())));
       var x = el('button', 'nt-tray-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
-      x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); block.classList.remove('nt-tray-open'); atc.focus(); });
+      x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeTray(block); atc.focus(); });
       top.appendChild(x); tray.appendChild(top);
+      // photo + name row (only shown in the phone sheet)
+      var prod = el('div', 'nt-tray-prod'), pic = imgWrap.querySelector('img'), thumb = null;
+      if (pic) { thumb = el('img'); thumb.alt = ''; thumb.src = pic.currentSrc || pic.src || pic.getAttribute('data-src') || ''; prod.appendChild(thumb); }
+      prod.appendChild(el('span', '', title.textContent.trim())); tray.appendChild(prod);
       var box = el('div', 'nt-opts'), add = el('button', 'nt-tray-add'), nudge = el('p', 'nt-tray-nudge', ''); add.type = 'button';
       function match() { return variants.filter(function (v) { return opts.every(function (o) { return !chosen[o.name] || (v.attributes || {})[o.name] === chosen[o.name]; }); }); }
       function full() { return opts.every(function (o) { return chosen[o.name]; }); }
@@ -51,7 +76,7 @@
           var b = el('button', swatches ? 'nt-swatch' : 'nt-swatch nt-swatch-text', swatches ? null : val); b.type = 'button';
           b.setAttribute('role', 'radio'); b.setAttribute('data-value', val); b.setAttribute('title', val); b.setAttribute('aria-label', o.name + ': ' + val);
           if (swatches) { var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = withImg[i]; b.appendChild(im); }
-          b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); chosen[o.name] = val; nudge.textContent = ''; refresh(); });
+          b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); chosen[o.name] = val; nudge.textContent = ''; if (thumb && withImg[i]) thumb.src = withImg[i]; refresh(); });
           row.appendChild(b); return b;
         });
         box.appendChild(row); o.label = el('p', 'nt-opt-label', ''); box.appendChild(o.label);
@@ -61,16 +86,16 @@
         e.preventDefault(); e.stopPropagation();
         if (!full()) { nudge.textContent = 'Pick a ' + opts.filter(function (o) { return !chosen[o.name]; })[0].name.toLowerCase() + ' first.'; return; }
         opts.forEach(function (o) { o.select.value = chosen[o.name]; o.select.dispatchEvent(new Event('change', { bubbles: true })); });
-        block.classList.remove('nt-tray-open');
+        closeTray(block);
         setTimeout(function () { bypass = true; atc.click(); bypass = false; }, 60);
       });
       tray.addEventListener('click', function (e) { e.stopPropagation(); });
-      imgWrap.appendChild(tray); refresh();
+      imgWrap.appendChild(tray); block._ntTray = tray; block._ntWrap = imgWrap; refresh();
     }
     atc.addEventListener('click', function (e) {
       if (bypass) return; e.preventDefault(); e.stopImmediatePropagation(); closeAll(block);
-      if (block.classList.contains('nt-tray-open')) { block.classList.remove('nt-tray-open'); return; }
-      getProduct(href).then(function (item) { if (!tray) build(item); block.classList.add('nt-tray-open'); var f = tray.querySelector('button:not([disabled]):not(.nt-tray-x)'); if (f) f.focus(); });
+      if (block.classList.contains('nt-tray-open')) { closeTray(block); return; }
+      getProduct(href).then(function (item) { if (!tray) build(item); openTray(block); var f = tray.querySelector('button:not([disabled]):not(.nt-tray-x)'); if (f) f.focus({ preventScroll: true }); });
     }, true);
     atc.setAttribute('aria-label', 'Choose ' + opts[0].name.toLowerCase() + ' and add to cart');
   }
