@@ -7,7 +7,7 @@
   var WHO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df85708b369dae8127e/1798573560796/nt-who-boxes.jpg';
   var COPY = {
     h1: 'Cool stuff for coolish people.',
-    intro: 'Home goods and gifts from small studios, picked in Chicago for people who notice the details.',
+    intro: 'Home goods, accessories and gifts from small makers and studios, hand-picked by and for people who notice the details.',
     pictured: [['Upton Record + Book Stand, Pale Yellow', '/shop/p/upton-lp-book-stand']],
     strip: ['Gift cards, emailed instantly.', 'For the one you remembered at 11pm.', 'Buy a gift card →', '/shop/p/nice-try-e-gift-card'],
     whoEb: "Who's picking",
