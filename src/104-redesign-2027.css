@@ -285,3 +285,14 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form
   html.nt-rd body:not(#nt-x) .nt-hi { padding-left: 6vw !important; padding-right: 6vw !important; }
   html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a2b14db"] .fluid-engine { padding-left: 6vw !important; padding-right: 6vw !important; }
 }
+
+/* Shop by collection: Books tile (block 21109182e18edfa7cc9f, copied from Accessories & Bags, Dec 29) makes 8 tiles, so "All the cool stuff" is a normal-width tile.
+   Look comes from Custom CSS (shared with the Gift Cards tile); placement is here. */
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-21109182e18edfa7cc9f { grid-area: 3 / 8 / 4 / 14 !important; }
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-77e2806bb5c9995f4004 { grid-area: 3 / 14 / 4 / 20 !important; }
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-41fc3124b956eaa502d5 { grid-area: 3 / 20 / 4 / 26 !important; aspect-ratio: 1.45 / 1 !important; }
+@media (max-width: 767px) {
+  html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-21109182e18edfa7cc9f { grid-area: 4 / 6 / 5 / 10 !important; }
+  html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-77e2806bb5c9995f4004 { grid-area: 5 / 2 / 6 / 6 !important; }
+  html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-41fc3124b956eaa502d5 { grid-area: 5 / 6 / 6 / 10 !important; aspect-ratio: 1.3 / 1 !important; min-height: 0 !important; }
+}
