@@ -1378,6 +1378,12 @@ html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block { margin: 0 !important; }
 html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:last-child { margin-top: 8px !important; }
 html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqsrte-scaled-text-container, html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqsrte-scaled-text { display: block !important; line-height: inherit !important; }
 html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-html-content { transform: none !important; }
+/* newsletter: field and button always share one line, sitting right on the underline */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-body { flex-flow: row nowrap !important; gap: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; justify-content: space-between !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-fields-wrapper { flex: 1 1 0% !important; padding: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-element { min-width: 0 !important; max-width: 100% !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button-wrapper { padding: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button { margin: 0 !important; padding-right: 0 !important; white-space: nowrap !important; }
 
 
 /* ==== 107b-mobile-header-shows-on-scroll-up.css ==== */
