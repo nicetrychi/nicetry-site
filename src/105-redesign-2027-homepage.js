@@ -107,15 +107,10 @@
     try { hero(); } catch (e) {}
     try { newsletter(); } catch (e) {}
     try { strip(); } catch (e) {}
-    try { roundup('6ab2f2dd', [
-      ['dawn-1000-piece-jigsaw-puzzle-etienne-chaize', ''],
-      ['the-drummer-1000-piece-jigsaw-puzzle', ''],
-      ['the-big-city-1000-piece-jigsaw-puzzle-editions-2042', 'desktop'],
-      ['welcome-to-influences-1000-piece-jigsaw-puzzle', 'mobile'],
-      ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b-db8ym', 'mobile'] // "Home" 2000 piece
-    ], 3); } catch (e) {}
+    // "Get your year together" round-up (replaced the Editions Sulo puzzles on Dec 29); 6 products, 2 rows
+    try { roundup('6ab2f2dd', [['commonplace-notebook-set', ''], ['2027-gradient-floral-risograph-small-hanging-calendar', ''], ['act-of-keeping-notebook-cover', ''], ['the-to-do-notebook', ''], ['dumbo-bookend-architect-series-medium', ''], ['pretti-cool-concrete-terrazzo-catch-all', '']], 6); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
-    try { roundup('6b346206', [['dumont-throw', ''], ['sunburnt-soy-blend-wax-candle-8-oz-srh39-ef3pb', ''], ['emma-french-press-in-steel-1l', ''], ['espresso-cup-in-glow', ''], ['cardamon-blood-orange-tallow-lip-balm', ''], ['cookies', '']], 6); } catch (e) {} // winter round-up (shows from Jan 1)
+    try { roundup('6b346206', [['dumont-throw', ''], ['sunburnt-soy-blend-wax-candle-8-oz-srh39-ef3pb', ''], ['emma-french-press-in-steel-1l', ''], ['espresso-cup-in-glow', ''], ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b', ''], ['cookies', '']], 6); } catch (e) {} // winter round-up (shows from Jan 1)
   }
   // this script loads at the end of the page, so the old hero is already there: build the new one right away instead of waiting
   try { if (on() && isHome()) { gutters(); hero(); } } catch (e) {}

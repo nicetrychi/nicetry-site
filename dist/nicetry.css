@@ -1352,6 +1352,9 @@ html.nt-rd body.view-item.collection-type-products:not(#nt-x) .nt-swatch { borde
 html.nt-rd:not(.nt-winter) body:not(.sqs-edit-mode-active) section[data-section-id^="6b346206"] { display: none !important; }
 html.nt-rd.nt-winter body:not(.sqs-edit-mode-active) section[data-section-id^="6b1d890e"] { display: none !important; }
 
+/* "Get your year together" round-up (section 6ab2f2dd, was puzzles): 6 products, text column spans both rows like NYE */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6ab2f2dd"] .nt-rd-ru-text { grid-row: span 2; }
+
 
 /* ==== 107b-mobile-header-shows-on-scroll-up.css ==== */
 /* Phones: header follows you back up (see 107 js) */
