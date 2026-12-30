@@ -1347,3 +1347,14 @@ html.nt-rd body.view-item.collection-type-products:not(#nt-x) :is(.product-detai
 html.nt-rd body.view-item.collection-type-products:not(#nt-x) .author-bio { border-bottom-width: 1px !important; }
 html.nt-rd body.view-item.collection-type-products:not(#nt-x) .nt-swatch { border: 1px solid rgba(92, 17, 30, .3) !important; }
 
+
+/* ==== 107b-mobile-header-shows-on-scroll-up.css ==== */
+/* Phones: header follows you back up (see 107 js) */
+@media (max-width: 767px) {
+  html.nt-hh body:not(.sqs-edit-mode-active) #header { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; z-index: 1000 !important; transition: transform .28s ease !important; }
+  html.nt-hh #header.nt-hh-hide { transform: translateY(-100%) !important; }
+  html.nt-hh #header.nt-hh-peek { transform: translateY(calc(-1 * var(--nt-bar-h, 0px))) !important; box-shadow: 0 2px 10px rgba(46, 8, 15, .25); }
+  /* the open menu lives inside the header; a transform would trap it, so drop it while the menu is open */
+  html.nt-hh body.header--menu-open #header { transform: none !important; }
+}
+

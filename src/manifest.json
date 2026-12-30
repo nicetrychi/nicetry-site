@@ -650,5 +650,17 @@
   "file": "106-redesign-2027-eyebrow-spacing.js",
   "kind": "script",
   "chars": 2804
+ },
+ {
+  "i": 107,
+  "file": "107-mobile-header-shows-on-scroll-up.js",
+  "kind": "script",
+  "chars": 1765
+ },
+ {
+  "i": 107.5,
+  "file": "107b-mobile-header-shows-on-scroll-up.css",
+  "kind": "style",
+  "chars": 548
  }
 ]
