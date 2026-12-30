@@ -1332,4 +1332,8 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-fields-wrapper { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-fields-wrapper > .newsletter-form-field-wrapper { display: block !important; width: 100% !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-button-wrapper { flex: 0 0 auto !important; width: auto !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .fluid-engine { grid-template-rows: auto !important; grid-auto-rows: auto !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .content-wrapper { padding-top: 72px !important; padding-bottom: 80px !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-body { align-items: center !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-element { line-height: 56px !important; min-height: 0 !important; }
 
