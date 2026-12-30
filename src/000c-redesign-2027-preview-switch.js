@@ -3,7 +3,7 @@
    ?nt_preview=0 turns the preview off again. Set LAUNCHED = true to show it to everyone.
    A copy of the check also sits at the top of Header Code Injection so the page doesn't flash the old look. */
 (function () {
-  var LAUNCHED = false;
+  var LAUNCHED = true;
   try {
     var q = location.search;
     if (/[?&]nt_preview=1/.test(q)) localStorage.setItem('nt_rd', '1');
