@@ -167,3 +167,31 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .product-block .
 
 /* homepage: built sections use the same left/right edges as the Squarespace sections (set by 105) */
 html.nt-rd body:not(#nt-x) .nt-rd-wrap { max-width: none !important; padding-left: var(--nt-gl, 48px) !important; padding-right: var(--nt-gr, 48px) !important; }
+
+/* Stuff We Love heading as a small label with a hairline above (matches the design) */
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .fe-block-84abbab0f1e0b36aaf52 { border-top: 1px solid rgba(255,255,255,.4) !important; padding-top: 18px !important; padding-bottom: 4px !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .fe-block-84abbab0f1e0b36aaf52 .sqs-block { padding: 0 !important; }
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .fe-block-84abbab0f1e0b36aaf52 :is(h1,h2,h3,p),
+html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .fe-block-84abbab0f1e0b36aaf52 :is(h1,h2,h3,p) * {
+  font-family: "Space Grotesk", sans-serif !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: .1em !important;
+  line-height: 1.3 !important; text-transform: uppercase !important; color: #FFFFFF !important; margin: 0 !important;
+}
+
+/* about teaser, left-aligned: copy on the left, the three numbers on the right; lines up with the page edges */
+html.nt-rd body:not(#nt-x) .nt-hi { text-align: left !important; padding: 96px var(--nt-gr, 6vw) 96px var(--nt-gl, 6vw) !important; }
+html.nt-rd body:not(#nt-x) .nt-hi-in { max-width: none !important; margin: 0 !important; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-areas: "eb stats" "h stats" "p stats" "btn stats"; column-gap: 64px; align-items: start; }
+html.nt-rd body:not(#nt-x) .nt-hi .nt-hi-eyebrow { grid-area: eb; margin: 0 0 20px !important; }
+html.nt-rd body:not(#nt-x) .nt-hi .nt-hi-h { grid-area: h; margin: 0 0 20px !important; font-size: clamp(32px, 3.6vw, 52px) !important; line-height: 1.02 !important; }
+html.nt-rd body:not(#nt-x) .nt-hi .nt-hi-p { grid-area: p; margin: 0 0 32px !important; max-width: 34em; font-size: 18px !important; line-height: 1.5 !important; }
+html.nt-rd body:not(#nt-x) .nt-hi-in > :last-child { grid-area: btn; justify-self: start; }
+html.nt-rd body:not(#nt-x) .nt-hi-stats { grid-area: stats; align-self: end; margin: 0 !important; max-width: none !important; grid-template-columns: 1fr !important; gap: 0; }
+html.nt-rd body:not(#nt-x) .nt-hi-stats li { padding: 22px 0 !important; border-left: 0 !important; border-top: 1px solid rgba(92,17,30,.3) !important; display: flex; align-items: baseline; gap: 20px; font-size: 16px !important; }
+html.nt-rd body:not(#nt-x) .nt-hi-stats li:last-child { border-bottom: 1px solid rgba(92,17,30,.3) !important; }
+html.nt-rd body:not(#nt-x) .nt-hi-stats b { margin: 0 !important; min-width: 4.2em; font-size: 44px !important; }
+@media (max-width: 900px) {
+  html.nt-rd body:not(#nt-x) .nt-hi { padding-top: 56px !important; padding-bottom: 56px !important; }
+  html.nt-rd body:not(#nt-x) .nt-hi-in { grid-template-columns: 1fr; grid-template-areas: "eb" "h" "p" "stats" "btn"; }
+  html.nt-rd body:not(#nt-x) .nt-hi-stats { margin: 0 0 32px !important; }
+  html.nt-rd body:not(#nt-x) .nt-hi-stats li { padding: 16px 0 !important; }
+  html.nt-rd body:not(#nt-x) .nt-hi-stats b { font-size: 32px !important; }
+}
