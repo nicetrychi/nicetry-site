@@ -5,6 +5,7 @@
   if (window.self !== window.top) return;
   var HERO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df821e853505c7356c7/1798573560854/nt-hero-kitchen.jpg';
   var WHO_IMG = 'https://static1.squarespace.com/static/67b1089d1a3ae9357cfc065e/t/6b340df85708b369dae8127e/1798573560796/nt-who-boxes.jpg';
+  var SHOW_WHO = false; // "Who's picking" is off for now; true builds it (also needs display:block back in 104)
   var COPY = {
     h1: 'Cool stuff for coolish people.',
     intro: 'Home goods, accessories and gifts from small makers and studios, hand-picked by and for people who notice the details.',
@@ -69,6 +70,7 @@
     s.setAttribute('aria-label', 'Gift cards');
     s.innerHTML = '<div class="nt-rd-wrap"><p><strong>' + esc(COPY.strip[0]) + '</strong> ' + esc(COPY.strip[1]) + '</p><a href="' + COPY.strip[3] + '">' + esc(COPY.strip[2]) + '</a></div>';
     news.parentNode.insertBefore(s, news);
+    if (!SHOW_WHO) return;
     var w = el('section', 'nt-rd-who');
     w.setAttribute('aria-label', 'About Nice Try');
     w.innerHTML = '<div class="nt-rd-wrap"><img src="' + WHO_IMG + '" alt="Two white mailer boxes stacked on a white table" loading="lazy"><div class="nt-rd-copy"><p class="nt-rd-eb">' + esc(COPY.whoEb) +
@@ -101,6 +103,21 @@
     s.setAttribute('data-nt-nl', '1');
   }
 
+  // SEO + accessibility tidy-up for the homepage
+  function semantics() {
+    // "Shop by collection" is a styled paragraph in the editor: announce it as a level-2 heading
+    var c = sec('6a31e836');
+    if (c) Array.prototype.forEach.call(c.querySelectorAll('p'), function (p) { if (/^shop by collection$/i.test(p.textContent.trim())) { p.setAttribute('role', 'heading'); p.setAttribute('aria-level', '2'); } });
+    // round-up eyebrows are H4s sitting above an H2: they're labels, not headings
+    Array.prototype.forEach.call(document.querySelectorAll('.nt-rd-ru-text > .fe-block:first-child h4'), function (h) { h.setAttribute('role', 'paragraph'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.product-block'), function (b) {
+      var t = b.querySelector('.product-title'); if (!t) return;
+      Array.prototype.forEach.call(b.querySelectorAll('.image-container img'), function (i) { if (!i.closest('.nt-tray') && !(i.getAttribute('alt') || '').trim()) i.setAttribute('alt', t.textContent.trim()); });
+      // empty Squarespace overlay links: skip them for screen readers and keyboards
+      Array.prototype.forEach.call(b.querySelectorAll('a.product-status-link'), function (a) { if (!a.textContent.trim()) { a.setAttribute('aria-hidden', 'true'); a.setAttribute('tabindex', '-1'); } });
+    });
+  }
+
   function go() {
     if (!on() || !isHome()) return;
     try { gutters(); } catch (e) {}
@@ -111,6 +128,7 @@
     try { roundup('6ab2f2dd', [['commonplace-notebook-set', ''], ['2027-gradient-floral-risograph-small-hanging-calendar', ''], ['act-of-keeping-notebook-cover', ''], ['the-to-do-notebook', ''], ['dumbo-bookend-architect-series-medium', ''], ['pretti-cool-concrete-terrazzo-catch-all', '']], 6); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
     try { roundup('6b346206', [['dumont-throw', ''], ['sunburnt-soy-blend-wax-candle-8-oz-srh39-ef3pb', ''], ['emma-french-press-in-steel-1l', ''], ['espresso-cup-in-glow', ''], ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b', ''], ['coffee-for-here', '']], 6); } catch (e) {} // winter round-up (shows from Jan 1)
+    try { semantics(); } catch (e) {}
   }
   // this script loads at the end of the page, so the old hero is already there: build the new one right away instead of waiting
   try { if (on() && isHome()) { gutters(); hero(); } } catch (e) {}

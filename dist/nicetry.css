@@ -1140,8 +1140,8 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6b11be41"] { display: none 
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a2b14db"] .content-wrapper { padding-top: 24px !important; }
 
 /* old hero: until the new hero is in, it stays as a blank maroon block (so nothing old flashes and the page doesn't jump); once the new hero is inserted before it, it's gone */
-html.nt-rd body:not(#nt-x) section[data-section-id="6af24ef3e30c0e3170e11e17"] { background: #5C111E !important; height: min(100vh, 900px) !important; min-height: 0 !important; overflow: hidden !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id="6af24ef3e30c0e3170e11e17"] > * { visibility: hidden !important; }
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id="6af24ef3e30c0e3170e11e17"] { background: #5C111E !important; height: min(100vh, 900px) !important; min-height: 0 !important; overflow: hidden !important; }
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id="6af24ef3e30c0e3170e11e17"] > * { visibility: hidden !important; }
 html.nt-rd body:not(#nt-x) .nt-rd-hero ~ section[data-section-id="6af24ef3e30c0e3170e11e17"] { display: none !important; }
 
 /* new hero (built by 105) */
