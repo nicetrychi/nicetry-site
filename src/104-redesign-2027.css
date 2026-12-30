@@ -164,3 +164,6 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text :
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .fe-block:first-child :is(p,span) { color: #BE3517 !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .sqs-block-button-element { background: #5C111E !important; color: #FFFFFF !important; border-color: #5C111E !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .product-block .productDetails { border-top-color: rgba(92,17,30,.3) !important; }
+
+/* homepage: built sections use the same left/right edges as the Squarespace sections (set by 105) */
+html.nt-rd body:not(#nt-x) .nt-rd-wrap { max-width: none !important; padding-left: var(--nt-gl, 48px) !important; padding-right: var(--nt-gr, 48px) !important; }

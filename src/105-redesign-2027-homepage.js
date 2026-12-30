@@ -77,8 +77,22 @@
     news.parentNode.insertBefore(w, news);
   }
 
+  // line the built sections up with Squarespace's own content edges (measured from the Stuff We Love heading block)
+  function gutters() {
+    var b = document.querySelector('section[data-section-id^="6a2b14db"] .fe-block-84abbab0f1e0b36aaf52');
+    if (!b) return;
+    var r = b.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    if (!r.width) return;
+    var L = Math.round(r.left), R = Math.round(W - r.right);
+    if (L < 8 || L > 200 || R < 8 || R > 200) return;
+    document.documentElement.style.setProperty('--nt-gl', L + 'px');
+    document.documentElement.style.setProperty('--nt-gr', R + 'px');
+  }
+  window.addEventListener('resize', function () { clearTimeout(window.__ntG); window.__ntG = setTimeout(function () { if (on() && isHome()) gutters(); }, 150); });
+
   function go() {
     if (!on() || !isHome()) return;
+    try { gutters(); } catch (e) {}
     try { hero(); } catch (e) {}
     try { strip(); } catch (e) {}
     try { roundup('6ab2f2dd', [
