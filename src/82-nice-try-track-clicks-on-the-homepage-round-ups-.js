@@ -2,6 +2,7 @@
 (function () {
   var ROUNDUPS = {
     '6b1d890eda79ce4ccc44aa19': 'hosting_nye',
+    '6b346206056e9c6b91704ed9': 'staying_in',
     '6ab2f2ddb59c901e34f1d1ee': 'puzzles',
     '6a2b14db35046d6b4eb7ad61': 'stuff_we_love'
   };

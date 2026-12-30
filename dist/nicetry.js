@@ -4571,7 +4571,7 @@ try {
   }
   function skip(el) {
     if (document.documentElement.classList.contains('nt-rd') && el.closest('section[data-section-id^="6a2b14db"], section[data-section-id^="6ab2f2dd"], section[data-section-id^="6a8cc1e3"], section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]')) return true; // 2027 redesign colors these in CSS
-    return el.closest('section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6ab2f2ddb59c901e34f1d1ee"], a, button, .product-list-item, .list-item, .summary-item, .ntF-facts, .ntL-toc, .accordion-item__title, .nt-tray, .nt-sheet, form, footer, header') ||
+    return el.closest('section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"], section[data-section-id="6ab2f2ddb59c901e34f1d1ee"], a, button, .product-list-item, .list-item, .summary-item, .ntF-facts, .ntL-toc, .accordion-item__title, .nt-tray, .nt-sheet, form, footer, header') ||
       el.closest('.fe-block') && parseFloat(getComputedStyle(el.closest('.fe-block')).borderTopWidth) > 0;
   }
   function isEyebrow(el) {
@@ -4781,7 +4781,7 @@ Nice Try: Color Block mill sets pull stock from the individual Medium + Large mi
 /* ==== 78-homepage-round-ups-nye-hosting-puzzles-show-prod.js ==== */
 try {
 (function () {
-  var SECTIONS = ['6b1d890eda79ce4ccc44aa19', '6ab2f2ddb59c901e34f1d1ee', '6a2b14db35046d6b4eb7ad61'];
+  var SECTIONS = ['6b1d890eda79ce4ccc44aa19', '6b346206056e9c6b91704ed9', '6ab2f2ddb59c901e34f1d1ee', '6a2b14db35046d6b4eb7ad61'];
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function plural(n, w) { w = w.toLowerCase(); if (n === 1) return '1 ' + w; if (/(s|x|ch|sh)$/.test(w)) return n + ' ' + w + 'es'; if (/[^aeiou]y$/.test(w)) return n + ' ' + w.slice(0, -1) + 'ies'; return n + ' ' + w + 's'; }
   function money(cents) { var d = cents / 100; return '$' + (d % 1 ? d.toFixed(2) : String(d)); }
@@ -4924,6 +4924,7 @@ try {
 (function () {
   var ROUNDUPS = {
     '6b1d890eda79ce4ccc44aa19': 'hosting_nye',
+    '6b346206056e9c6b91704ed9': 'staying_in',
     '6ab2f2ddb59c901e34f1d1ee': 'puzzles',
     '6a2b14db35046d6b4eb7ad61': 'stuff_we_love'
   };

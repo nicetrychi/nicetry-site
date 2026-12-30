@@ -4,7 +4,7 @@ Homepage round-ups (NYE hosting + puzzles): show product options the way the sho
      opens the same "Pick a style" tray the shop page uses. Choosing an option fills in the hidden
      Squarespace dropdown, then the native add-to-cart runs as usual.
 */
-  html body:not(.sqs-edit-mode-active) section[data-section-id="6b1d890eda79ce4ccc44aa19"] .product-block .product-variants,
+  html body:not(.sqs-edit-mode-active) :is(section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"]) .product-block .product-variants,
   html body:not(.sqs-edit-mode-active) section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .product-block .product-variants,
   html body:not(.sqs-edit-mode-active) section[data-section-id="6a2b14db35046d6b4eb7ad61"] .product-block .product-variants { display: none !important; }
   html body:not(.sqs-edit-mode-active) .product-block.nt-hp-opts .image-container { position: relative; overflow: hidden; }
@@ -30,16 +30,16 @@ Homepage round-ups (NYE hosting + puzzles): show product options the way the sho
   html body:not(.sqs-edit-mode-active) section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .section-background { background: #F7E6D3 !important; }
   /* round-ups: even 80px of space at the top and bottom of each section on desktop (the grids already have one empty 72px row at each end) */
   @media (min-width: 768px) {
-    html body:not(.sqs-edit-mode-active) section.page-section[data-section-id="6b1d890eda79ce4ccc44aa19"] .content-wrapper,
+    html body:not(.sqs-edit-mode-active) section.page-:is(section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"]) .content-wrapper,
     html body:not(.sqs-edit-mode-active) section.page-section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .content-wrapper { padding-top: 8px !important; padding-bottom: 8px !important; }
   }
   /* round-up headlines are H2 now (one H1 per page); keep their old size */
-  html body:not(.sqs-edit-mode-active) section[data-section-id="6b1d890eda79ce4ccc44aa19"] .fe-block-76c205e5c246c78cfce9 h2,
+  html body:not(.sqs-edit-mode-active) :is(section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"]) .fe-block-76c205e5c246c78cfce9 h2,
   html body:not(.sqs-edit-mode-active) section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .fe-block-9f74c632d7484254d92c h2 { font-family: "Unbounded", sans-serif !important; font-weight: 900 !important; font-size: clamp(30px, 3.1vw, 44px) !important; line-height: 1.05 !important; text-transform: uppercase !important; margin: 0 !important; }
   @media (max-width: 767px) {
-    html body:not(.sqs-edit-mode-active) section[data-section-id="6b1d890eda79ce4ccc44aa19"] .fe-block-76c205e5c246c78cfce9 h2,
+    html body:not(.sqs-edit-mode-active) :is(section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"]) .fe-block-76c205e5c246c78cfce9 h2,
     html body:not(.sqs-edit-mode-active) section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .fe-block-9f74c632d7484254d92c h2 { font-size: 26px !important; line-height: 1.08 !important; }
   }
   /* round-up photos: dark fade at the bottom so the text over it is easy to read */
-  html body:not(.sqs-edit-mode-active) section[data-section-id="6b1d890eda79ce4ccc44aa19"] .sqs-block-image .fluid-image-container::after,
+  html body:not(.sqs-edit-mode-active) :is(section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6b346206056e9c6b91704ed9"]) .sqs-block-image .fluid-image-container::after,
   html body:not(.sqs-edit-mode-active) section[data-section-id="6ab2f2ddb59c901e34f1d1ee"] .sqs-block-image .fluid-image-container::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1 !important; background: linear-gradient(180deg, rgba(42,0,1,0) 30%, rgba(42,0,1,.5) 52%, rgba(42,0,1,.85) 100%); }
