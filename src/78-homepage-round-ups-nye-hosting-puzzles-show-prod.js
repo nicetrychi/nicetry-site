@@ -44,7 +44,7 @@
     function build(item) {
       var variants = (item.structuredContent && item.structuredContent.variants) || item.variants || [];
       var first = opts[0];
-      tray = el('div', 'nt-tray'); tray.setAttribute('role', 'dialog'); tray.setAttribute('aria-label', 'Pick a ' + first.name.toLowerCase());
+      tray = el('div', 'nt-tray'); tray.tabIndex = -1; tray.style.outline = 'none'; tray.setAttribute('role', 'dialog'); tray.setAttribute('aria-label', 'Pick a ' + first.name.toLowerCase());
       var top = el('div', 'nt-tray-top'); top.appendChild(el('p', 'nt-tray-h', 'Pick a ' + (opts.length > 1 ? 'option' : first.name.toLowerCase())));
       var x = el('button', 'nt-tray-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
       x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeTray(block); atc.focus(); });
@@ -95,7 +95,7 @@
     atc.addEventListener('click', function (e) {
       if (bypass) return; e.preventDefault(); e.stopImmediatePropagation(); closeAll(block);
       if (block.classList.contains('nt-tray-open')) { closeTray(block); return; }
-      getProduct(href).then(function (item) { if (!tray) build(item); openTray(block); var f = tray.querySelector('button:not([disabled]):not(.nt-tray-x)'); if (f) f.focus({ preventScroll: true }); });
+      getProduct(href).then(function (item) { if (!tray) build(item); openTray(block); var f = PHONE.matches ? tray : tray.querySelector('button:not([disabled]):not(.nt-tray-x)'); if (f) f.focus({ preventScroll: true }); /* phones: focus the sheet itself so no color looks pre-picked */ });
     }, true);
     atc.setAttribute('aria-label', 'Choose ' + opts[0].name.toLowerCase() + ' and add to cart');
   }
