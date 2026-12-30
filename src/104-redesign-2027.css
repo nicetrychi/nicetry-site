@@ -136,13 +136,13 @@ html.nt-rd body:not(#nt-x) .nt-rd-ru > [data-nt-only="mobile"] { display: none !
 }
 
 /* NYE round-up ("Everything but the guests"): shop-page cream, 6 products, text column spans both rows */
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .section-background { background: #F9F4F0 !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .section-background > * { display: none !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"].nt-rd-ru-done .fluid-engine { display: none !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text { grid-row: span 2; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text :is(h1,h2,h3) { color: #5C111E !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .fe-block:first-child p { color: #BE3517 !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text p { color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .section-background { background: #F9F4F0 !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .section-background > * { display: none !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]).nt-rd-ru-done .fluid-engine { display: none !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text { grid-row: span 2; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text :is(h1,h2,h3) { color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text .fe-block:first-child p { color: #BE3517 !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text p { color: #5C111E !important; }
 
 /* one rhythm for eyebrow > title > text > button in every round-up, matching Who's picking (20px) */
 html.nt-rd body:not(#nt-x) .nt-rd-ru-text { gap: 20px !important; }
@@ -164,10 +164,10 @@ html.nt-rd body:not(#nt-x) .nt-rd-ru-text :is(h1,h2,h3), html.nt-rd body:not(#nt
   font-size: 34px !important; line-height: 1.04 !important; word-break: keep-all !important; overflow-wrap: normal !important; hyphens: none !important;
 }
 /* NYE text + button on cream */
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text :is(h1,h2,h3,p,span) { color: #5C111E !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .fe-block:first-child :is(p,span) { color: #BE3517 !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .nt-rd-ru-text .sqs-block-button-element { background: #5C111E !important; color: #FFFFFF !important; border-color: #5C111E !important; }
-html.nt-rd body:not(#nt-x) section[data-section-id^="6b1d890e"] .product-block .productDetails { border-top-color: rgba(92,17,30,.3) !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text :is(h1,h2,h3,p,span) { color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text .fe-block:first-child :is(p,span) { color: #BE3517 !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .nt-rd-ru-text .sqs-block-button-element { background: #5C111E !important; color: #FFFFFF !important; border-color: #5C111E !important; }
+html.nt-rd body:not(#nt-x) :is(section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]) .product-block .productDetails { border-top-color: rgba(92,17,30,.3) !important; }
 
 /* homepage: built sections use the same left/right edges as the Squarespace sections (set by 105) */
 html.nt-rd body:not(#nt-x) .nt-rd-wrap { max-width: none !important; padding-left: var(--nt-gl, 48px) !important; padding-right: var(--nt-gr, 48px) !important; }
@@ -240,3 +240,8 @@ html.nt-rd body.view-item.collection-type-products:not(#nt-x) :is(.nt-variant-bt
 html.nt-rd body.view-item.collection-type-products:not(#nt-x) :is(.product-details-section, .author-bio) { border-color: rgba(92, 17, 30, .3) !important; border-top-width: 1px !important; }
 html.nt-rd body.view-item.collection-type-products:not(#nt-x) .author-bio { border-bottom-width: 1px !important; }
 html.nt-rd body.view-item.collection-type-products:not(#nt-x) .nt-swatch { border: 1px solid rgba(92, 17, 30, .3) !important; }
+
+/* Winter round-up ("Hibernation, but make it nice", section 6b346206) replaces the NYE round-up at 12:00am CT on Jan 1, 2027.
+   html.nt-winter is set by the inline script at the top of Header Code Injection (and by 000c as a backup). The editor always shows both. */
+html.nt-rd:not(.nt-winter) body:not(.sqs-edit-mode-active) section[data-section-id^="6b346206"] { display: none !important; }
+html.nt-rd.nt-winter body:not(.sqs-edit-mode-active) section[data-section-id^="6b1d890e"] { display: none !important; }

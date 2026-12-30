@@ -15,6 +15,8 @@ try {
     if (LAUNCHED || localStorage.getItem('nt_rd') === '1') document.documentElement.classList.add('nt-rd');
     else document.documentElement.classList.remove('nt-rd');
   } catch (e) { if (LAUNCHED) document.documentElement.classList.add('nt-rd'); }
+  // winter round-up swaps in for the NYE one at 12:00am CT, Jan 1 2027 (06:00 UTC); ?nt_winter=1 previews it early
+  try { if (Date.now() >= Date.UTC(2027, 0, 1, 6) || /[?&]nt_winter=1/.test(location.search)) document.documentElement.classList.add('nt-winter'); } catch (e) {}
   window.NT_RD_LAUNCHED = LAUNCHED;
 })();
 
@@ -4568,7 +4570,7 @@ try {
     });
   }
   function skip(el) {
-    if (document.documentElement.classList.contains('nt-rd') && el.closest('section[data-section-id^="6a2b14db"], section[data-section-id^="6ab2f2dd"], section[data-section-id^="6a8cc1e3"], section[data-section-id^="6b1d890e"]')) return true; // 2027 redesign colors these in CSS
+    if (document.documentElement.classList.contains('nt-rd') && el.closest('section[data-section-id^="6a2b14db"], section[data-section-id^="6ab2f2dd"], section[data-section-id^="6a8cc1e3"], section[data-section-id^="6b1d890e"], section[data-section-id^="6b346206"]')) return true; // 2027 redesign colors these in CSS
     return el.closest('section[data-section-id="6b1d890eda79ce4ccc44aa19"], section[data-section-id="6ab2f2ddb59c901e34f1d1ee"], a, button, .product-list-item, .list-item, .summary-item, .ntF-facts, .ntL-toc, .accordion-item__title, .nt-tray, .nt-sheet, form, footer, header') ||
       el.closest('.fe-block') && parseFloat(getComputedStyle(el.closest('.fe-block')).borderTopWidth) > 0;
   }
@@ -6183,6 +6185,7 @@ try {
       ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b-db8ym', 'mobile'] // "Home" 2000 piece
     ], 3); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
+    try { roundup('6b346206', [], 6); } catch (e) {} // winter round-up (shows from Jan 1)
   }
   // this script loads at the end of the page, so the old hero is already there: build the new one right away instead of waiting
   try { if (on() && isHome()) { gutters(); hero(); } } catch (e) {}

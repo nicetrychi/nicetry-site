@@ -115,6 +115,7 @@
       ['welcome-to-influences-1000-piece-jigsaw-puzzle-2mr8b-db8ym', 'mobile'] // "Home" 2000 piece
     ], 3); } catch (e) {}
     try { roundup('6b1d890e', [], 6); } catch (e) {}
+    try { roundup('6b346206', [], 6); } catch (e) {} // winter round-up (shows from Jan 1)
   }
   // this script loads at the end of the page, so the old hero is already there: build the new one right away instead of waiting
   try { if (on() && isHome()) { gutters(); hero(); } } catch (e) {}
