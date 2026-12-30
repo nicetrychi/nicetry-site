@@ -296,3 +296,7 @@ html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="
   html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-77e2806bb5c9995f4004 { grid-area: 5 / 2 / 6 / 6 !important; }
   html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section[data-section-id^="6a31e836"] .fe-block-41fc3124b956eaa502d5 { grid-area: 5 / 6 / 6 / 10 !important; aspect-ratio: 1.3 / 1 !important; min-height: 0 !important; }
 }
+
+/* Round-ups: leftover photo blocks (the NYE party photo, the Dawn puzzle photo) aren't part of the design.
+   Hidden here from the first paint so phones never download them. Still visible in the editor. */
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) :is(section[data-section-id^="6b346206"], section[data-section-id^="6ab2f2dd"]) .fe-block:has(.sqs-block-image) { display: none !important; }
