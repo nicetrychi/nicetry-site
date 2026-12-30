@@ -15,8 +15,9 @@ try {
     if (LAUNCHED || localStorage.getItem('nt_rd') === '1') document.documentElement.classList.add('nt-rd');
     else document.documentElement.classList.remove('nt-rd');
   } catch (e) { if (LAUNCHED) document.documentElement.classList.add('nt-rd'); }
-  // winter round-up swaps in for the NYE one at 12:00am CT, Jan 1 2027 (06:00 UTC); ?nt_winter=1 previews it early
-  try { if (Date.now() >= Date.UTC(2027, 0, 1, 6) || /[?&]nt_winter=1/.test(location.search)) document.documentElement.classList.add('nt-winter'); } catch (e) {}
+  // winter round-up replaced the NYE one on Dec 29, 2026 (Kristin moved it up from Jan 1). Set WINTER = false to bring NYE back.
+  var WINTER = true;
+  try { if (WINTER || /[?&]nt_winter=1/.test(location.search)) document.documentElement.classList.add('nt-winter'); } catch (e) {}
   window.NT_RD_LAUNCHED = LAUNCHED;
 })();
 
