@@ -1337,3 +1337,9 @@ html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .content-wrapper
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-body { align-items: center !important; }
 html.nt-rd body:not(#nt-x) section[data-section-id^="6a8cc1e3"] .newsletter-form-field-element { line-height: 56px !important; min-height: 0 !important; }
 
+/* product pages: two border weights only. Solid outlines (controls and boxes) = 1.5px maroon; dividers and quiet outlines = 1px maroon at 30% */
+html.nt-rd body.view-item.collection-type-products:not(#nt-x) :is(.nt-variant-btn, .product-quantity-input, .add-on-card, .variant-select, .nt-tray, .nt-ship-box, .nt-chip) { border-width: 1.5px !important; border-color: #5C111E !important; }
+html.nt-rd body.view-item.collection-type-products:not(#nt-x) :is(.product-details-section, .author-bio) { border-color: rgba(92, 17, 30, .3) !important; border-top-width: 1px !important; }
+html.nt-rd body.view-item.collection-type-products:not(#nt-x) .author-bio { border-bottom-width: 1px !important; }
+html.nt-rd body.view-item.collection-type-products:not(#nt-x) .nt-swatch { border: 1px solid rgba(92, 17, 30, .3) !important; }
+
