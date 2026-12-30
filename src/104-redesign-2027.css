@@ -248,3 +248,22 @@ html.nt-rd.nt-winter body:not(.sqs-edit-mode-active) section[data-section-id^="6
 
 /* "Get your year together" round-up (section 6ab2f2dd, was puzzles): 6 products, text column spans both rows like NYE */
 html.nt-rd body:not(#nt-x) section[data-section-id^="6ab2f2dd"] .nt-rd-ru-text { grid-row: span 2; }
+
+/* Round-up text column: one shared style for every round-up, so duplicated sections (new block IDs) don't lose it.
+   1st block = eyebrow, h2 = title (sized above), p = body, last = button. */
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:first-child .sqs-html-content :is(h1,h2,h3,h4,p),
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:first-child .sqs-html-content :is(h1,h2,h3,h4,p) * {
+  font-family: "Space Grotesk", sans-serif !important; font-size: 13px !important; font-weight: 700 !important;
+  letter-spacing: .1em !important; line-height: 1.4 !important; text-transform: uppercase !important;
+}
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:not(:first-child) .sqs-html-content p,
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text > .fe-block:not(:first-child) .sqs-html-content p * {
+  font-family: "Space Grotesk", sans-serif !important; font-size: 16px !important; font-weight: 400 !important; letter-spacing: normal !important; line-height: 1.5 !important;
+}
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block-button-element {
+  font-family: "Space Grotesk", sans-serif !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: normal !important;
+  line-height: 1.2 !important; text-transform: uppercase !important; padding: 16px 24px !important; height: auto !important; min-height: 0 !important; box-sizing: border-box !important;
+}
+html.nt-rd body:not(#nt-x) .nt-rd-ru-text .sqs-block-button :is(.sqs-block-button-container, .sqs-block-content) { height: auto !important; }
+/* same space above and below every round-up */
+html.nt-rd body:not(#nt-x):not(.sqs-edit-mode-active) section.nt-rd-ru-done .content-wrapper { padding-top: 8px !important; padding-bottom: 8px !important; }
