@@ -1,7 +1,7 @@
 (function () {
   var CUTOFF = Date.UTC(2026, 11, 17, 6, 0, 0);   // Dec 17, 12:00am Central = end of Dec 16
   var BREAK_START = Date.UTC(2026, 11, 23, 6, 0, 0); // Dec 23, 12:00am Central: holiday break starts
-  var BREAK_END = Date.UTC(2027, 0, 2, 6, 0, 0);     // Jan 2, 12:00am Central: holiday-break bar message ends (Kristin, 12/23). Shipping resumes Sat, Jan 2 (Kristin, 12/25).
+  var BREAK_END = Date.UTC(2026, 11, 31, 23, 0, 0);  // Dec 31, 5pm Central: Kristin took the holiday-break bar message down early (was Jan 2). Orders ship again Sat, Jan 2.
   var now = Date.now();
   if (now >= BREAK_END) return;
   var before = now < CUTOFF;
